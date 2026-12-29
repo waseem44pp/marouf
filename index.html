@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>موقع بن معروف</title>
-<meta name="claude:search" content="Arabic homepage concept for a premium Jordanian coffee house in its own black, white and gold identity. A 3D gold calligraphy emblem bursts into dust, becomes a coffee bean, then fills the brand's black cup with latte art. Drinks showcase, filterable menu, capsules film, Google ratings by branch and an interactive map of 64 branches.">
+<meta name="claude:search" content="Arabic homepage concept for a premium Jordanian coffee house in black, white and gold. A 3D gold emblem becomes a coffee bean and fills a black cup. A searchable, browse-only menu shows every drink, coffee bag, bakery item and chocolate with its price, a gentle animation and the branches that carry it, plus reviews, a map of 64 branches and links to the app and delivery services.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
   <nav aria-label="القائمة الرئيسية">
     <a href="#drinks">مشروباتنا</a><a href="#menu">المنيو</a><a href="#cafe">الكافيه</a><a href="#story">حكايتنا</a><a href="#reviews">آراء الزبائن</a><a href="#branches">فروعنا</a>
   </nav>
-  <a class="btn gold" href="#order">اطلب الآن</a>
+  <a class="btn gold" href="#menu">المنيو</a>
 </header>
 
 <main>
@@ -57,9 +57,16 @@
 </section>
 
 <section class="menu" id="menu" data-light>
-  <div class="head"><h2 data-in>المنيو</h2><p data-in>هاي عيّنة من 297 صنف عندنا، بين الكافيه والمخبز والشوكولاتة وقهوة البيت.</p>
-  <div class="chips" id="tabs" role="group" aria-label="فلترة المنيو"></div></div>
-  <div class="grid" id="grid"></div>
+  <div class="head"><h2 data-in>المنيو</h2><p data-in>كل أصناف معروف بأسعارها. اضغط على أي صنف وشوف تفاصيله والفروع اللي بتوفره.</p>
+  <label class="find"><span>دوّر على صنف</span><input id="find" type="search" placeholder="مثلًا: لاتيه، فستق، بيتزا" autocomplete="off"></label></div>
+  <div class="houses" id="houses" role="group" aria-label="أقسام معروف"></div>
+  <div class="bench" id="bench">
+    <div class="secs" id="secs" role="group" aria-label="أنواع الأصناف"></div>
+    <div class="cap"><h3 id="st" aria-live="polite"></h3><p id="sd"></p></div>
+    <ul class="items" id="items"></ul>
+    <button class="btn dark" id="moreitems">كمان أصناف</button>
+    <p class="fine">الأسعار بالدينار من تطبيق معروف بتاريخ 29 كانون الأول 2026، وبعض المشروبات بتزيد مع الحجم الأكبر. الفروع حسب نوع الفرع، والمتوفر ممكن يختلف من يوم ليوم.</p>
+  </div>
 </section>
 
 <section class="caps" id="capsules">
@@ -101,11 +108,12 @@
   <div class="head"><h2 data-in>64 فرع، وواحد منهم قريب</h2></div>
   <div class="finder">
     <div class="side">
-      <label for="q">دوّر على منطقتك</label>
-      <input id="q" type="search" placeholder="مثلًا: خلدا، عبدون، إربد" autocomplete="off">
-      <div class="chips" id="kinds" role="group" aria-label="نوع الفرع"></div>
       <button class="btn gold" id="near">أقرب فرع إلي</button>
       <p id="status" role="status"></p>
+      <label for="q">أو دوّر على منطقتك</label>
+      <input id="q" type="search" placeholder="مثلًا: خلدا، عبدون، إربد" autocomplete="off">
+      <div class="chips" id="kinds" role="group" aria-label="نوع الفرع"></div>
+      
       <ul id="list"></ul>
     </div>
     <div class="map" id="map">
@@ -125,20 +133,37 @@
 
 <section class="order" id="order" data-light>
   <div class="phone"><img src="img/phone.webp" alt="تطبيق بن معروف على الموبايل" loading="lazy"></div>
-  <div class="copy2"><h2 data-in>قهوتك بلمسة واحدة</h2><p data-in>نزّل التطبيق واطلب من موبايلك.</p>
-    <div class="row"><a class="btn dark" href="https://apps.apple.com/jo/app/marouf/id6446931832">تطبيق آيفون</a><a class="btn dark" href="https://play.google.com/store/apps/details?id=tech.evokey.marouf">تطبيق أندرويد</a></div>
+  <div class="copy2"><h2 data-in>وين بتطلب؟</h2><p data-in>هالموقع للتصفح. للطلب، اختار اللي بيناسبك.</p>
+    <ul class="ways">
+      <li><a href="https://apps.apple.com/jo/app/marouf/id6446931832" target="_blank" rel="noopener"><b>تطبيق معروف</b><span>للآيفون</span></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=tech.evokey.marouf" target="_blank" rel="noopener"><b>تطبيق معروف</b><span>للأندرويد</span></a></li>
+      <li><a href="https://www.talabat.com/ar/jordan/marouf-cafe" target="_blank" rel="noopener"><b>طلبات</b><span>معروف كافيه</span></a></li>
+      <li><a href="https://www.careem.com/" target="_blank" rel="noopener"><b>كريم</b><span>دوّر على معروف بالتطبيق</span></a></li>
+    </ul>
     <p>أو احكي معنا: <a href="tel:+962790791111"><bdi>079 079 1111</bdi></a></p></div>
 </section>
 </main>
 
+<section class="nearby" id="nearby" aria-live="polite" hidden><h2></h2><p></p><div class="row"></div><button class="x" aria-label="إغلاق">×</button></section>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheett">
+  <div class="sheetin" id="sheetin"></div>
+  <button class="shut" id="shut" aria-label="إغلاق">×</button>
+  <div class="turn"><button id="prev">السابق</button><button id="next">التالي</button></div>
+</dialog>
+
 <footer>
   <img src="img/logo-light.png" width="356" height="289" alt="Marouf Coffee">
-  <nav aria-label="روابط التذييل"><a href="#drinks">مشروباتنا</a><a href="#menu">المنيو</a><a href="#cafe">الكافيه</a><a href="#reviews">آراء الزبائن</a><a href="#branches">فروعنا</a><a href="https://www.instagram.com/maroufcoffeeofficial/">إنستغرام</a><a href="https://www.facebook.com/MaroufCoffee">فيسبوك</a></nav>
+  <nav aria-label="روابط التذييل"><a href="#drinks">مشروباتنا</a><a href="#menu">المنيو</a><a href="#cafe">الكافيه</a><a href="#reviews">آراء الزبائن</a><a href="#branches">فروعنا</a><a href="#order">التطبيق والتوصيل</a><a href="https://www.instagram.com/maroufcoffeeofficial/">إنستغرام</a><a href="https://www.facebook.com/MaroufCoffee">فيسبوك</a></nav>
   <p>شارع المطار، مجمع جاموس بلازا، عمّان</p>
   <small>نموذج تصميم أولي للعرض، وليس الموقع الرسمي.</small>
 </footer>
 <script src="data.js"></script>
 <script src="site.js"></script>
+<script src="menu.js"></script>
+<script src="menu-pics.js"></script>
+<script src="menu-ui.js"></script>
+<script src="near.js"></script>
 <script type="module" src="scene.js"></script>
 </body>
 </html>

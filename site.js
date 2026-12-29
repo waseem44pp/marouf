@@ -6,37 +6,22 @@ document.documentElement.classList.toggle('js', !calm);
 const press = (list, on) => list.forEach(b => b.setAttribute('aria-pressed', b === on));
 
 // ---------- showcase ----------
+const KEY = { 'm-spanish':'sig-3-21', 'm-icedpist':'iced-3-63', 'm-cappuccino':'hot-3-0', 'm-pistachio':'sig-3-22', 'm-croissant':'crois-3-106', 'c-dubai':'bars-5-21' };
 const show = [
   ['m-spanish','سبانش لاتيه','سبانش','إسبريسو وحليب محلّى، وفوقهم رسمة الباريستا. حلوة بدون ما تغطي على القهوة.','#6b4320'],
   ['m-icedpist','آيس لاتيه الفستق','مثلّجة','فستق بالقاع، وحليب بارد، وإسبريسو نازل من فوق.','#4d5426'],
   ['m-cappuccino','كابتشينو','كابتشينو','شوت مركّز ورغوة كثيفة. كاسة الصبح اللي ما بتخيّب.','#6b4320'],
   ['m-pistachio','لاتيه الفستق','فستق','أخضر وناعم وريحته بتسبقه للطاولة.','#4f5a2a'],
-  ['m-redvelvet','كيكة ريد فيلفيت','ريد فيلفيت','طبقات حمرا وكريما بينهم. بتطلع أطيب مع كابتشينو.','#5f1420'],
   ['m-croissant','كرواسون','كرواسون','ورقي من برا، وطري من جوا، من مخبز معروف.','#6d4714','wide'],
   ['c-dubai','شوكولاتة دبي','دبي','لوح شوكولاتة بتغليف أخضر وذهبي، من معروف شوكولاتة.','#114a31'],
 ];
-$('track').innerHTML = show.map(([img,t,big,p,glow,c='']) => `<article class="item ${c}" style="--glow:${glow}"><span class="big" aria-hidden="true">${big}</span><div class="txt"><h2>${t}</h2><p>${p}</p><a class="btn gold" href="#order">اطلبها من التطبيق</a></div><div class="pic"><img src="img/${img}.webp" alt="${t} من معروف"></div></article>`).join('');
+$('track').innerHTML = show.map(([img,t,big,p,glow,c='']) => `<article class="item ${c}" style="--glow:${glow}"><span class="big" aria-hidden="true">${big}</span><div class="txt"><h2>${t}</h2><p>${p}</p><button class="btn gold" data-item="${KEY[img]}">السعر والفروع</button></div><div class="pic"><img src="img/${img}.webp" alt="${t} من معروف"></div></article>`).join('');
 $('chips').innerHTML = show.map(([,t],i) => `<button aria-pressed="${!i}">${t}</button>`).join('');
 const sec = $('drinks'), track = $('track'), items = [...track.children].map(el => ({ el, img:el.querySelector('img'), big:el.querySelector('.big') })), chips = [...$('chips').children];
 let run = 0, x = 0;
 const measure = () => { if (calm) return; run = track.scrollWidth - innerWidth; sec.style.height = `${run*.85 + innerHeight}px`; };
 measure(); addEventListener('resize', measure);
 chips.forEach((b,i) => b.onclick = () => { const el = items[i].el, off = run * clamp(i/(items.length-1)); scrollTo({ top: sec.getBoundingClientRect().top + scrollY + off*.85 + 2, behavior:'smooth' }); });
-
-// ---------- menu ----------
-const cats = [['all','الكل'],['hot','ساخن'],['cold','بارد'],['bake','مخبوزات وحلويات'],['choc','شوكولاتة'],['home','للبيت']];
-const dishes = [
-  ['hot','m-spanish','سبانش لاتيه','إسبريسو وحليب محلّى'],['hot','m-cappuccino','كابتشينو','رغوة كثيفة'],['cold','m-icedpist','آيس لاتيه الفستق','فستق وحليب بارد'],['hot','m-pistachio','لاتيه الفستق','بحليب مبخّر'],
-  ['bake','m-croissant','كرواسون سادة','من مخبز معروف'],['bake','m-redvelvet','كيكة ريد فيلفيت','قطعة'],['choc','m-dubai','شوكولاتة دبي','لوح',1],['choc','m-rocher','روشيه الفستق','شوكولاتة بلجيكية',1],
-  ['hot','m-turkcup','قهوة تركية','على أصولها'],['hot','m-arabicup','قهوة عربية','بكاسة معروف البيضا'],['home','m-capsules','كبسولات إسبريسو','علبة 10 كبسولات'],['home','m-colombian','كولومبية مختصة','250 غرام'],
-  ['home','m-yemeni','يمنية مختصة','250 غرام'],['home','p-ethiopian','إثيوبية مختصة','250 غرام'],['home','m-gold','غولد سريعة الذوبان','170 غرام'],['home','p-american','قهوة أمريكية','250 غرام'],
-  ['home','p-french','فرنسية بالبندق','250 غرام'],['home','p-espresso','إسبريسو مطحون','250 غرام'],['home','p-turkish','تركية غامقة مع هيل','500 غرام'],['home','p-arabic','عربية أردنية','مغلفات سريعة التحضير'],
-];
-$('tabs').innerHTML = cats.map(([k,t],i) => `<button data-k="${k}" aria-pressed="${!i}">${t}</button>`).join('');
-$('grid').innerHTML = dishes.map(([k,img,t,p,sq]) => `<article class="dish" data-k="${k}"><img ${sq?'class="sq"':''} src="img/${img}.webp" alt="${t}" loading="lazy"><div><h3>${t}</h3><p>${p}</p></div></article>`).join('');
-const cards = [...$('grid').children], filter = k => { let n = 0; cards.forEach((c,i) => { const on = k==='all' ? i<12 : c.dataset.k===k; c.hidden = !on; c.classList.remove('pop'); if (on) { void c.offsetWidth; c.style.animationDelay = `${n++*45}ms`; c.classList.add('pop'); } }); };
-all('#tabs button').forEach(b => b.onclick = () => { press(all('#tabs button'), b); filter(b.dataset.k); });
-filter('all');
 
 // ---------- capsules film ----------
 const vid = $('vid'), play = $('play'); let wanted = !calm;
@@ -101,12 +86,14 @@ $('kinds').innerHTML = [['all','الكل'],...Object.entries(names)].map(([k,t],
 all('#kinds button').forEach(b => b.onclick = () => { kind = b.dataset.k; press(all('#kinds button'), b); list(); });
 $('q').oninput = () => { const h = list(); if ($('q').value && h.length) go([...h[0].p, 1400]); };
 $('list').onclick = $('pins').onclick = e => { const b = e.target.closest('[data-i]'); if (b) pick(+b.dataset.i); };
-$('near').onclick = () => {
-  const no = () => $('status').textContent = 'ما قدرنا نحدد موقعك. اكتب اسم منطقتك فوق.';
-  if (!navigator.geolocation) return no();
-  $('status').textContent = 'بندوّر على موقعك...';
-  navigator.geolocation.getCurrentPosition(p => { here = { lat:p.coords.latitude, lng:p.coords.longitude }; me = px(here.lat, here.lng); if (!meEl) { meEl = document.createElement('i'); meEl.className = 'me'; $('pins').append(meEl); } const h = list(); if (h.length) { $('status').textContent = `أقرب فرع: ${h[0].n}`; pick(h[0].i); } }, no, { timeout:9000 });
+window.setHere = (lat,lng) => {
+  here = { lat, lng }; me = px(lat, lng);
+  if (!meEl) { meEl = document.createElement('i'); meEl.className = 'me'; $('pins').append(meEl); }
+  kind = 'all'; $('q').value = ''; press(all('#kinds button'), $('kinds').children[0]);
+  const h = list(); if (h[0].d < 150) { arrived = true; $('status').textContent = `أقرب فرع: ${h[0].n}`; pick(h[0].i); }
+  dispatchEvent(new Event('here'));
 };
+window.NEAR = k => here ? spots.filter(s => !k || s.k.includes(k)).map(s => ({ ...s, d:km(here,s) })).sort((a,b) => a.d-b.d) : null;
 const zoom = f => { go([view[0], view[1], clamp(view[2]*f, 350, 90000)]); };
 $('zin').onclick = () => zoom(.55); $('zout').onclick = () => zoom(1.8);
 all('.views button').forEach(b => b.onclick = () => { press(all('.views button'), b); go(wide(VIEWS[b.dataset.view])); });
@@ -114,7 +101,9 @@ map.addEventListener('pointerdown', e => { if (e.target.closest('button,a,.card'
   let lx = e.clientX, ly = e.clientY; const mv = m => { const k = view[2]/map.clientWidth; view[0] -= (m.clientX-lx)*k; view[1] -= (m.clientY-ly)*k; lx = m.clientX; ly = m.clientY; draw(); };
   const up = () => { map.classList.remove('drag'); map.removeEventListener('pointermove', mv); }; map.addEventListener('pointermove', mv); map.addEventListener('pointerup', up, { once:true }); map.addEventListener('pointercancel', up, { once:true }); });
 list(); new ResizeObserver(draw).observe(map);
-let arrived = calm; if (!calm) view = [...VIEWS.jordan];
+let arrived = calm;
+window.pickBranch = i => { kind = 'all'; $('q').value = ''; press(all('#kinds button'), $('kinds').children[0]); list(); arrived = true; view = [...wide(VIEWS.amman)]; go([...spots[i].p, 1400]); pick(i, false); };
+ if (!calm) view = [...VIEWS.jordan];
 new IntersectionObserver(e => { const on = e[0].isIntersecting; map.classList.toggle('live', on); if (on && !arrived) { arrived = true; go(wide(VIEWS.amman)); } }, { threshold:.35 }).observe(map);
 
 // ---------- scroll ----------
