@@ -90,7 +90,7 @@ const list = () => {
 $('kinds').innerHTML = [['all','الكل'],...Object.entries(names)].map(([k,t],i) => `<button data-k="${k}" aria-pressed="${!i}">${t} (${k==='all'?spots.length:spots.filter(s=>s.k.includes(k)).length})</button>`).join('');
 all('#kinds button').forEach(b => b.onclick = () => { kind = b.dataset.k; press(all('#kinds button'), b); list(); });
 $('q').oninput = () => { const h = list(); if ($('q').value && h.length) go([...h[0].p, 1400]); };
-$('list').onclick = $('pins').onclick = e => { const b = e.target.closest('[data-i]'); if (b) pick(+b.dataset.i); };
+$('list').onclick = $('pins').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; pick(+b.dataset.i); if (e.currentTarget === $('list') && innerWidth <= 1020) map.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block:'center' }); };
 window.setHere = (lat,lng) => {
   here = { lat, lng }; me = px(lat, lng);
   if (!meEl) { meEl = document.createElement('i'); meEl.className = 'me'; $('pins').append(meEl); }
