@@ -61,13 +61,21 @@ $('find').oninput = () => {
 // لما نعرف مكان الزبون، كل صنف بيبيّن أقرب فرع إله
 addEventListener('here', () => $('items').querySelectorAll('[data-key]').forEach(b => { b.querySelector('.br').textContent = where(all.find(i => i.key === b.dataset.key).h); }));
 
+// روابط الطلب: كل بيت إله صفحته على طلبات. هيلثي ما لقينا إله صفحة.
+const TAL = { cafe:'https://www.talabat.com/ar/jordan/marouf-cafe', coffee:'https://www.talabat.com/ar/jordan/bon-marouf', bakery:'https://www.talabat.com/ar/jordan/marouf-bakery', choco:'https://www.talabat.com/ar/jordan/marouf-chocolate' };
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), droid = /Android/.test(navigator.userAgent);
+const CAREEM = ios ? 'https://apps.apple.com/us/app/careem-rides-food-grocery/id592978487' : droid ? 'https://play.google.com/store/apps/details?id=com.careem.acma' : 'https://www.careem.com/';
+const APP = droid ? 'https://play.google.com/store/apps/details?id=tech.evokey.marouf' : 'https://apps.apple.com/jo/app/marouf/id6446931832';
+document.querySelectorAll('[data-app=careem]').forEach(a => { a.href = CAREEM; });
+const buy = h => `<h4>اطلبه من</h4><div class="buy">${[TAL[h.id] && ['tal',TAL[h.id],'طلبات'],['car',CAREEM,'كريم'],['mar',APP,'تطبيق معروف']].filter(Boolean).map(([c,u,t]) => `<a class="${c}" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`;
+
 // صفحة الصنف
 const dlg = $('sheet'); let cur = null, run = [];
 const open = (key,from) => {
   const it = all.find(i => i.key === key); if (!it) return; cur = it; run = from || all.filter(i => i.s === it.s);
   const l = at(it.h.br);
   const places = l.length ? `<p class="note">${l.length === 1 ? 'متوفر بفرع الشوكولاتة.' : `متوفر بـ${BR[it.h.br]}.`} اضغط اسم الفرع وشوفه على الخريطة.</p><ul class="brs">${l.map((b,j) => `<li><button data-b="${b.i}"${b.d < 150 && !j ? ' class="closest"' : ''}>${b.n}${b.d < 150 ? ` <small>${distText(b.d)}</small>` : ''}</button></li>`).join('')}</ul>` : '<p class="note">اتصل واسأل عن أقرب فرع بيقدّم أصناف هيلثي: <a href="tel:+962790791111"><bdi>079 079 1111</bdi></a></p>';
-  $('sheetin').innerHTML = `<div class="big" style="--c:#${it.c};--f:7s;--d:0s">${fx(it,2)}<span class="lift">${pic(it.img)}</span></div><div class="info"><p class="crumb">${it.h.ar}، ${it.s.ar}</p><h3 id="sheett">${esc(it.ar)}</h3><p class="en" lang="en" dir="ltr">${esc(it.en)}</p>${price(it)}<p>${esc(it.d)}</p>${it.tag ? '<p class="deal">عليه عرض 1+1 بتطبيق معروف.</p>' : ''}<h4>الفروع</h4>${places}</div>`;
+  $('sheetin').innerHTML = `<div class="big" style="--c:#${it.c};--f:7s;--d:0s">${fx(it,2)}<span class="lift">${pic(it.img)}</span></div><div class="info"><p class="crumb">${it.h.ar}، ${it.s.ar}</p><h3 id="sheett">${esc(it.ar)}</h3><p class="en" lang="en" dir="ltr">${esc(it.en)}</p>${price(it)}<p>${esc(it.d)}</p>${it.tag ? '<p class="deal">عليه عرض 1+1 بتطبيق معروف.</p>' : ''}${buy(it.h)}<h4>الفروع</h4>${places}</div>`;
   dlg.classList.remove('in'); if (!dlg.open) dlg.showModal(); $('sheetin').scrollTop = 0; void dlg.offsetWidth; dlg.classList.add('in');
   $('prev').disabled = run.indexOf(it) <= 0; $('next').disabled = run.indexOf(it) >= run.length-1;
 };

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=3">
 </head>
 <body>
 <header id="top">
@@ -18,7 +18,7 @@
   <nav aria-label="القائمة الرئيسية">
     <a href="#drinks">مشروباتنا</a><a href="#menu">المنيو</a><a href="#cafe">الكافيه</a><a href="#story">حكايتنا</a><a href="#reviews">آراء الزبائن</a><a href="#branches">فروعنا</a>
   </nav>
-  <a class="btn gold" href="#menu">المنيو</a>
+  <div class="acts"><a class="btn line" href="#menu">المنيو</a><a class="btn gold" href="#order">اطلب</a></div>
 </header>
 
 <main>
@@ -133,13 +133,12 @@
 
 <section class="order" id="order" data-light>
   <div class="phone"><img src="img/phone.webp" alt="تطبيق بن معروف على الموبايل" loading="lazy"></div>
-  <div class="copy2"><h2 data-in>وين بتطلب؟</h2><p data-in>هالموقع للتصفح. للطلب، اختار اللي بيناسبك.</p>
-    <ul class="ways">
-      <li><a href="https://apps.apple.com/jo/app/marouf/id6446931832" target="_blank" rel="noopener"><b>تطبيق معروف</b><span>للآيفون</span></a></li>
-      <li><a href="https://play.google.com/store/apps/details?id=tech.evokey.marouf" target="_blank" rel="noopener"><b>تطبيق معروف</b><span>للأندرويد</span></a></li>
-      <li><a href="https://www.talabat.com/ar/jordan/marouf-cafe" target="_blank" rel="noopener"><b>طلبات</b><span>معروف كافيه</span></a></li>
-      <li><a href="https://www.careem.com/" target="_blank" rel="noopener"><b>كريم</b><span>دوّر على معروف بالتطبيق</span></a></li>
-    </ul>
+  <div class="copy2"><h2 data-in>وين بتطلب؟</h2><p data-in>الطلب والدفع بيصيروا عندهم، مش من هالموقع.</p>
+    <div class="ways">
+      <section class="tal"><h3>طلبات</h3><p>اختار شو بدك تطلب:</p><div><a href="https://www.talabat.com/ar/jordan/marouf-cafe" target="_blank" rel="noopener">كافيه</a><a href="https://www.talabat.com/ar/jordan/bon-marouf" target="_blank" rel="noopener">بن وشاي</a><a href="https://www.talabat.com/ar/jordan/marouf-bakery" target="_blank" rel="noopener">مخبز</a><a href="https://www.talabat.com/ar/jordan/marouf-chocolate" target="_blank" rel="noopener">شوكولاتة</a></div></section>
+      <section class="car"><h3>كريم</h3><p>افتح التطبيق ودوّر على «معروف».</p><div><a data-app="careem" href="https://www.careem.com/" target="_blank" rel="noopener">افتح كريم</a></div></section>
+      <section class="mar"><h3>تطبيق معروف</h3><p>كل الأصناف والعروض.</p><div><a href="https://apps.apple.com/jo/app/marouf/id6446931832" target="_blank" rel="noopener">آيفون</a><a href="https://play.google.com/store/apps/details?id=tech.evokey.marouf" target="_blank" rel="noopener">أندرويد</a></div></section>
+    </div>
     <p>أو احكي معنا: <a href="tel:+962790791111"><bdi>079 079 1111</bdi></a></p></div>
 </section>
 </main>
@@ -158,12 +157,12 @@
   <p>شارع المطار، مجمع جاموس بلازا، عمّان</p>
   <small>نموذج تصميم أولي للعرض، وليس الموقع الرسمي.</small>
 </footer>
-<script src="data.js"></script>
-<script src="site.js"></script>
-<script src="menu.js"></script>
-<script src="menu-pics.js"></script>
-<script src="menu-ui.js"></script>
-<script src="near.js"></script>
-<script type="module" src="scene.js"></script>
+<script src="data.js?v=3"></script>
+<script src="site.js?v=3"></script>
+<script src="menu.js?v=3"></script>
+<script src="menu-pics.js?v=3"></script>
+<script src="menu-ui.js?v=3"></script>
+<script src="near.js?v=3"></script>
+<script type="module" src="scene.js?v=3"></script>
 </body>
 </html>

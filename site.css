@@ -121,7 +121,10 @@ h1 span:last-child{color:var(--gold)}
 .brs small{font-size:14px;color:#5a5248}.brs .closest{background:#000;color:var(--gold2)}.brs .closest small{color:#fff}
 .shut{position:absolute;inset:14px auto auto 14px;z-index:4;width:44px;height:44px;border:0;border-radius:50%;background:#000;color:#fff;font:400 26px/1 var(--la)}
 .turn{position:absolute;inset:auto auto 0 0;width:50%;z-index:4;display:flex;justify-content:space-between;padding:22px 34px 16px;background:linear-gradient(#faf6ee00,#faf6ee 40%);pointer-events:none}.turn button{pointer-events:auto;min-height:44px;padding:4px 20px;border:1.5px solid #000;border-radius:22px;background:#faf6ee}.turn button:disabled{opacity:.3}
-.ways{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ways a{display:grid;gap:2px;padding:18px 20px;border-radius:16px;background:#f3e9d6;text-decoration:none;transition:background .35s,color .35s}.ways a:hover{background:#000;color:var(--gold2)}.ways b{font-size:21px;line-height:1.4}.ways span{font-size:15px;line-height:1.5}
+.ways{display:grid;gap:14px}.ways section{padding:20px 22px 22px;border-radius:18px;background:#f3e9d6}.ways h3{font-size:24px}.ways p{font-size:16px;color:#4e463b}.ways div,.buy{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.buy{margin-top:6px}
+.ways a,.buy a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:4px 20px;border-radius:24px;font-weight:700;text-decoration:none;color:#000;transition:filter .3s}.buy a{flex:1 1 auto}.ways a:hover,.buy a:hover{filter:brightness(1.12)}
+.tal a,a.tal{background:#ff6b1a}.car a,a.car{background:#2fdc83}.ways .mar a,a.mar{background:#000;color:var(--gold2)}
+.acts{display:flex;gap:8px}header .acts .line{border-color:currentColor}
 @keyframes pop{from{opacity:0;transform:translateY(30px) scale(.96)}}
 
 .caps{padding-block:clamp(60px,7vw,110px)}.screen{position:relative;transform:scale(var(--z,1));transform-origin:center}
@@ -216,5 +219,5 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px}foote
  .year b{inset:auto 20px 22px auto}.year[aria-expanded=true] b{inset:auto 20px 96px auto}.year[aria-expanded=true] span{inset:auto 20px 22px auto}
  .phone{padding-top:50px}.phone img{width:min(64%,280px)}
 }
-@media(max-width:480px){.abroad ul{grid-template-columns:1fr}}
+@media(max-width:480px){header{gap:8px}header .btn{padding-inline:15px}.brand{font-size:17px;gap:7px}.brand .emblem{width:36px}.abroad ul{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.items li{opacity:1;translate:none}.pin{height:auto;position:static}.pin .track{overflow-x:auto;width:auto;height:100svh}.item{flex:none}.pin>.chips,.bar{display:none}}
