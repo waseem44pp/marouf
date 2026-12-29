@@ -82,11 +82,9 @@ addEventListener('here', () => $('items').querySelectorAll('[data-key]').forEach
 
 // روابط الطلب: كل بيت إله صفحته على طلبات. هيلثي ما لقينا إله صفحة.
 const TAL = { cafe:'https://www.talabat.com/ar/jordan/marouf-cafe', coffee:'https://www.talabat.com/ar/jordan/bon-marouf', bakery:'https://www.talabat.com/ar/jordan/marouf-bakery', choco:'https://www.talabat.com/ar/jordan/marouf-chocolate' };
-const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), droid = /Android/.test(navigator.userAgent);
-const CAREEM = ios ? 'https://apps.apple.com/us/app/careem-rides-food-grocery/id592978487' : droid ? 'https://play.google.com/store/apps/details?id=com.careem.acma' : 'https://www.careem.com/';
+const droid = /Android/.test(navigator.userAgent);
 const APP = droid ? 'https://play.google.com/store/apps/details?id=tech.evokey.marouf' : 'https://apps.apple.com/jo/app/marouf/id6446931832';
-document.querySelectorAll('[data-app=careem]').forEach(a => { a.href = CAREEM; });
-const buy = h => `<h4>اطلبه من</h4><div class="buy">${[TAL[h.id] && ['tal',TAL[h.id],'طلبات'],['car',CAREEM,'كريم'],['mar',APP,'تطبيق معروف']].filter(Boolean).map(([c,u,t]) => `<a class="${c}" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`;
+const buy = h => `<h4>اطلبه من</h4><div class="buy">${[TAL[h.id] && ['tal',TAL[h.id],'طلبات'],['mar',APP,'تطبيق معروف']].filter(Boolean).map(([c,u,t]) => `<a class="${c}" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`;
 
 // صفحة الصنف
 const dlg = $('sheet'); let cur = null, run = [];

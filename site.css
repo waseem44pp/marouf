@@ -117,7 +117,7 @@ h1 span:last-child{color:var(--gold)}
 .turn{position:absolute;inset:auto auto 0 0;width:50%;z-index:4;display:flex;justify-content:space-between;padding:22px 34px 16px;background:linear-gradient(#faf6ee00,#faf6ee 40%);pointer-events:none}.turn button{pointer-events:auto;min-height:44px;padding:4px 20px;border:1.5px solid #000;border-radius:22px;background:#faf6ee}.turn button:disabled{opacity:.3}
 .ways{display:grid;gap:14px}.ways section{padding:20px 22px 22px;border-radius:18px;background:#f3e9d6}.ways h3{font-size:24px}.ways p{font-size:16px;color:#4e463b}.ways div,.buy{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.buy{margin-top:6px}
 .ways a,.buy a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:4px 20px;border-radius:24px;font-weight:700;text-decoration:none;color:#000;transition:filter .3s}.buy a{flex:1 1 auto}.ways a:hover,.buy a:hover{filter:brightness(1.12)}
-.tal a,a.tal{background:#ff6b1a}.car a,a.car{background:#2fdc83}.ways .mar a,a.mar{background:#000;color:var(--gold2)}
+.tal a,a.tal{background:#ff6b1a}.ways .mar a,a.mar{background:#000;color:var(--gold2)}
 .acts{display:flex;gap:8px}header .acts .line{border-color:currentColor}
 @keyframes pop{from{opacity:0;transform:translateY(30px) scale(.96)}}
 
