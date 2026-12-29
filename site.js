@@ -71,9 +71,7 @@ const go = to => {
 const over = (s, W) => [s.p[0], s.p[1] + (map.clientWidth < 600 ? W*map.clientHeight/map.clientWidth*.3 : 0), W];
 const pick = (i, move=true) => {
   const s = spots[i]; pins.forEach((p,j) => p.classList.toggle('on', j===i)); all('#list button').forEach(b => b.setAttribute('aria-current', +b.dataset.i===i));
-const pic = window.BRANCH_PICS[i], place = window.BRANCH_PLACES[i], name = `فرع ${s.n}، ${s.type}`;
-  const photos = place ? `https://maps.google.com/?cid=${place}` : `https://www.google.com/maps/search/Marouf/@${s.lat},${s.lng},18z`;
-  $('card').hidden = false; $('card').innerHTML = `<button class="shut" aria-label="إغلاق">×</button>${pic ? `<img src="img/branches/${pic}" width="960" height="600" alt="${name}">` : ''}<h3>${s.n}</h3><p>${s.type}</p><a class="btn dark" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}">افتح الاتجاهات</a><a class="btn line" target="_blank" rel="noopener" href="${photos}">شوف صور الفرع</a>`;
+$('card').hidden = false; $('card').innerHTML = `<button class="shut" aria-label="إغلاق">×</button><h3>${s.n}</h3><p>${s.type}</p><a class="btn dark" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}">افتح الاتجاهات</a>`;
   $('card').querySelector('.shut').onclick = () => { $('card').hidden = true; pins[i].classList.remove('on'); };
   if (move) go(over(s, Math.min(view[2], 900)));
 };
