@@ -249,6 +249,7 @@ function frame(ms) {
   }
 
   renderer.render(scene,camera);
+  if (born) document.documentElement.classList.add('gl');
 }
 size(); s=where();
 new ResizeObserver(size).observe(canvas);

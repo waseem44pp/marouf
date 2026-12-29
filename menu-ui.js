@@ -47,7 +47,7 @@ const card = (it,i) => `<li style="--i:${i%4}"><button class="it" data-key="${it
 const live = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('live', e.isIntersecting); breathe(e.target.querySelector('.vap'), e.isIntersecting); }), { rootMargin:'0px 0px -4% 0px' });
 const STEP = 12; let house = MENU[0], sec = house.secs[0], shown = STEP, list = [];
 const paint = (from=0) => {
-  if (!from) { live.disconnect(); air.clear(); $('items').innerHTML = ''; }
+  if (!from) { [...$('items').children].forEach(li => { live.unobserve(li); air.delete(li.querySelector('.vap')); }); $('items').innerHTML = ''; }
   $('items').insertAdjacentHTML('beforeend', list.slice(from,shown).map(card).join(''));
   [...$('items').children].slice(from).forEach(e => live.observe(e));
   $('moreitems').hidden = shown >= list.length;
@@ -78,7 +78,7 @@ $('find').oninput = () => {
 };
 
 // لما نعرف مكان الزبون، كل صنف بيبيّن أقرب فرع إله
-addEventListener('here', () => $('items').querySelectorAll('[data-key]').forEach(b => { b.querySelector('.br').textContent = where(all.find(i => i.key === b.dataset.key).h); }));
+addEventListener('here', () => document.querySelectorAll('#items [data-key], #moodl [data-key]').forEach(b => { b.querySelector('.br').textContent = where(all.find(i => i.key === b.dataset.key).h); }));
 
 // روابط الطلب: كل بيت إله صفحته على طلبات. هيلثي ما لقينا إله صفحة.
 const TAL = { cafe:'https://www.talabat.com/ar/jordan/marouf-cafe', coffee:'https://www.talabat.com/ar/jordan/bon-marouf', bakery:'https://www.talabat.com/ar/jordan/marouf-bakery', choco:'https://www.talabat.com/ar/jordan/marouf-chocolate' };
@@ -93,8 +93,8 @@ const open = (key,from,dir=0) => {
   const l = at(it.h.br);
   const places = l.length ? `<p class="note">${l.length === 1 ? 'متوفر بفرع الشوكولاتة.' : `متوفر بـ${BR[it.h.br]}.`} اضغط اسم الفرع وشوفه على الخريطة.</p><ul class="brs">${l.map((b,j) => `<li><button data-b="${b.i}"${b.d < 150 && !j ? ' class="closest"' : ''}>${b.n}${b.d < 150 ? ` <small>${distText(b.d)}</small>` : ''}</button></li>`).join('')}</ul>` : '<p class="note">اتصل واسأل عن أقرب فرع بيقدّم أصناف هيلثي: <a href="tel:+962790791111"><bdi>079 079 1111</bdi></a></p>';
   const old = dir && !calmly && $('sheetin').querySelector('.actor');
-  $('sheetin').innerHTML = `<div class="big">${stage(it)}</div><div class="info"><p class="crumb">${it.h.ar}، ${it.s.ar}</p><h3 id="sheett">${esc(it.ar)}</h3><p class="en" lang="en" dir="ltr">${esc(it.en)}</p>${price(it)}<p>${esc(it.d)}</p>${it.tag ? '<p class="deal">عليه عرض 1+1 بتطبيق معروف.</p>' : ''}${buy(it.h)}<h4>الفروع</h4>${places}</div>`;
-  dlg.classList.remove('in'); if (!dlg.open) dlg.showModal(); $('sheetin').scrollTop = 0; void dlg.offsetWidth; dlg.classList.add('in');
+  $('sheetin').innerHTML = `<div class="big">${stage(it)}</div><div class="info"><p class="crumb">${it.h.ar}، ${it.s.ar}</p><h3 id="sheett">${esc(it.ar)}</h3><p class="en" lang="en" dir="ltr">${esc(it.en)}</p>${price(it)}<p>${esc(it.d)}</p>${it.tag ? '<p class="deal">عليه عرض 1+1 بتطبيق معروف.</p>' : ''}${buy(it.h)}<button class="send" data-send>ابعث هالصنف لصاحبك</button><h4>الفروع</h4>${places}</div>`;
+  dlg.classList.remove('in'); if (!dlg.open) { dlg.showModal(); try { history.pushState({ sheet:1 }, ''); } catch {} } $('sheetin').scrollTop = 0; void dlg.offsetWidth; dlg.classList.add('in');
   const big = $('sheetin').querySelector('.big'); big.style.setProperty('--from', dir ? `${-dir*70}%` : '0%'); big.classList.toggle('swap', !!dir); breathe(big.querySelector('.vap'), true);
   if (old) { old.classList.add('gone'); old.style.setProperty('--to', `${dir*70}%`); big.append(old); old.addEventListener('animationend', e => { if (e.target === old) old.remove(); }); }
  
@@ -106,10 +106,45 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-item
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('shut').onclick = () => dlg.close();
 dlg.addEventListener('click', e => {
   if (e.target === dlg) return dlg.close();
+  if (e.target.closest('[data-send]')) return send(e.target.closest('[data-send]'));
   const b = e.target.closest('[data-b]'); if (!b) return;
-  dlg.close(); $('map').scrollIntoView({ behavior:'instant', block:'center' }); window.pickBranch(+b.dataset.b);
+  try { history.replaceState(null, ''); } catch {} dlg.close(); $('map').scrollIntoView({ behavior:'instant', block:'center' }); window.pickBranch(+b.dataset.b);
 });
 dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(1); if (e.key === 'ArrowRight') step(-1); });
+// زر الرجوع بالتلفون بيسكّر صفحة الصنف، مش الموقع
+dlg.addEventListener('close', () => { breathe($('sheetin').querySelector('.vap'), false); if (history.state && history.state.sheet) history.back(); });
+addEventListener('popstate', () => { if (dlg.open) dlg.close(); });
+// رابط لكل صنف: ‎#i=hot-3-0
+const send = async b => {
+  const url = `${location.href.split('#')[0]}#i=${cur.key}`, text = `${cur.ar} من معروف، ${jd(cur.p)} د.أ`;
+  try { if (navigator.share) return await navigator.share({ title:cur.ar, text, url }); await navigator.clipboard.writeText(`${text}\n${url}`); b.textContent = 'انتسخ الرابط'; }
+  catch (e) { if (e && e.name === 'AbortError') return; b.textContent = 'ما قدرنا ننسخ الرابط'; }
+  setTimeout(() => { b.textContent = 'ابعث هالصنف لصاحبك'; }, 2200);
+};
+const wanted = /^#i=([\w-]+)$/.exec(location.hash); if (wanted) { try { history.replaceState(null, '', location.pathname + location.search); } catch {} open(wanted[1]); }
+
+// شو نفسك؟ اقتراحات من المنيو نفسه
+const of = (...ids) => all.filter(i => i.h.id !== 'healthy' && ids.includes(i.s.id)), NOCOF = /ماتشا|تشاي|شاي|شوكليت/, MILK = /حليب|رغوة|كراميل|بندق|فانيلا|جوز/;
+const MOOD = [
+  ['إشي دافي', [['قهوة قوية', () => of('hot','trad').filter(i => !MILK.test(i.ar+i.d))], ['قهوة بحليب ونكهة', () => of('sig').filter(i => !/سحلب|ستربسلز|فستق وورد/.test(i.ar)).concat(of('hot').filter(i => MILK.test(i.d)))], ['بدون قهوة', () => of('choc','tea')]]],
+  ['إشي بارد', [['مع قهوة', () => of('iced','chill').filter(i => !NOCOF.test(i.ar))], ['بدون قهوة', () => of('chill2','smooth','matcha','icetea').concat(of('iced').filter(i => NOCOF.test(i.ar)))], ['منعش وفوّار', () => of('soda','star','juice')]]],
+  ['إشي حلو', [['كيك وحلويات', () => of('cake','sweet')], ['شوكولاتة', () => of('bars')], ['كرواسون', () => of('crois')]]],
+  ['لقمة خفيفة', [['ساندويش', () => of('sand')], ['سلطة', () => of('salad')], ['من الفرن', () => of('pizza','manq','mini')]]],
+];
+const hour = new Date().getHours(); let m1 = hour >= 5 && hour < 12 ? 0 : hour >= 12 && hour < 18 ? 1 : 2, m2 = 0, pool = [], given = [];
+$('moodt').textContent = hour >= 5 && hour < 12 ? 'صباح الخير، شو نفسك؟' : hour >= 18 || hour < 5 ? 'مسا الخير، شو نفسك؟' : 'شو نفسك هلق؟';
+const chipset = (box, names, on) => { box.innerHTML = names.map((n,i) => `<button data-i="${i}" aria-pressed="${i === on}">${n}</button>`).join(''); };
+const suggest = fresh => {
+  if (fresh || pool.length < 3) { const last = given; pool = MOOD[m1][1][m2][1]().map(i => [Math.random() + (last.includes(i) ? 1 : 0), i]).sort((a,b) => a[0]-b[0]).map(x => x[1]); }
+  given = pool.splice(0,3); $('moodl').querySelectorAll('li').forEach(li => { live.unobserve(li); breathe(li.querySelector('.vap'), false); });
+  $('moodl').innerHTML = given.map(card).join(''); $('moodl').scrollLeft = 0; [...$('moodl').children].forEach(e => live.observe(e));
+};
+const mood = () => { chipset($('mood1'), MOOD.map(x => x[0]), m1); chipset($('mood2'), MOOD[m1][1].map(x => x[0]), m2); suggest(true); };
+$('mood1').onclick = e => { const b = e.target.closest('button'); if (b) { m1 = +b.dataset.i; m2 = 0; mood(); $('mood1').children[m1].focus({ preventScroll:true }); } };
+$('mood2').onclick = e => { const b = e.target.closest('button'); if (b) { m2 = +b.dataset.i; mood(); $('mood2').children[m2].focus({ preventScroll:true }); } };
+$('again').onclick = () => suggest();
+$('moodl').onclick = e => { const b = e.target.closest('[data-key]'); if (b) open(b.dataset.key, given); };
+mood();
 let sx = 0, sy = 0;
 dlg.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive:true });
 dlg.addEventListener('touchend', e => { const x = e.changedTouches[0].clientX-sx, y = e.changedTouches[0].clientY-sy; if (Math.abs(x) > 60 && Math.abs(x) > Math.abs(y)*2) step(x > 0 ? 1 : -1); }, { passive:true });

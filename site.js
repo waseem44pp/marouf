@@ -15,9 +15,9 @@ const show = [
   ['m-croissant','كرواسون','كرواسون','ورقي من برا، وطري من جوا، من مخبز معروف.','#6d4714','wide'],
   ['c-dubai','شوكولاتة دبي','دبي','لوح شوكولاتة بتغليف أخضر وذهبي، من معروف شوكولاتة.','#114a31'],
 ];
-$('track').innerHTML = show.map(([img,t,big,p,glow,c='']) => `<article class="item ${c}" style="--glow:${glow}"><span class="big" aria-hidden="true">${big}</span><div class="txt"><h2>${t}</h2><p>${p}</p><button class="btn gold" data-item="${KEY[img]}">السعر والفروع</button></div><div class="pic"><img src="img/${img}.webp" alt="${t} من معروف"></div></article>`).join('');
+$('track').innerHTML = show.map(([img,t,big,p,glow,c='']) => `<article class="item ${c}" style="--glow:${glow}"><span class="word" aria-hidden="true">${big}</span><div class="txt"><h2>${t}</h2><p>${p}</p><button class="btn gold" data-item="${KEY[img]}">السعر والفروع</button></div><div class="pic"><img src="img/${img}.webp" alt="${t} من معروف"></div></article>`).join('');
 $('chips').innerHTML = show.map(([,t],i) => `<button aria-pressed="${!i}">${t}</button>`).join('');
-const sec = $('drinks'), track = $('track'), items = [...track.children].map(el => ({ el, img:el.querySelector('img'), big:el.querySelector('.big') })), chips = [...$('chips').children];
+const sec = $('drinks'), track = $('track'), items = [...track.children].map(el => ({ el, img:el.querySelector('img'), big:el.querySelector('.word') })), chips = [...$('chips').children];
 let run = 0, x = 0;
 const measure = () => { if (calm) return; run = track.scrollWidth - innerWidth; sec.style.height = `${run*.85 + innerHeight}px`; };
 measure(); addEventListener('resize', measure);
@@ -109,12 +109,27 @@ window.pickBranch = i => { kind = 'all'; $('q').value = ''; press(all('#kinds bu
  if (!calm) view = [...VIEWS.jordan];
 new IntersectionObserver(e => { const on = e[0].isIntersecting; map.classList.toggle('live', on); if (on && !arrived) { arrived = true; go(wide(VIEWS.amman)); } }, { threshold:.35 }).observe(map);
 
+// ---------- facts ----------
+const FACTS = [[1978,'أول محل بوسط عمّان'],[spots.length,'فرع بالأردن'],[437,'صنف بالمنيو'],[4,'بلاد: الأردن والعراق وأمريكا وهونغ كونغ']];
+$('facts').innerHTML = FACTS.map(([n,t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join('');
+if (!calm) new IntersectionObserver((e,o) => { if (!e[0].isIntersecting) return; o.disconnect(); const t0 = performance.now();
+  const run = t => { const k = clamp((t-t0)/1500), q = 1-(1-k)**4; all('#facts dd').forEach((d,i) => { const n = FACTS[i][0], from = n === 1978 ? 1900 : 0; d.textContent = Math.round(from+(n-from)*q); }); if (k<1) requestAnimationFrame(run); }; requestAnimationFrame(run); }, { threshold:.4 }).observe($('facts'));
+
 // ---------- scroll ----------
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold:.15, rootMargin:'0px 0px -6% 0px' });
 all('[data-in],.rank').forEach(e => io.observe(e));
 const bar = document.querySelector('header'), film = $('film'), lights = all('[data-light]'), drift = all('[data-drift]'), slide = $('slide'), screen = document.querySelector('.screen'), phone = document.querySelector('.phone img');
 let last = scrollY;
+const root = document.documentElement, poster = $('poster'), dock = $('dock'), marks = [...dock.children].map(a => [a, document.querySelector(a.hash)]);
+// no 3D on this device: the film becomes a short, still opening
+try { if (!document.createElement('canvas').getContext('webgl2')) root.classList.add('nogl'); } catch { root.classList.add('nogl'); }
+setTimeout(() => { if (!root.classList.contains('gl')) root.classList.add('wait'); }, 700);
+setTimeout(() => { if (!root.classList.contains('gl') && scrollY < innerHeight) root.classList.add('nogl'); }, 15000);
 const paint = () => {
+  poster.style.opacity = clamp(1 - scrollY/(innerHeight*.45));
+  root.classList.toggle('docked', scrollY > innerHeight*.6);
+  let near = null; marks.forEach(([a,s]) => { const b = s.getBoundingClientRect(); if (b.top < innerHeight*.5 && b.bottom > innerHeight*.5) near = a; });
+  marks.forEach(([a]) => a === near ? a.setAttribute('aria-current','true') : a.removeAttribute('aria-current'));
   const y = scrollY; if (Math.abs(y-last) > 6) { bar.classList.toggle('away', y>last && y>innerHeight); last = y; }
   bar.classList.toggle('solid', film.getBoundingClientRect().bottom < 60);
   bar.classList.toggle('on-light', lights.some(s => { const b = s.getBoundingClientRect(); return b.top <= 36 && b.bottom > 36; }));
