@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const BR = { c:'فروع الكافيه', b:'فروع البن', k:'فروع المخبز', s:'فرع الشوكولاتة' };
 const HERO = { cafe:'3-21', coffee:'2-37', bakery:'3-106', choco:'5-21', healthy:'1-9' };
 const esc = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const cell = id => { const [f,n] = PICS[id]; return { u:`url(img/menu/${f}.webp?v=4)`, p:`${n%4/3*100}% ${(n>>2)/2*100}%` }; };
+const cell = id => { const [f,n] = PICS[id]; return { u:`url(img/menu/${f}.webp?v=5)`, p:`${n%4/3*100}% ${(n>>2)/2*100}%` }; };
 const jd = p => (p % 1 ? p.toFixed(2) : String(p));
 const all = [];
 MENU.forEach(h => h.secs.forEach(s => s.items.forEach(([img,ar,en,p,old,d,c,tag]) => all.push({ key:`${s.id}-${img}`, n:all.length, h, s, img, ar, en, p, old, d:d||s.d, c, tag }))));
