@@ -67,10 +67,15 @@ const go = to => {
     view = [from[0]+(to[0]-from[0])*e, from[1]+(to[1]-from[1])*e, Math.exp(Math.log(from[2])+(Math.log(to[2])-Math.log(from[2]))*e)+arc]; draw(); if (k<1) fly = requestAnimationFrame(step); };
   fly = requestAnimationFrame(step);
 };
+// on phones the branch sits above its card, not behind it
+const over = (s, W) => [s.p[0], s.p[1] + (map.clientWidth < 600 ? W*map.clientHeight/map.clientWidth*.3 : 0), W];
 const pick = (i, move=true) => {
   const s = spots[i]; pins.forEach((p,j) => p.classList.toggle('on', j===i)); all('#list button').forEach(b => b.setAttribute('aria-current', +b.dataset.i===i));
-  $('card').hidden = false; $('card').innerHTML = `<h3>${s.n}</h3><p>${s.type}</p><a class="btn dark" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}">الاتجاهات</a>`;
-  if (move) go([...s.p, Math.min(view[2], 900)]);
+const pic = window.BRANCH_PICS[i], place = window.BRANCH_PLACES[i], name = `فرع ${s.n}، ${s.type}`;
+  const photos = place ? `https://maps.google.com/?cid=${place}` : `https://www.google.com/maps/search/Marouf/@${s.lat},${s.lng},18z`;
+  $('card').hidden = false; $('card').innerHTML = `<button class="shut" aria-label="إغلاق">×</button>${pic ? `<img src="img/branches/${pic}" width="960" height="600" alt="${name}">` : ''}<h3>${s.n}</h3><p>${s.type}</p><a class="btn dark" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}">افتح الاتجاهات</a><a class="btn line" target="_blank" rel="noopener" href="${photos}">شوف صور الفرع</a>`;
+  $('card').querySelector('.shut').onclick = () => { $('card').hidden = true; pins[i].classList.remove('on'); };
+  if (move) go(over(s, Math.min(view[2], 900)));
 };
 const norm = t => t.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْ]/g,'').trim();
 const km = (a,b) => { const r = Math.PI/180, d = Math.sin((b.lat-a.lat)*r/2)**2 + Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lng-a.lng)*r/2)**2; return 12742*Math.asin(Math.sqrt(d)); };
@@ -102,7 +107,7 @@ map.addEventListener('pointerdown', e => { if (e.target.closest('button,a,.card'
   const up = () => { map.classList.remove('drag'); map.removeEventListener('pointermove', mv); }; map.addEventListener('pointermove', mv); map.addEventListener('pointerup', up, { once:true }); map.addEventListener('pointercancel', up, { once:true }); });
 list(); new ResizeObserver(draw).observe(map);
 let arrived = calm;
-window.pickBranch = i => { kind = 'all'; $('q').value = ''; press(all('#kinds button'), $('kinds').children[0]); list(); arrived = true; view = [...wide(VIEWS.amman)]; go([...spots[i].p, 1400]); pick(i, false); };
+window.pickBranch = i => { kind = 'all'; $('q').value = ''; press(all('#kinds button'), $('kinds').children[0]); list(); arrived = true; view = [...wide(VIEWS.amman)]; go(over(spots[i], 1400)); pick(i, false); };
  if (!calm) view = [...VIEWS.jordan];
 new IntersectionObserver(e => { const on = e[0].isIntersecting; map.classList.toggle('live', on); if (on && !arrived) { arrived = true; go(wide(VIEWS.amman)); } }, { threshold:.35 }).observe(map);
 
