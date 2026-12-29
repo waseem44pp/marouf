@@ -3,9 +3,8 @@
 const $ = id => document.getElementById(id);
 const BR = { c:'فروع الكافيه', b:'فروع البن', k:'فروع المخبز', s:'فرع الشوكولاتة' };
 const HERO = { cafe:'3-21', coffee:'2-37', bakery:'3-106', choco:'5-21', healthy:'1-9' };
-const N = { steam:4, ice:5, fizz:7, bean:5, leaf:5, warm:6, cocoa:6, gift:7, shine:1 };
 const esc = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const cell = id => { const [f,n] = PICS[id]; return { u:`url(img/menu/${f}.webp)`, p:`${n%4/3*100}% ${(n>>2)/2*100}%` }; };
+const cell = id => { const [f,n] = PICS[id]; return { u:`url(img/menu/${f}.webp?v=4)`, p:`${n%4/3*100}% ${(n>>2)/2*100}%` }; };
 const jd = p => (p % 1 ? p.toFixed(2) : String(p));
 const all = [];
 MENU.forEach(h => h.secs.forEach(s => s.items.forEach(([img,ar,en,p,old,d,c,tag]) => all.push({ key:`${s.id}-${img}`, n:all.length, h, s, img, ar, en, p, old, d:d||s.d, c, tag }))));
@@ -13,22 +12,42 @@ const spots = MAP.branches.map((b,i) => ({ i, n:b[0], k:b[1] }));
 const at = k => !k ? [] : window.NEAR(k) || spots.filter(s => s.k.includes(k));
 const where = h => { const l = at(h.br); return !l.length ? 'اسأل عن أقرب فرع' : l[0].d < 150 ? `الأقرب: ${l[0].n}، ${distText(l[0].d)}` : l.length === 1 ? `فرع ${l[0].n}` : `${BR[h.br]} (${l.length})`; };
 
-// حركة كل صنف: نفس النظام للكل، والأرقام بتختلف من صنف لصنف.
-const rnd = (n,i,a,b) => { const x = Math.sin(n*91.7+i*47.3+1)*9301; return +(a+(x-Math.floor(x))*(b-a)).toFixed(2); };
-const fx = (it,more=1) => {
-  const f = it.s.fx, steam = f === 'steam', k = f === 'shine' ? 1 : N[f]*more;
-  const bits = Array.from({ length:k }, (_,i) => `<i style="--x:${rnd(it.n,i,steam?34:8,steam?64:92)}%;--t:${rnd(it.n,i+9,5,9)}s;--w:${rnd(it.n,i+20,-9,0)}s;--s:${rnd(it.n,i+31,.6,1.25)};--r:${rnd(it.n,i+44,-160,160)}deg"></i>`).join('');
-  const m = f === 'shine' ? ` style="-webkit-mask-image:${cell(it.img).u};mask-image:${cell(it.img).u}"` : '';
-  return `<span class="fx ${f}" aria-hidden="true"${f === 'shine' ? ` style="--mp:${cell(it.img).p}"` : ''}>${m ? `<i${m}></i>` : bits}</span>`;
-};
-const pic = id => `<span class="ph" style="background-image:${cell(id).u};background-position:${cell(id).p}"></span>`;
-const price = it => `<span class="price"><b>${jd(it.p)}</b> د.أ${it.old ? ` <s>${jd(it.old)}</s>` : ''}</span>`;
-const card = (it,i) => `<li style="--c:#${it.c};--i:${i%8};--f:${rnd(it.n,3,5.5,8)}s;--d:${rnd(it.n,5,-7,0)}s"><button class="it" data-key="${it.key}" aria-haspopup="dialog"><span class="pane">${fx(it)}<span class="lift">${pic(it.img)}</span>${it.tag ? `<em>عرض ${it.tag}</em>` : it.old ? '<em>خصم 40%</em>' : ''}</span><span class="nm">${esc(it.ar)}</span><span class="ds">${esc(it.d)}</span>${price(it)}<span class="br">${where(it.h)}</span></button></li>`;
+// مسرح واحد لكل الأصناف: نفس الخلفية والإضاءة والظل والانعكاس. البخار للساخن، والضباب البارد للمثلّج.
+const HOT = { hot:1, sig:1, choc:1, trad:1, tea:1, pizza:.6, manq:.6, calz:.6, mini:.5, past:.5, crois:.5, sour:.5, plates:.6 };
+const COLD = { matcha:1, season:1, iced:1, chill:1, chill2:1, smooth:1, icetea:1, star:1, soda:1, juice:1, soft:.8 };
+const at0 = id => { const c = cell(id); return `background-image:${c.u};background-position:${c.p}`; };
+const pic = id => `<span class="ph" style="${at0(id)}"></span>`;
+const actor = it => { const [,,bw,bx] = PICS[it.img], c = cell(it.img), m = `-webkit-mask-image:${c.u};mask-image:${c.u};-webkit-mask-position:${c.p};mask-position:${c.p}`;
+  return `<span class="actor"><span class="sh" style="--bw:${bw}%;--bx:${bx}%"></span><span class="spin"><span class="ph ref" style="${at0(it.img)}"></span><span class="ph" style="${at0(it.img)}"></span><span class="glint" style="${m}"></span></span></span>`; };
+const vapour = it => HOT[it.s.id] || COLD[it.s.id] ? `<canvas class="vap${HOT[it.s.id] ? "" : " cold"}" data-v="${it.img}" data-k="${HOT[it.s.id] || -COLD[it.s.id]}" aria-hidden="true"></canvas>` : '';
+const stage = it => `${actor(it)}${vapour(it)}`;
 
-const live = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)), { rootMargin:'0px 0px -4% 0px' });
+// رسم البخار: 60 صورة من محاكاة حقيقية (img/steam.webp)، بترسمها كل الكاسات الظاهرة على الشاشة.
+const puff = new Image(), calmly = matchMedia('(prefers-reduced-motion:reduce)').matches, air = new Set(); let ticking = 0, lastDraw = 0;
+if (!calmly) puff.src = 'img/steam.webp';
+const drawAir = now => {
+  ticking = air.size ? requestAnimationFrame(drawAir) : 0; if (now-lastDraw < 32 || !puff.naturalWidth) return; lastDraw = now;
+  air.forEach(c => {
+    if (!c.isConnected) return air.delete(c);
+    const w = c.clientWidth, h = c.clientHeight, q = Math.min(2, devicePixelRatio || 1); if (!w) return;
+    if (c.width !== Math.round(w*q)) { c.width = Math.round(w*q); c.height = Math.round(h*q); }
+    const g = c.getContext('2d'), k = +c.dataset.k, [,,bw,bx,top,tw,tx] = PICS[c.dataset.v], P = +getComputedStyle(c).getPropertyValue('--pw') * w, L = (w-P)/2, base = +getComputedStyle(c).getPropertyValue('--fl') * h;
+    c.t0 ??= now - (parseInt(c.dataset.v.split('-')[1])*917 % 4000); const age = Math.min(1, (now-(c.born ??= now))/1400);
+    const f = (now-c.t0)/1000*17 % 60, i = Math.floor(f), m = f-i;
+    g.setTransform(q,0,0,q,0,0); g.clearRect(0,0,w,h);
+    const put = (x,y,sw,sh,al,flip) => [[i,1-m],[(i+1)%60,m]].forEach(([n,a]) => { g.globalAlpha = al*a*age; g.save(); g.translate(x,y); g.scale(flip?-1:1, k<0?-1:1); g.drawImage(puff, n%10*144, Math.floor(n/10)*192, 144, 192, -sw/2, -sh, sw, sh); g.restore(); });
+    if (k > 0) { const y = base-(96.7-top)/100*P, sw = Math.max(tw/100*P*1.55, P*.62), sh = Math.max(y*1.08, P*.62); put(L+tx/100*P, y+P*.085, sw, sh, .95*k); }
+    else [[-.34,0],[.30,1]].forEach(([o,fl]) => put(L+bx/100*P+o*P, base-P*.13, P*1.15, P*.2, .85*-k, fl));
+  });
+};
+const breathe = (c,on) => { if (!c || calmly) return; if (on) { c.born = null; air.add(c); if (!ticking) ticking = requestAnimationFrame(drawAir); } else air.delete(c); };
+const price = it => `<span class="price"><b>${jd(it.p)}</b> د.أ${it.old ? ` <s>${jd(it.old)}</s>` : ''}</span>`;
+const card = (it,i) => `<li style="--i:${i%4}"><button class="it" data-key="${it.key}" aria-haspopup="dialog"><span class="pane">${stage(it)}${it.tag ? `<em>عرض ${it.tag}</em>` : it.old ? '<em>خصم 40%</em>' : ''}</span><span class="nm">${esc(it.ar)}</span><span class="ds">${esc(it.d)}</span>${price(it)}<span class="br">${where(it.h)}</span></button></li>`;
+
+const live = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('live', e.isIntersecting); breathe(e.target.querySelector('.vap'), e.isIntersecting); }), { rootMargin:'0px 0px -4% 0px' });
 const STEP = 12; let house = MENU[0], sec = house.secs[0], shown = STEP, list = [];
 const paint = (from=0) => {
-  if (!from) { live.disconnect(); $('items').innerHTML = ''; }
+  if (!from) { live.disconnect(); air.clear(); $('items').innerHTML = ''; }
   $('items').insertAdjacentHTML('beforeend', list.slice(from,shown).map(card).join(''));
   [...$('items').children].slice(from).forEach(e => live.observe(e));
   $('moreitems').hidden = shown >= list.length;
@@ -71,15 +90,19 @@ const buy = h => `<h4>اطلبه من</h4><div class="buy">${[TAL[h.id] && ['tal
 
 // صفحة الصنف
 const dlg = $('sheet'); let cur = null, run = [];
-const open = (key,from) => {
+const open = (key,from,dir=0) => {
   const it = all.find(i => i.key === key); if (!it) return; cur = it; run = from || all.filter(i => i.s === it.s);
   const l = at(it.h.br);
   const places = l.length ? `<p class="note">${l.length === 1 ? 'متوفر بفرع الشوكولاتة.' : `متوفر بـ${BR[it.h.br]}.`} اضغط اسم الفرع وشوفه على الخريطة.</p><ul class="brs">${l.map((b,j) => `<li><button data-b="${b.i}"${b.d < 150 && !j ? ' class="closest"' : ''}>${b.n}${b.d < 150 ? ` <small>${distText(b.d)}</small>` : ''}</button></li>`).join('')}</ul>` : '<p class="note">اتصل واسأل عن أقرب فرع بيقدّم أصناف هيلثي: <a href="tel:+962790791111"><bdi>079 079 1111</bdi></a></p>';
-  $('sheetin').innerHTML = `<div class="big" style="--c:#${it.c};--f:7s;--d:0s">${fx(it,2)}<span class="lift">${pic(it.img)}</span></div><div class="info"><p class="crumb">${it.h.ar}، ${it.s.ar}</p><h3 id="sheett">${esc(it.ar)}</h3><p class="en" lang="en" dir="ltr">${esc(it.en)}</p>${price(it)}<p>${esc(it.d)}</p>${it.tag ? '<p class="deal">عليه عرض 1+1 بتطبيق معروف.</p>' : ''}${buy(it.h)}<h4>الفروع</h4>${places}</div>`;
+  const old = dir && !calmly && $('sheetin').querySelector('.actor');
+  $('sheetin').innerHTML = `<div class="big">${stage(it)}</div><div class="info"><p class="crumb">${it.h.ar}، ${it.s.ar}</p><h3 id="sheett">${esc(it.ar)}</h3><p class="en" lang="en" dir="ltr">${esc(it.en)}</p>${price(it)}<p>${esc(it.d)}</p>${it.tag ? '<p class="deal">عليه عرض 1+1 بتطبيق معروف.</p>' : ''}${buy(it.h)}<h4>الفروع</h4>${places}</div>`;
   dlg.classList.remove('in'); if (!dlg.open) dlg.showModal(); $('sheetin').scrollTop = 0; void dlg.offsetWidth; dlg.classList.add('in');
+  const big = $('sheetin').querySelector('.big'); big.style.setProperty('--from', dir ? `${-dir*70}%` : '0%'); big.classList.toggle('swap', !!dir); breathe(big.querySelector('.vap'), true);
+  if (old) { old.classList.add('gone'); old.style.setProperty('--to', `${dir*70}%`); big.append(old); old.addEventListener('animationend', e => { if (e.target === old) old.remove(); }); }
+ 
   $('prev').disabled = run.indexOf(it) <= 0; $('next').disabled = run.indexOf(it) >= run.length-1;
 };
-const step = d => { const n = run[run.indexOf(cur)+d]; if (n) open(n.key, run); };
+const step = d => { const n = run[run.indexOf(cur)+d]; if (n) open(n.key, run, d); };
 $('items').onclick = e => { const b = e.target.closest('[data-key]'); if (b) open(b.dataset.key, list); };
 document.addEventListener('click', e => { const b = e.target.closest('[data-item]'); if (b) open(b.dataset.item); });
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('shut').onclick = () => dlg.close();
