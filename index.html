@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>موقع بن معروف</title>
+<meta name="claude:search" content="Arabic homepage concept for a premium Jordanian coffee house in its own black, white and gold identity. A 3D gold calligraphy emblem bursts into dust, becomes a coffee bean, then fills the brand's black cup with latte art. Drinks showcase, filterable menu, capsules film, Google ratings by branch and an interactive map of 64 branches.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header id="top">
+  <a class="brand" href="#top" aria-label="بن معروف، الصفحة الرئيسية"><i class="emblem"></i><b>MAROUF</b></a>
+  <nav aria-label="القائمة الرئيسية">
+    <a href="#drinks">مشروباتنا</a><a href="#menu">المنيو</a><a href="#cafe">الكافيه</a><a href="#story">حكايتنا</a><a href="#reviews">آراء الزبائن</a><a href="#branches">فروعنا</a>
+  </nav>
+  <a class="btn gold" href="#order">اطلب الآن</a>
+</header>
+
+<main>
+<div class="film" id="film">
+  <div class="stage" aria-hidden="true"><canvas id="scene"></canvas></div>
+  <section class="panel hero">
+    <div class="copy">
+      <h1><span>طعمها</span> <span>معروف</span></h1>
+      <p>كوفي هاوس أردني. قهوة مختصة، ومخبوزات طازة، وقعدة بتشبهك، من عمّان لهونغ كونغ وشيكاغو.</p>
+      <div class="row"><a class="btn gold" href="#drinks">شوف المشروبات</a><a class="btn line" href="#branches">أقرب فرع إلك</a></div>
+    </div>
+  </section>
+  <section class="panel bean">
+    <span class="ghost" aria-hidden="true">الحبة</span>
+    <div class="copy"><h2>كل كاسة<br>بتبدأ بحبة</h2><p>من إثيوبيا والبرازيل وكولومبيا واليمن. بنختارها خضرا، وبنحمّصها على مهل.</p></div>
+  </section>
+  <section class="panel crack" data-light>
+    <span class="ghost" aria-hidden="true">الطحنة</span>
+    <div class="copy"><h2>لحظة<br>الطحن</h2><p>الريحة أول إشي بيوصلك لما تفتح باب الفرع.</p></div>
+  </section>
+  <section class="panel pour" data-light>
+    <span class="ghost" aria-hidden="true">الشوت</span>
+    <div class="copy"><h2>إسبريسو،<br>وبعده الحليب</h2><p>شوت مركّز بأسفل الكاسة، وحليب مبخّر فوقه على مهل.</p></div>
+  </section>
+  <section class="panel ready">
+    <div class="copy"><h2>تفضّل،<br>كاستك جاهزة</h2><p>هلأ اختار شو نفسك تشرب.</p><div class="row"><a class="btn gold" href="#drinks">يلا نختار</a></div></div>
+  </section>
+</div>
+
+<section class="show" id="drinks" aria-label="مشروباتنا وحلوياتنا">
+  <div class="pin">
+    <div class="track" id="track"></div>
+    <div class="chips" id="chips" role="group" aria-label="اختر صنف"></div>
+    <i class="bar" id="bar" aria-hidden="true"></i>
+  </div>
+</section>
+
+<section class="menu" id="menu" data-light>
+  <div class="head"><h2 data-in>المنيو</h2><p data-in>هاي عيّنة من 297 صنف عندنا، بين الكافيه والمخبز والشوكولاتة وقهوة البيت.</p>
+  <div class="chips" id="tabs" role="group" aria-label="فلترة المنيو"></div></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="caps" id="capsules">
+  <div class="screen"><video id="vid" src="img/capsules.mp4" poster="img/capsules.webp" width="1600" height="694" muted loop playsinline preload="metadata" aria-label="فيلم كبسولات بن معروف"></video>
+  <button id="play" aria-pressed="false">إيقاف الفيديو</button></div>
+  <div class="capt"><h2 data-in>طعم الكافيه، ببيتك</h2><p data-in>12 نكهة كبسولات: كلاسيك، ريستريتو، لونغو، كراميل، فانيلا، بندق، برازيلي، كولومبي، إثيوبي، تركي، موسمي، وبدون كافيين.</p></div>
+</section>
+
+<section class="cafe" id="cafe">
+  <h2 class="slide" id="slide" aria-hidden="true">قعدة معروف</h2>
+  <div class="shots">
+    <figure data-drift="-60"><img src="img/hx-kitchen.webp" alt="باريستا خلف كاونتر معروف وأمامه كيك ومعجنات" loading="lazy"><figcaption><h3>كاونتر بيفتح النفس</h3><p>كيك ومعجنات وسلطات وسندويشات، من مطبخنا الخاص.</p></figcaption></figure>
+    <figure class="tall" data-drift="40"><img src="img/hx-cafe.webp" alt="معروف كافيه ليلًا، طابقين مع تراس وخدمة سيارات" loading="lazy"><figcaption><h3>تراس ودرايف ثرو</h3><p>انزل اقعد، أو خذ قهوتك من شباك السيارة بالفروع اللي فيها الخدمة.</p></figcaption></figure>
+    <figure data-drift="-20"><img src="img/hx-branch.webp" alt="واجهة فرع بن معروف وعليها الشعار الخطي" loading="lazy"><figcaption><h3>الكرة الذهبية</h3><p>وين ما شفتها، بتعرف إنك وصلت.</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="house" data-light><h2 data-in>ستة أسماء، بيت واحد</h2><div class="logos" id="logos"></div></section>
+
+<section class="story" id="story">
+  <div class="head"><h2 data-in>من محل صغير بوسط عمّان</h2><p data-in>فتحه الشيخ محمود أبو عودة سنة 1978، وكبر فيه ابنه إسماعيل. اضغط على أي سنة وشوف شو صار.</p></div>
+  <div class="years" id="years"></div>
+</section>
+
+<section class="award" data-light>
+  <div><h2 data-in>جائزة الملك عبدالله الثاني للتميّز</h2><p data-in>أرفع تكريم للتميّز بالأردن، وبن معروف من الشركات اللي أخذته.</p></div>
+  <img src="img/hx-award.webp" alt="صورة جماعية من حفل توزيع جوائز الملك عبدالله الثاني للتميّز" loading="lazy">
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="score"><div><b class="num" id="avg">4.3</b><i class="stars" id="avgstars"></i><p id="total"></p></div>
+  <blockquote><p>«اذا في ٧ نجوم عشان الموظفين بعطيهم»</p><cite>من تقييم على Google، فرع الجاردنز</cite></blockquote></div>
+  <div class="belt" id="belt" tabindex="0" aria-label="شو بيحكوا الزبائن عن الفروع"></div>
+  <div class="rank"><h3>تقييم كل فرع</h3><ul id="rank"></ul><button class="btn line" id="more" aria-expanded="false">كل الفروع</button></div>
+  <p class="src">الأرقام من خرائط Google بتاريخ 27 كانون الأول 2026، لـ 22 موقع. النصوص تلخيص منّا لتقييمات منشورة.</p>
+</section>
+
+<section class="branches" id="branches">
+  <div class="head"><h2 data-in>64 فرع، وواحد منهم قريب</h2></div>
+  <div class="finder">
+    <div class="side">
+      <label for="q">دوّر على منطقتك</label>
+      <input id="q" type="search" placeholder="مثلًا: خلدا، عبدون، إربد" autocomplete="off">
+      <div class="chips" id="kinds" role="group" aria-label="نوع الفرع"></div>
+      <button class="btn gold" id="near">أقرب فرع إلي</button>
+      <p id="status" role="status"></p>
+      <ul id="list"></ul>
+    </div>
+    <div class="map" id="map">
+      <svg id="svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><path id="land"/><path id="r2"/><path id="r1"/><path id="flow"/></svg>
+      <div id="pins"></div>
+      <div class="zoom"><button id="zin" aria-label="تكبير">+</button><button id="zout" aria-label="تصغير">−</button></div>
+      <div class="views"><button data-view="amman" aria-pressed="true">عمّان</button><button data-view="jordan" aria-pressed="false">كل الأردن</button></div>
+      <div class="card" id="card" hidden></div>
+      <small>الشوارع: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></small>
+    </div>
+  </div>
+  <div class="abroad"><h3>وبرا الأردن</h3><ul>
+    <li><b>هونغ كونغ</b><bdi>8 Observatory Rd, Tsim Sha Tsui</bdi><bdi>3-3A Humphreys Ave, Tsim Sha Tsui</bdi></li>
+    <li><b>شيكاغو</b><bdi>15022 LaGrange Rd, Orland Park, IL</bdi></li>
+    <li><b>بغداد</b><span>فندق بابل روتانا</span><span>بالمز أوف بغداد</span></li></ul></div>
+</section>
+
+<section class="order" id="order" data-light>
+  <div class="phone"><img src="img/phone.webp" alt="تطبيق بن معروف على الموبايل" loading="lazy"></div>
+  <div class="copy2"><h2 data-in>قهوتك بلمسة واحدة</h2><p data-in>نزّل التطبيق واطلب من موبايلك.</p>
+    <div class="row"><a class="btn dark" href="https://apps.apple.com/jo/app/marouf/id6446931832">تطبيق آيفون</a><a class="btn dark" href="https://play.google.com/store/apps/details?id=tech.evokey.marouf">تطبيق أندرويد</a></div>
+    <p>أو احكي معنا: <a href="tel:+962790791111"><bdi>079 079 1111</bdi></a></p></div>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo-light.png" width="356" height="289" alt="Marouf Coffee">
+  <nav aria-label="روابط التذييل"><a href="#drinks">مشروباتنا</a><a href="#menu">المنيو</a><a href="#cafe">الكافيه</a><a href="#reviews">آراء الزبائن</a><a href="#branches">فروعنا</a><a href="https://www.instagram.com/maroufcoffeeofficial/">إنستغرام</a><a href="https://www.facebook.com/MaroufCoffee">فيسبوك</a></nav>
+  <p>شارع المطار، مجمع جاموس بلازا، عمّان</p>
+  <small>نموذج تصميم أولي للعرض، وليس الموقع الرسمي.</small>
+</footer>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
