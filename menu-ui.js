@@ -44,7 +44,7 @@ const breathe = (c,on) => { if (!c || calmly) return; if (on) { c.born = null; a
 const price = it => `<span class="price"><b>${jd(it.p)}</b> د.أ${it.old ? ` <s>${jd(it.old)}</s>` : ''}</span>`;
 const card = (it,i) => `<li style="--i:${i%4}"><button class="it" data-key="${it.key}" aria-haspopup="dialog"><span class="pane">${stage(it)}${it.tag ? `<em>عرض ${it.tag}</em>` : it.old ? '<em>خصم 40%</em>' : ''}</span><span class="nm">${esc(it.ar)}</span><span class="ds">${esc(it.d)}</span>${price(it)}<span class="br">${where(it.h)}</span></button></li>`;
 
-const live = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('live', e.isIntersecting); breathe(e.target.querySelector('.vap'), e.isIntersecting); }), { rootMargin:'0px 0px -4% 0px' });
+const live = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('live', e.isIntersecting); if (e.isIntersecting) e.target.classList.add('seen'); breathe(e.target.querySelector('.vap'), e.isIntersecting); }), { rootMargin:'0px 0px -4% 0px' });
 const STEP = 12; let house = MENU[0], sec = house.secs[0], shown = STEP, list = [];
 const paint = (from=0) => {
   if (!from) { [...$('items').children].forEach(li => { live.unobserve(li); air.delete(li.querySelector('.vap')); }); $('items').innerHTML = ''; }
