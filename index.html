@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
-<link rel="stylesheet" href="site.css?v=21">
+<link rel="stylesheet" href="site.css?v=22">
 </head>
 <body><script>try{const q=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang");if(q==="en"){document.documentElement.dir="ltr";document.documentElement.lang="en"}}catch{}</script>
 <header id="top">
@@ -53,9 +53,24 @@
   </section>
   <section class="panel ready">
     <img width="430" height="543" class="still" src="img/m-spanish.webp" alt="" loading="lazy">
-    <div class="copy"><h2>تفضّل،<br>كاستك جاهزة</h2><p>هلأ اختار شو نفسك تشرب.</p><div class="row"><a class="btn gold" href="#drinks">يلا نختار</a></div></div>
+    <div class="copy"><h2>تفضّل،<br>كاستك جاهزة</h2><p>وورا هالكاسة حكاية بلّشت سنة 1978.</p><div class="row"><a class="btn gold" href="#story">احكيلي الحكاية</a><a class="btn line" href="#drinks">يلا نختار</a></div></div>
   </section>
 </div>
+
+<section class="tale" id="story" aria-label="حكاية معروف">
+  <div class="tpin">
+    <div class="tbg" id="tbg" aria-hidden="true"></div>
+    <canvas id="thread" aria-hidden="true"></canvas>
+    <div class="tcopy"><b class="tyear" id="tyear" aria-hidden="true">1978</b><div class="tlist" id="tlist"></div></div>
+    <a class="tskip" href="#drinks">تخطّى الحكاية</a>
+    <div class="tdots" id="tdots" role="group" aria-label="سنوات الحكاية"></div>
+  </div>
+</section>
+
+<section class="award" data-light>
+  <div><h2 data-in>جائزة الملك عبدالله الثاني للتميّز</h2><p data-in>أرفع تكريم للتميّز بالأردن، وبن معروف من الشركات اللي أخذته.</p></div>
+  <img width="1000" height="1069" src="img/hx-award.webp" alt="صورة جماعية من حفل توزيع جوائز الملك عبدالله الثاني للتميّز" loading="lazy">
+</section>
 
 <section class="show" id="drinks" aria-label="مشروباتنا وحلوياتنا">
   <div class="pin">
@@ -109,17 +124,6 @@
     <ul class="items strip" id="unitl"></ul>
     <div class="unitn"><button id="unitp" aria-label="السابق">→</button><button id="unitx" aria-label="التالي">←</button></div>
   </div>
-</section>
-
-<section class="story" id="story">
-  <div class="head"><h2 data-in>من محل صغير بوسط عمّان</h2><p data-in>فتحه الشيخ محمود أبو عودة سنة 1978، وكبر فيه ابنه إسماعيل. اضغط على أي سنة وشوف شو صار.</p></div>
-  <dl class="facts" id="facts"></dl>
-  <div class="years" id="years"></div>
-</section>
-
-<section class="award" data-light>
-  <div><h2 data-in>جائزة الملك عبدالله الثاني للتميّز</h2><p data-in>أرفع تكريم للتميّز بالأردن، وبن معروف من الشركات اللي أخذته.</p></div>
-  <img width="1000" height="1069" src="img/hx-award.webp" alt="صورة جماعية من حفل توزيع جوائز الملك عبدالله الثاني للتميّز" loading="lazy">
 </section>
 
 <section class="reviews" id="reviews">
@@ -194,13 +198,14 @@
   <button class="btn line langf" data-lang data-long="1" data-ar>English</button>
   <small>نموذج تصميم أولي للعرض، وليس الموقع الرسمي.</small>
 </footer>
-<script src="en.js?v=21"></script>
-<script src="data.js?v=21"></script>
-<script src="site.js?v=21"></script>
-<script src="menu.js?v=21"></script>
-<script src="menu-pics.js?v=21"></script>
-<script src="menu-ui.js?v=21"></script>
-<script src="near.js?v=21"></script>
-<script type="module" src="scene.js?v=21" onerror="document.documentElement.classList.add('nogl')"></script>
+<script src="en.js?v=22"></script>
+<script src="data.js?v=22"></script>
+<script src="site.js?v=22"></script>
+<script src="tale.js?v=22"></script>
+<script src="menu.js?v=22"></script>
+<script src="menu-pics.js?v=22"></script>
+<script src="menu-ui.js?v=22"></script>
+<script src="near.js?v=22"></script>
+<script type="module" src="scene.js?v=22" onerror="document.documentElement.classList.add('nogl')"></script>
 </body>
 </html>

@@ -497,6 +497,40 @@ const D = {}; `
 ورشة كوكيز للصغار|Cookie workshop for children
 أساسيات صناعة الكوكيز، خطوة بخطوة.|The basics of cookie making, step by step.
 شوف الفرع على الخريطة|See the branch on the map
+وورا هالكاسة حكاية بلّشت سنة 1978.|There's a story behind this cup. It began in 1978.
+احكيلي الحكاية|Tell me the story
+تخطّى الحكاية|Skip the story
+حكاية معروف|The Marouf story
+سنوات الحكاية|Years of the story
+الشيخ محمود فتح محل صغير|Sheikh Mahmoud opened a small shop
+بقلب عمّان، على الأمانة وثقة الناس.|In the heart of Amman, built on integrity and people's trust.
+وابنه جنبه|And his son
+إسماعيل كبر بنفس المحل|Ismail grew up in that shop
+وتعلّم من أبوه الشغل، وكيف يتعامل مع الناس.|Learning the trade, and how to treat people, at his father's side.
+وإسماعيل تعلّق بالبن|Ismail fell for coffee
+صار يدرس أنواعه، ويجرّب التحميص والتحضير.|He studied the varieties and experimented with roasting and brewing.
+من إيد لإيد|Hand to hand
+الأب بدا، والابن كمّل|The father began, the son carried on
+نصيحة الأب: ابنِ شغلك على الأمانة، وأتقن اللي بتقدمه، لأنه الثقة هي الإرث اللي بيضل.|A father's advice: work with integrity, perfect what you offer. Trust is the legacy that lasts.
+وصار للحكاية اسم: بن معروف|The story got a name: Marouf Coffee
+تأسست الشركة، ومعها مصنعها.|The company was founded, along with its own factory.
+أول فرع، على طريق المطار|The first branch, on Airport Road
+من هون بلّشت الفروع.|This is where the branches began.
+والقصة صارت كوفي هاوس|Then came the coffee house
+أول معروف كافيه، ومعه القعدة.|The first Marouf Café, and a place to sit together.
+وفتحنا مطبخنا|We opened our own kitchen
+معجنات وسلطات وسندويشات، من مطبخنا الخاص.|Pastries, salads and sandwiches, made in-house.
+وأكاديمية للباريستا|And a barista academy
+لأنه ورا كل كاسة إيد بتعرف شغلها.|Because behind every cup is a hand that knows its craft.
+وطلعنا برا الأردن|We went beyond Jordan
+هونغ كونغ والعراق وأمريكا.|Hong Kong, Iraq and the USA.
+وقهوة مختصة|And specialty coffee
+أول كافيه لمعروف للقهوة المختصة.|The first Marouf café for specialty coffee.
+واليوم|Today
+اليوم|Today
+بلّشها الأب، وكمّلها الابن|Begun by a father, carried on by his son
+أقرب فرع إلك|Nearest branch
+شوف المنيو|See the menu
 من محل صغير بوسط عمّان|From a small shop in downtown Amman
 فتحه الشيخ محمود أبو عودة سنة 1978، وكبر فيه ابنه إسماعيل. اضغط على أي سنة وشوف شو صار.|Opened by Sheikh Mahmoud Abu Odeh in 1978, where his son Ismail grew up. Tap any year to see what happened.
 محل صغير بوسط عمّان، واسم بيكبر بالسمعة.|A small downtown shop, and a name that grew by reputation.
@@ -597,6 +631,7 @@ const D = {}; `
 `.trim().split('\n').forEach(l => { const i = l.indexOf('|'); D[l.slice(0,i)] = l.slice(i+1); });
 const AR = /[\u0600-\u06ff]/, unit = s => s.replace(' متر',' m').replace(' كم',' km');
 const R = [
+  [/^(\d+) فرع بالأردن، و(\d+) صنف\.$/, m => `${m[1]} branches in Jordan and ${m[2]} items on the menu.`],
   [/^([\d.,]+) (?:غرام)\.$/, m => `${m[1]} g.`], [/^([\d.]+) كيلو\.$/, m => `${m[1]} kg.`], [/^(\d+) مل\.$/, m => `${m[1]} ml.`], [/^(\d+) كبسولات\.$/, m => `${m[1]} capsules.`],
   [/^الأقرب: (.+)، ([\d.]+ (?:كم|متر))$/, m => `Nearest: ${tr(m[1])}, ${unit(m[2])}`], [/^([\d.]+ (?:كم|متر))$/, m => unit(m[1])],
   [/^أقرب فرع(?: إلك)?: (.+)$/, m => `Nearest branch: ${tr(m[1])}`], [/^(.+)، على بعد (.+) تقريبًا\.$/, m => `${tr(m[1])}, about ${unit(m[2])} away.`],

@@ -29,10 +29,7 @@ const sync = () => { play.setAttribute('aria-label', wanted ? 'إيقاف الف
 play.onclick = () => { wanted = !wanted; wanted ? vid.play().catch(()=>{}) : vid.pause(); sync(); }; sync();
 new IntersectionObserver(e => { e[0].isIntersecting && wanted ? vid.play().catch(()=>{ wanted = false; sync(); }) : vid.pause(); }, { threshold:.2 }).observe(vid);
 
-// ---------- house, story ----------
-const years = [['1978','story','محل صغير بوسط عمّان، واسم بيكبر بالسمعة.'],['2018','hx-factory','تأسيس الشركة والمصنع.'],['2019','hx-branch','أول فرع، على طريق المطار.'],['2020','hx-cafe','أول معروف كافيه، والقصة صارت كوفي هاوس.'],['2021','hx-kitchen','مطبخ خاص للمعجنات والسلطات والسندويشات.'],['2022','hx-academy','أكاديمية معروف لتدريب الباريستا.'],['2023','hx-export','وصلنا هونغ كونغ والعراق وأمريكا.'],['2025','hx-special','أول كافيه للقهوة المختصة.']];
-$('years').innerHTML = years.map(([y,img,t],i) => `<button class="year" aria-expanded="${i===3}"><img src="img/${img}.webp" alt="" loading="lazy"><b>${y}</b><span>${t}</span></button>`).join('');
-all('.year').forEach(b => { const open = () => all('.year').forEach(o => o.setAttribute('aria-expanded', o===b)); b.onclick = open; if (matchMedia('(hover:hover) and (min-width:821px)').matches) b.onpointerenter = open; });
+
 
 // ---------- reviews: Google Maps ratings, 27 Dec 2026 ----------
 const rated = [['أورلاند بارك، شيكاغو',4.5,792],['تسيم شا تسوي، هونغ كونغ',4.6,676],['طبربور، دوار المشاغل',4.2,523],['الجاردنز',4.3,504],['الإذاعة والتلفزيون',4.2,440],['طبربور 1',3.9,413],['عبدون',4.3,388],['بيكرز فيليج',4,333],['أبو نصير',4.4,286],['ضاحية الأمير راشد',4.5,252],['بدر الجديدة',4.5,245],['أم أذينة',4.2,227],['العبدلي مول',4.1,194],['الكرسي',4.3,161],['الياسمين',3.9,119],['عبدالله غوشة',4,112],['مرج الحمام',4.2,85],['خلدا العساف',4.2,68],['فيترو',4,59],['كوريدور عبدون',4.4,27],['جبل عمّان',4.9,8],['طريق المطار، الحجرة',5,2]];
@@ -112,12 +109,6 @@ let arrived = calm;
 window.pickBranch = i => { kind = 'all'; $('q').value = ''; press(all('#kinds button'), $('kinds').children[0]); list(); arrived = true; view = [...wide(VIEWS.amman)]; go(over(spots[i], 1400)); pick(i, false); };
  if (!calm) view = [...VIEWS.jordan];
 new IntersectionObserver(e => { const on = e[0].isIntersecting; map.classList.toggle('live', on); if (on && !arrived) { arrived = true; go(wide(VIEWS.amman)); } }, { threshold:.35 }).observe(map);
-
-// ---------- facts ----------
-const FACTS = [[1978,'أول محل بوسط عمّان'],[spots.length,'فرع بالأردن'],[437,'صنف بالمنيو'],[4,'بلاد: الأردن والعراق وأمريكا وهونغ كونغ']];
-$('facts').innerHTML = FACTS.map(([n,t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join('');
-if (!calm) new IntersectionObserver((e,o) => { if (!e[0].isIntersecting) return; o.disconnect(); const t0 = performance.now();
-  const run = t => { const k = clamp((t-t0)/1500), q = 1-(1-k)**4; all('#facts dd').forEach((d,i) => { const n = FACTS[i][0]; if (n !== 1978) d.textContent = Math.round(n*q); }); if (k<1) requestAnimationFrame(run); }; requestAnimationFrame(run); }, { threshold:.4 }).observe($('facts'));
 
 // ---------- scroll ----------
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold:.15, rootMargin:'0px 0px -6% 0px' });
