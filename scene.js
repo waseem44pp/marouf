@@ -88,7 +88,7 @@ const roasts = ['#8f9c62','#b9813f','#74401f','#43220f'].map(c => new T.Color(c)
 const roastAt = (r,out) => { const i=Math.min(2,Math.floor(r)); return out.copy(roasts[i]).lerp(roasts[i+1], r-i); };
 
 // ---------- grounds ----------
-const N = innerWidth<820 ? 750 : 1500;
+const N = innerWidth<820 ? 420 : 1200;
 const chip = new T.SphereGeometry(1,9,7); { const p=chip.attributes.position, q=new T.Vector3(); for (let i=0;i<p.count;i++) { q.fromBufferAttribute(p,i); const k=1+.24*Math.sin(q.x*5+1)*Math.sin(q.y*4.3)+.16*Math.sin(q.z*7+q.x*3); p.setXYZ(i,q.x*k*1.25,q.y*k*.72,q.z*k); } chip.computeVertexNormals(); }
 const grounds = new T.InstancedMesh(chip, new T.MeshStandardMaterial({ roughness:.88, envMapIntensity:.6 }), N); grounds.frustumCulled=false; scene.add(grounds);
 const bits = Array.from({length:N}, (_,i) => {
@@ -99,17 +99,17 @@ const bits = Array.from({length:N}, (_,i) => {
 
 // ---------- the calligraphic emblem ----------
 const emblem = new T.Group(), melt = { value:1 }, ASP = 1408/1472; scene.add(emblem); emblem.visible=false;
-const dustN = innerWidth<820 ? 4500 : 10000;
+const dustN = innerWidth<820 ? 2600 : 8000;
 const dustU = { uIn:{value:0}, uOut:{value:0}, uT:{value:0}, uM:{value:new T.Matrix4()}, uTo:{value:new T.Vector3()}, uPx:{value:1}, uA:{value:1} };
 let dust = null;
 const dissolve = m => { m.onBeforeCompile = q => { q.uniforms.melt=melt; q.fragmentShader='uniform float melt;\nfloat h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}\n'+q.fragmentShader
   .replace('#include <alphatest_fragment>', '#include <alphatest_fragment>\n float nz=n2(vMapUv*22.)*.65+n2(vMapUv*70.)*.35; if(nz<melt*1.08-.04) discard;')
   .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance+=vec3(1.,.72,.3)*smoothstep(.09,0.,nz-(melt*1.08-.04))*step(.001,melt)*1.1;'); }; return m; };
 const pic = new Image(); pic.onload = () => {
-  const w=900, h=Math.round(w/ASP), c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(pic,0,0,w,h);
+  const w=innerWidth<820?560:900, h=Math.round(w/ASP), c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(pic,0,0,w,h);
   const src=g.getImageData(0,0,w,h), a=new Float32Array(w*h); for (let i=0;i<a.length;i++) a[i]=src.data[i*4+3]/255;
   // rounded bevel: blurred mask as height, its slope as normals
-  let b=a.slice(), o=new Float32Array(a.length); const R=6;
+  let b=a.slice(), o=new Float32Array(a.length); const R=innerWidth<820?4:6;
   for (let pass=0;pass<3;pass++) {
     for (let y=0;y<h;y++) { let t=0; for (let x=-R;x<=R;x++) t+=b[y*w+clamp(x,0,w-1)]; for (let x=0;x<w;x++) { o[y*w+x]=t/(2*R+1); t+=b[y*w+Math.min(w-1,x+R+1)]-b[y*w+Math.max(0,x-R)]; } }
     for (let x=0;x<w;x++) { let t=0; for (let y=-R;y<=R;y++) t+=o[clamp(y,0,h-1)*w+x]; for (let y=0;y<h;y++) { b[y*w+x]=t/(2*R+1); t+=o[Math.min(h-1,y+R+1)*w+x]-o[Math.max(0,y-R)*w+x]; } }
@@ -134,7 +134,7 @@ const pic = new Image(); pic.onload = () => {
       vA=smoothstep(0.,.25,uIn)*(1.-smoothstep(.9,1.,b))*mix(1.,.75*pow(.5+.5*sin(uT*1.4+sd.x*60.),24.),a*(1.-step(.01,b))); vH=sd.w; }`,
     fragmentShader:`uniform float uA; varying float vA; varying float vH; void main(){ float d=length(gl_PointCoord-.5); float g=smoothstep(.5,0.,d); gl_FragColor=vec4(mix(vec3(.78,.52,.2),vec3(1.,.86,.58),vH),g*g*vA*uA); }` }));
   dust.frustumCulled=false; scene.add(dust); born=performance.now();
-}; pic.src='img/emblem.png';
+}; pic.src='img/emblem.webp';
 let born=0;
 
 // ---------- Marouf's black cup ----------
@@ -170,10 +170,12 @@ const steam = Array.from({length:9}, (_,i) => { const m=new T.Sprite(new T.Sprit
 const SEG=70, stream = new T.Mesh(new T.BufferGeometry(), new T.MeshPhysicalMaterial({ color:0x7a3a10, roughness:.12, clearcoat:1, clearcoatRoughness:.04 })); stream.frustumCulled=false; scene.add(stream);
 
 // ---------- layout and timeline ----------
+// إذا الجهاز ضعيف، بنخفف دقة المشهد لحالها بدل ما يعلّق
+let thrift=1, slow=0, seenF=0;
 let W=1, H=1, vw=1, vh=1, tall=false, centres=[];
 function size() {
   W=canvas.clientWidth; H=canvas.clientHeight; tall=W<=820;
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1, tall?2:1.75)); renderer.setSize(W,H,false);
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1, tall?1.6:1.75)*thrift); renderer.setSize(W,H,false);
   camera.aspect=W/H; camera.updateProjectionMatrix();
   vh=2*Math.tan(camera.fov*Math.PI/360)*DIST; vw=vh*camera.aspect;
   const top=film.getBoundingClientRect().top+scrollY; centres=panels.map(p=>{ const b=p.getBoundingClientRect(); return b.top+scrollY-top+b.height/2-innerHeight/2; });
@@ -190,7 +192,8 @@ addEventListener('pointermove', e => { mx=e.clientX/innerWidth-.5; my=e.clientY/
 function frame(ms) {
   requestAnimationFrame(frame);
   if (!shown) return;
-  const goal=where(); const dt=Math.min(.1,(ms-was)/1000); was=ms; s = calm ? goal : s+(goal-s)*(1-Math.exp(-dt*9)); if (Math.abs(goal-s)<.0004) s=goal;
+  const goal=where(); const gap=ms-was, dt=Math.min(.1,gap/1000); was=ms;
+  if (born && ms-born>400 && gap<250) { slow+=gap; if (++seenF===40) { const f=slow/40; slow=seenF=0; if (f>21 && thrift>.55) { thrift*=.78; size(); } } } s = calm ? goal : s+(goal-s)*(1-Math.exp(-dt*9)); if (Math.abs(goal-s)<.0004) s=goal;
   const t = calm ? 0 : ms/1000; px+=(mx-px)*.06; py+=(my-py)*.06;
   const keyNow=[s,W,H,px.toFixed(3)].join(); if (calm && keyNow===lastKey && ms>6000) return; lastKey=keyNow;
 

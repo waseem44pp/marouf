@@ -2,7 +2,7 @@
 {
 const $ = id => document.getElementById(id);
 const BR = { c:'فروع الكافيه', b:'فروع البن', k:'فروع المخبز', s:'فرع الشوكولاتة' };
-const HERO = { cafe:'3-21', coffee:'2-37', bakery:'3-106', choco:'5-21', healthy:'1-9' };
+// صور أزرار الأقسام بملف صغير واحد: img/houses.webp (سبانش لاتيه، حبوب، كرواسون، دبي، سلطة) بنفس ترتيب MENU
 const esc = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const cell = id => { const [f,n] = PICS[id]; return { u:`url(img/menu/${f}.webp?v=6)`, p:`${n%4/3*100}% ${(n>>2)/2*100}%` }; };
 const jd = p => (p % 1 ? p.toFixed(2) : String(p));
@@ -26,31 +26,37 @@ const stage = it => `${actor(it)}${vapour(it)}`;
 
 // رسم البخار: 60 صورة من محاكاة حقيقية (img/steam.webp)، بترسمها كل الكاسات الظاهرة على الشاشة.
 const puff = new Image(), calmly = matchMedia('(prefers-reduced-motion:reduce)').matches, air = new Set(); let ticking = 0, lastDraw = 0;
-if (!calmly) puff.src = 'img/steam.webp';
+// البخار بينرسم مرة وحدة باللون الرمادي بدل فلتر CSS، وبيوقف وقت التمرير، وعلى أكثر من 4 بطاقات بالتلفون ما بيشتغل
+let ink = null, still = 0; const FEW = innerWidth < 821 ? 4 : 10;
+puff.onload = () => { ink = document.createElement('canvas'); ink.width = puff.naturalWidth; ink.height = puff.naturalHeight; const g = ink.getContext('2d'); g.drawImage(puff,0,0); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#2b2420'; g.fillRect(0,0,ink.width,ink.height); };
+
+addEventListener('scroll', () => { still = performance.now()+140; }, { passive:true });
 const drawAir = now => {
-  ticking = air.size ? requestAnimationFrame(drawAir) : 0; if (now-lastDraw < 32 || !puff.naturalWidth) return; lastDraw = now;
+  ticking = air.size ? requestAnimationFrame(drawAir) : 0; if (now-lastDraw < 40 || !ink || now < still || document.hidden) return; lastDraw = now; let done = 0;
   air.forEach(c => {
-    if (!c.isConnected) return air.delete(c);
-    const w = c.clientWidth, h = c.clientHeight, q = Math.min(2, devicePixelRatio || 1); if (!w) return;
+    if (!c.isConnected) return air.delete(c); if (done++ >= FEW) return;
+    const w = c.clientWidth, h = c.clientHeight, q = .75; if (!w) return;
     if (c.width !== Math.round(w*q)) { c.width = Math.round(w*q); c.height = Math.round(h*q); }
     const g = c.getContext('2d'), k = +c.dataset.k, [,,bw,bx,top,tw,tx] = PICS[c.dataset.v], P = +getComputedStyle(c).getPropertyValue('--pw') * w, L = (w-P)/2, base = +getComputedStyle(c).getPropertyValue('--fl') * h;
     c.t0 ??= now - (parseInt(c.dataset.v.split('-')[1])*917 % 4000); const age = Math.min(1, (now-(c.born ??= now))/1400);
     const f = (now-c.t0)/1000*17 % 60, i = Math.floor(f), m = f-i;
     g.setTransform(q,0,0,q,0,0); g.clearRect(0,0,w,h);
-    const put = (x,y,sw,sh,al,flip) => [[i,1-m],[(i+1)%60,m]].forEach(([n,a]) => { g.globalAlpha = al*a*age; g.save(); g.translate(x,y); g.scale(flip?-1:1, k<0?-1:1); g.drawImage(puff, n%10*144, Math.floor(n/10)*192, 144, 192, -sw/2, -sh, sw, sh); g.restore(); });
+    const put = (x,y,sw,sh,al,flip) => [[i,1-m],[(i+1)%60,m]].forEach(([n,a]) => { g.globalAlpha = al*a*age; g.save(); g.translate(x,y); g.scale(flip?-1:1, k<0?-1:1); g.drawImage(ink, n%10*144, Math.floor(n/10)*192, 144, 192, -sw/2, -sh, sw, sh); g.restore(); });
     { const y = base-(88.3-top)/100*P, sw = Math.max(tw/100*P*1.55, P*.62), sh = Math.max(y*1.08, P*.62); put(L+tx/100*P, y+P*.085, sw, sh, .95*k); }
   });
 };
-const breathe = (c,on) => { if (!c || calmly) return; if (on) { c.born = null; air.add(c); if (!ticking) ticking = requestAnimationFrame(drawAir); } else air.delete(c); };
+const breathe = (c,on) => { if (!c || calmly) return; if (on) { if (!puff.src) puff.src = 'img/steam.webp'; c.born = null; air.add(c); if (!ticking) ticking = requestAnimationFrame(drawAir); } else air.delete(c); };
 const price = it => `<span class="price"><b>${jd(it.p)}</b> د.أ${it.old ? ` <s>${jd(it.old)}</s>` : ''}</span>`;
 const card = (it,i,wide) => `<li${wide ? ' class="wide"' : ''} style="--i:${i%4}"><button class="it" data-key="${it.key}" aria-haspopup="dialog"><span class="pane">${stage(it)}${it.tag ? `<em>عرض ${it.tag}</em>` : it.old ? '<em>خصم 40%</em>' : ''}</span><span class="nm">${esc(NM(it))}</span><span class="ds">${esc(it.d)}</span>${price(it)}<span class="br">${where(it.h)}</span></button></li>`;
 
 const live = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('live', e.isIntersecting); if (e.isIntersecting) e.target.classList.add('seen'); breathe(e.target.querySelector('.vap'), e.isIntersecting); }), { rootMargin:'0px 0px -4% 0px' });
+// صور الأصناف بتحمّل قبل ما توصلها بشوي، مش كلها مرة وحدة
+const soon = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('load'); soon.unobserve(e.target); } }), { rootMargin:'900px 600px' });
 const STEP = 12; let house = MENU[0], sec = house.secs[0], shown = STEP, list = [];
 const paint = (from=0) => {
   if (!from) { [...$('items').children].forEach(li => { live.unobserve(li); air.delete(li.querySelector('.vap')); }); $('items').innerHTML = ''; }
   $('items').insertAdjacentHTML('beforeend', list.slice(from,shown).map((it,i) => card(it, from+i, !from && !i && list.length%2 === 1 && list.length > 2)).join(''));
-  [...$('items').children].slice(from).forEach(e => live.observe(e));
+  [...$('items').children].slice(from).forEach(e => { live.observe(e); soon.observe(e); });
   $('moreitems').hidden = shown >= list.length;
 };
 const center = () => { const w = $('secs'), b = w.querySelector('[aria-pressed=true]'); if (!b) return; const r = b.getBoundingClientRect(), q = w.getBoundingClientRect(); w.scrollBy({ left:r.left+r.width/2-q.left-q.width/2, behavior:'smooth' }); };
@@ -97,7 +103,7 @@ const show = (h,s,jump) => {
   $('secs').hidden = false; $('st').textContent = s.ar; $('sd').textContent = s.d; paint(); center(); glide($('secs')); glide($('houses'));
   if (jump && $('bench').getBoundingClientRect().top < 0) $('bench').scrollIntoView({ behavior:'instant' });
 };
-$('houses').innerHTML = MENU.map(h => `<button data-h="${h.id}">${pic(HERO[h.id])}<b>${h.ar}</b></button>`).join('');
+$('houses').innerHTML = MENU.map((h,i) => `<button data-h="${h.id}"><span class="ph" style="background-position:${i*25}% 0"></span><b>${h.ar}</b></button>`).join('');
 show(house, sec);
 $('houses').onclick = e => { const b = e.target.closest('button'); if (!b) return; const h = MENU.find(x => x.id === b.dataset.h), bench = $('bench');
   $('houses').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); glide($('houses')); if (bench.getBoundingClientRect().top < 0) bench.scrollIntoView({ behavior:'instant' });
@@ -176,7 +182,7 @@ const chipset = (box, names, on) => { box.innerHTML = names.map((n,i) => `<butto
 const suggest = fresh => {
   if (fresh || pool.length < 3) { const last = given; pool = MOOD[m1][1][m2][1]().map(i => [Math.random() + (last.includes(i) ? 1 : 0), i]).sort((a,b) => a[0]-b[0]).map(x => x[1]); }
   given = pool.splice(0,3); $('moodl').querySelectorAll('li').forEach(li => { live.unobserve(li); breathe(li.querySelector('.vap'), false); });
-  $('moodl').innerHTML = given.map((it,i) => card(it,i)).join(''); $('moodl').scrollLeft = 0; [...$('moodl').children].forEach(e => live.observe(e));
+  $('moodl').innerHTML = given.map((it,i) => card(it,i)).join(''); $('moodl').scrollLeft = 0; [...$('moodl').children].forEach(e => { live.observe(e); soon.observe(e); });
 };
 const mood = () => { chipset($('mood1'), MOOD.map(x => x[0]), m1); chipset($('mood2'), MOOD[m1][1].map(x => x[0]), m2); suggest(true); };
 $('mood1').onclick = e => { const b = e.target.closest('button'); if (b) { m1 = +b.dataset.i; m2 = 0; mood(); $('mood1').children[m1].focus({ preventScroll:true }); deal($('moodl'), -1); } };
@@ -212,7 +218,7 @@ const ends = () => { const x = Math.abs(strip.scrollLeft), m = strip.scrollWidth
 const shelf = () => {
   hush(); strip.querySelectorAll('.clip video').forEach(v => away.unobserve(v));
   strip.querySelectorAll('li').forEach(li => { live.unobserve(li); breathe(li.querySelector('.vap'), false); });
-  ul = all.filter(i => i.s === us); strip.innerHTML = unit[5] === 'ac' ? REELS.map(reel).join('') : ul.map((it,i) => card(it,i)).join(''); strip.scrollLeft = 0; clips(); [...strip.children].forEach(e => live.observe(e)); ends();
+  ul = all.filter(i => i.s === us); strip.innerHTML = unit[5] === 'ac' ? REELS.map(reel).join('') : ul.map((it,i) => card(it,i)).join(''); strip.scrollLeft = 0; clips(); [...strip.children].forEach(e => { live.observe(e); soon.observe(e); }); ends();
 };
 const mark = u => { $('logos').querySelectorAll('button').forEach((b,i) => b.setAttribute('aria-pressed', UNITS[i] === u)); glide($('logos')); };
 const enter = u => {

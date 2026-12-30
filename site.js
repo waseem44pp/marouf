@@ -138,10 +138,13 @@ const paint = () => {
   bar.classList.toggle('solid', film.getBoundingClientRect().bottom < 60);
   bar.classList.toggle('on-light', lights.some(s => { const b = s.getBoundingClientRect(); return b.top <= 36 && b.bottom > 36; }));
 };
-addEventListener('scroll', paint, { passive:true }); paint();
+let queued = 0; addEventListener('scroll', () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; paint(); }); }, { passive:true }); paint();
 const seen = el => { const b = el.getBoundingClientRect(); return b.bottom > -200 && b.top < innerHeight+200 ? (b.top+b.height/2-innerHeight/2)/innerHeight : null; };
+// بنحسب المواقع بس لما الصفحة تتحرك، أو لما سلايد المشروبات يكون على الشاشة
+let inShow = false, lastY = -1, lastW = 0, warm = 0; new IntersectionObserver(e => { inShow = e[0].isIntersecting; }).observe(sec);
 const tick = () => {
   requestAnimationFrame(tick);
+  const y = scrollY; if (y !== lastY || innerWidth !== lastW) { lastY = y; lastW = innerWidth; warm = 3; } if (!inShow && !warm) return; const moved = warm > 0; if (warm) warm--;
   const b = sec.getBoundingClientRect();
   if (b.top < innerHeight && b.bottom > 0) {
     const p = clamp(-b.top/(b.height-innerHeight)); x += (p*run-x)*.14; if (Math.abs(p*run-x)<.3) x = p*run;
@@ -151,6 +154,7 @@ const tick = () => {
       if (Math.abs(d)<1.3) { it.img.style.transform = `translate3d(${d*34}vw,${Math.sin(performance.now()/1100+i)*8}px,0) rotateY(${d*-50}deg) rotate(${d*-14}deg) scale(${1-Math.abs(d)*.25})`; it.big.style.transform = `translate3d(${d*-46}vw,0,0)`; } });
     if (chips[at].getAttribute('aria-pressed') !== 'true') { press(chips, chips[at]); const c = chips[at], box = $('chips'); if (box.scrollWidth > box.clientWidth) { const cb = c.getBoundingClientRect(), bb = box.getBoundingClientRect(); box.scrollBy({ left:cb.left+cb.width/2-bb.left-bb.width/2, behavior:'smooth' }); } }
   }
+  if (!moved) return;
   const big = innerWidth > 820;
   drift.forEach(e => { const d = seen(e); if (d!==null) e.style.transform = big ? `translate3d(0,${d*-e.dataset.drift*1.6}px,0)` : ''; });
   let d = seen(slide); if (d!==null) slide.style.transform = `translate3d(${EN ? (.5-d)*Math.min(innerWidth*.2,240) : (.5-d)*Math.min(innerWidth*.5,600)-innerWidth*.1}px,0,0)`;
