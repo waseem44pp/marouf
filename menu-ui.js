@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const BR = { c:'فروع الكافيه', b:'فروع البن', k:'فروع المخبز', s:'فرع الشوكولاتة' };
 // صور أزرار الأقسام بملف صغير واحد: img/houses.webp (سبانش لاتيه، حبوب، كرواسون، دبي، سلطة) بنفس ترتيب MENU
 const esc = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const cell = id => { const [f,n] = PICS[id]; return { u:`url(img/menu/${f}.webp?v=6)`, p:`${n%4/3*100}% ${(n>>2)/2*100}%` }; };
+const url = f => `img/menu/${f}.webp?v=7`; document.documentElement.style.setProperty('--thumbs', `url(${new URL(url('thumbs'), location.href)})`); document.documentElement.style.setProperty('--th', `${ROWS*100}%`);
 const jd = p => (p % 1 ? p.toFixed(2) : String(p));
 const all = [];
 // الاسم الإنجليزي كما هو بتطبيق معروف، مع ترتيب الاختصارات
@@ -17,7 +17,8 @@ const where = h => { const l = at(h.br); return !l.length ? 'اسأل عن أق�
 
 // مسرح واحد لكل الأصناف: نفس الخلفية والإضاءة والظل والانعكاس. البخار للساخن، والضباب البارد للمثلّج.
 const HOT = { hot:1, sig:1, choc:1, trad:1, tea:1, pizza:.6, manq:.6, calz:.6, mini:.5, past:.5, crois:.5, sour:.5, plates:.6 };
-const at0 = id => { const c = cell(id); return `background-image:${c.u};background-position:${c.p}`; };
+// طبقتين: الصورة الواضحة، وتحتها نسختها المصغّرة (نازلة من الأول)، فما في بطاقة فاضية أبدًا
+const at0 = id => { const n = PICS[id][0]; return `--u:url(${new URL(url(id), location.href)});--t:${(n%20/19*100).toFixed(3)}% ${(Math.floor(n/20)/(ROWS-1)*100).toFixed(3)}%`; };
 const pic = id => `<span class="ph" style="${at0(id)}"></span>`;
 // الصورة الأصلية على أبيض، بدون قص. بتندمج مع البطاقة بـ multiply، فما إلها أطراف.
 const actor = it => `<span class="actor"><span class="spin"><span class="ph" style="${at0(it.img)}"></span><span class="glint"></span></span></span>`;
@@ -37,7 +38,7 @@ const drawAir = now => {
     if (!c.isConnected) return air.delete(c); if (done++ >= FEW) return;
     const w = c.clientWidth, h = c.clientHeight, q = .75; if (!w) return;
     if (c.width !== Math.round(w*q)) { c.width = Math.round(w*q); c.height = Math.round(h*q); }
-    const g = c.getContext('2d'), k = +c.dataset.k, [,,bw,bx,top,tw,tx] = PICS[c.dataset.v], P = +getComputedStyle(c).getPropertyValue('--pw') * w, L = (w-P)/2, base = +getComputedStyle(c).getPropertyValue('--fl') * h;
+    const g = c.getContext('2d'), k = +c.dataset.k, [,bw,bx,top,tw,tx] = PICS[c.dataset.v], P = +getComputedStyle(c).getPropertyValue('--pw') * w, L = (w-P)/2, base = +getComputedStyle(c).getPropertyValue('--fl') * h;
     c.t0 ??= now - (parseInt(c.dataset.v.split('-')[1])*917 % 4000); const age = Math.min(1, (now-(c.born ??= now))/1400);
     const f = (now-c.t0)/1000*17 % 60, i = Math.floor(f), m = f-i;
     g.setTransform(q,0,0,q,0,0); g.clearRect(0,0,w,h);
@@ -47,10 +48,18 @@ const drawAir = now => {
 };
 const breathe = (c,on) => { if (!c || calmly) return; if (on) { if (!puff.src) puff.src = 'img/steam.webp'; c.born = null; air.add(c); if (!ticking) ticking = requestAnimationFrame(drawAir); } else air.delete(c); };
 const price = it => `<span class="price"><b>${jd(it.p)}</b> د.أ${it.old ? ` <s>${jd(it.old)}</s>` : ''}</span>`;
-const card = (it,i,wide) => `<li${wide ? ' class="wide"' : ''} style="--i:${i%4}"><button class="it" data-key="${it.key}" aria-haspopup="dialog"><span class="pane">${stage(it)}${it.tag ? `<em>عرض ${it.tag}</em>` : it.old ? '<em>خصم 40%</em>' : ''}</span><span class="nm">${esc(NM(it))}</span><span class="ds">${esc(it.d)}</span>${price(it)}<span class="br">${where(it.h)}</span></button></li>`;
+const have = new Set(); // الصور اللي نزلت: بطاقتها بتطلع واضحة من أول لحظة
+const card = (it,i,wide) => `<li class="${wide ? 'wide' : ''}${have.has(it.img) ? ' load' : ''}" data-i="${it.img}" style="--i:${i%4}"><button class="it" data-key="${it.key}" aria-haspopup="dialog"><span class="pane">${stage(it)}${it.tag ? `<em>عرض ${it.tag}</em>` : it.old ? '<em>خصم 40%</em>' : ''}</span><span class="nm">${esc(NM(it))}</span><span class="ds">${esc(it.d)}</span>${price(it)}<span class="br">${where(it.h)}</span></button></li>`;
 
 const live = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('live', e.isIntersecting); if (e.isIntersecting) e.target.classList.add('seen'); breathe(e.target.querySelector('.vap'), e.isIntersecting); }), { rootMargin:'0px 0px -4% 0px' });
-// صور الأصناف بتحمّل قبل ما توصلها بشوي، مش كلها مرة وحدة
+// صور الأصناف بتنزل لحالها بالخلفية بعد ما تفتح الصفحة، فلما الزبون يوصل المنيو بتكون جاهزة. want: قدّم هدول على الباقي.
+const got = new Map(); let line = [], busy = 0, open4 = false;
+const fetchPic = id => { if (got.has(id)) return got.get(id); const im = new Image(); im.decoding = 'async'; const p = new Promise((y,n) => { im.onload = y; im.onerror = n; }).then(() => { have.add(id); document.querySelectorAll(`li[data-i="${id}"]`).forEach(e => e.classList.add('load')); }, () => { got.delete(id); }); im.src = url(id); p.im = im; got.set(id, p); /* بدون decode: 433 صورة مفكوكة بتاكل ذاكرة التلفون */ return p; };
+const pump = () => { while (open4 && busy < 5 && line.length) { const id = line.shift(); if (got.has(id)) continue; busy++; fetchPic(id).then(() => { busy--; pump(); }); } };
+const want = items => { const ids = items.map(i => i.img).filter(id => !got.has(id)), s = new Set(ids); line = [...ids, ...line.filter(id => !s.has(id))]; pump(); };
+const ready = (items, ms) => { const l = items.slice(0,6); return Promise.race([Promise.all(l.map(i => { const p = fetchPic(i.img); return p.then(() => p.im.decode()).catch(() => {}); })), new Promise(r => setTimeout(r, ms))]); };
+const begin = () => { open4 = true; if (navigator.connection?.saveData) return pump(); const secs = MENU.flatMap(h => h.secs), of = s => all.filter(i => i.s === s), first = secs.flatMap(s => of(s).slice(0,6)), top = [...of(sec), ...house.secs.flatMap(s => of(s).slice(0,6)), ...first, ...all]; const q = new Set(line); line.push(...[...new Set(top.map(i => i.img))].filter(id => !q.has(id))); pump(); };
+document.readyState === 'complete' ? setTimeout(begin,300) : addEventListener('load', () => setTimeout(begin,300));
 const soon = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('load'); soon.unobserve(e.target); } }), { rootMargin:'900px 600px' });
 const STEP = 12; let house = MENU[0], sec = house.secs[0], shown = STEP, list = [];
 const paint = (from=0) => {
@@ -73,7 +82,7 @@ const deal = (box, dir, wait=0) => { if (calmly) return; const L = box.getBoundi
   [...box.children].forEach(li => { const r = li.getBoundingClientRect(); if (n > 9 || r.right < -40 || r.left > innerWidth+40 || r.top > innerHeight+80 || r.bottom < 0) return;
     li.animate([{ opacity:0, transform:`perspective(900px) translateX(${dir*SG*120}px) rotateY(${dir*SG*-22}deg) scale(.9)` },{ opacity:1, offset:.6 },{ opacity:1, transform:'perspective(900px) translateX(0) rotateY(0) scale(1)' }], { duration:850, delay:wait+n++*75, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards' }); }); };
 const POURS = new Map(), LIQ = { cafe:['#7b4a26','#d9b88a','CAFE'], coffee:['#3d2212','#b98348','COFFEE'], bakery:['#935720','#ecca8e','BAKERY'], choco:['#371a10','#8f5a3c','CHOCOLATE'], healthy:['#56642f','#b9c486','HEALTHY'], spec:['#5a3a2c','#cda078','SPECIALTY'], academy:['#8d6a30','#ecd9ae','ACADEMY'] };
-const pour = (host, id, swap) => {
+const pour = (host, id, need, swap) => {
   if (calmly || document.hidden) return swap(0);
   // القهوة بتغطي الخانة كلها. قسم المنيو طويل كثير، فبتغطي شاشة وربع منه. الطول بينقاس كل لقطة، لأن الصفحة بتتحرك والمحتوى بيتغير تحتها.
   const r = host.getBoundingClientRect(), tall = r.height > innerHeight*1.4, top = tall ? Math.max(0,-r.top) : 0, W = r.width; if (r.bottom < 0) return swap(0);
@@ -82,12 +91,13 @@ const pour = (host, id, swap) => {
   if (!p) { const el = document.createElement('div'); el.className = 'flood'; el.setAttribute('aria-hidden','true'); el.innerHTML = `<svg preserveAspectRatio="none"><defs><linearGradient id="liq${POURS.size}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0"><stop/><stop offset=".3"/><stop offset="1"/></linearGradient></defs><path/><path/></svg><div><i class="emblem"></i><b>MAROUF</b><span></span></div>`; host.append(el); p = { el, lvl:0 }; POURS.set(host, p); }
   const { el } = p, [dark,foam,name] = LIQ[id], [a,b] = el.querySelectorAll('path'), tag = el.lastChild;
   const fit = () => { el.style.height = `${H}px`; el.firstChild.setAttribute('viewBox', `0 0 ${W} ${H}`); tag.style.height = `${Math.min(H, innerHeight*.8)}px`; }; el.style.top = `${top}px`; fit(); a.setAttribute('fill', foam); const gr = el.querySelector('linearGradient'); b.setAttribute('fill', `url(#${gr.id})`); [`color-mix(in srgb,${foam} 34%,${dark})`, dark, `color-mix(in srgb,#000 42%,${dark})`].forEach((v,i) => { gr.children[i].style.stopColor = v; }); el.querySelector('span').textContent = name; el.style.setProperty('--foam', foam);
+  let ok = false; ready(need, 1500).then(() => { ok = true; }); // القهوة بتنزل لما الصور اللي وراها تكون جاهزة
   Object.assign(p, { swap, from:p.lvl, phase:'up', t0:performance.now() }); el.classList.add('on'); tag.style.opacity = 0;
   const dx = Math.max(8, W/70), wave = (y,amp,ph,lip) => { let d = `M0 ${H+4}`; for (let x = 0; x <= W+dx; x += dx) { const u = x/W; d += `L${x.toFixed(1)} ${(y + Math.sin(u*6+ph)*amp + Math.sin(u*11-ph*1.4)*amp*.3 - lip*(1+.45*Math.sin(u*15+ph*1.9))).toFixed(1)}`; } return `${d}L${W+dx} ${H+4}Z`; };
   p.draw = now => {
     const t = now-p.t0, h2 = size(); if (Math.abs(h2-H) > 1) { H = h2; fit(); }
     if (p.phase === 'up') { const T = Math.max(1, 560*(1-p.from)), k = Math.min(1, t/T); p.lvl = p.from+(1-p.from)*(k<.5 ? 2*k*k : 1-(-2*k+2)**2/2); if (k === 1) { p.phase = 'hold'; p.t0 = now; p.swap(330); } }
-    else if (p.phase === 'hold') { if (t > 300) { p.phase = 'down'; p.t0 = now;  } }
+    else if (p.phase === 'hold') { if (t > 300 && ok) { p.phase = 'down'; p.t0 = now;  } }
     else { const k = Math.min(1, t/680); p.lvl = 1-k*k*(3-2*k); if (k === 1) { p.lvl = 0; p.live = 0; el.classList.remove('on'); return; } }
     // الاسم بيطلع مع القهوة، مش قبلها
     const seen = Math.min(1, Math.max(0, (p.lvl-.68)/.26)); tag.style.opacity = seen; tag.style.transform = `translateY(${((1-seen)*34).toFixed(1)}px)`;
@@ -97,7 +107,7 @@ const pour = (host, id, swap) => {
 };
 const show = (h,s,jump) => {
   if ($('secs').dataset.h !== h.id) { $('secs').dataset.h = h.id; $('secs').innerHTML = h.secs.map(x => `<button data-s="${x.id}">${x.ar}</button>`).join(''); $('secs').scrollLeft = 0; }
-  house = h; sec = s; shown = STEP + s.items.length%2; list = all.filter(i => i.s === s); $('find').value = '';
+  house = h; sec = s; shown = STEP + s.items.length%2; list = all.filter(i => i.s === s); $('find').value = ''; if (open4) want([...list, ...all.filter(i => i.h === h)]);
   $('houses').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.h === h.id));
   $('secs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === s.id));
   $('secs').hidden = false; $('st').textContent = s.ar; $('sd').textContent = s.d; paint(); center(); glide($('secs')); glide($('houses'));
@@ -105,9 +115,11 @@ const show = (h,s,jump) => {
 };
 $('houses').innerHTML = MENU.map((h,i) => `<button data-h="${h.id}"><span class="ph" style="background-position:${i*25}% 0"></span><b>${h.ar}</b></button>`).join('');
 show(house, sec);
+$('houses').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b) { const s = MENU.find(x => x.id === b.dataset.h).secs[0]; ready(all.filter(i => i.s === s), 0); } }, { passive:true });
+$('secs').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b) ready(all.filter(i => i.s.id === b.dataset.s), 0); }, { passive:true });
 $('houses').onclick = e => { const b = e.target.closest('button'); if (!b) return; const h = MENU.find(x => x.id === b.dataset.h), bench = $('bench');
   $('houses').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); glide($('houses')); if (bench.getBoundingClientRect().top < 0) bench.scrollIntoView({ behavior:'instant' });
-  if (h === house && !$('find').value) return; const dir = MENU.indexOf(h) > MENU.indexOf(house) ? -1 : 1; pour(bench, h.id, wait => { show(h, h.secs[0], true); deal($('items'), dir, wait); }); };
+  if (h === house && !$('find').value) return; const dir = MENU.indexOf(h) > MENU.indexOf(house) ? -1 : 1; pour(bench, h.id, all.filter(i => i.s === h.secs[0]), wait => { show(h, h.secs[0], true); deal($('items'), dir, wait); }); };
 $('secs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const s = house.secs.find(x => x.id === b.dataset.s), dir = house.secs.indexOf(s) > house.secs.indexOf(sec) ? -1 : 1; show(house, s, true); deal($('items'), dir); };
 $('moreitems').onclick = () => { const f = shown; shown += STEP; paint(f); $('items').children[f]?.querySelector('button').focus({ preventScroll:true }); };
 
@@ -218,7 +230,7 @@ const ends = () => { const x = Math.abs(strip.scrollLeft), m = strip.scrollWidth
 const shelf = () => {
   hush(); strip.querySelectorAll('.clip video').forEach(v => away.unobserve(v));
   strip.querySelectorAll('li').forEach(li => { live.unobserve(li); breathe(li.querySelector('.vap'), false); });
-  ul = all.filter(i => i.s === us); strip.innerHTML = unit[5] === 'ac' ? REELS.map(reel).join('') : ul.map((it,i) => card(it,i)).join(''); strip.scrollLeft = 0; clips(); [...strip.children].forEach(e => { live.observe(e); soon.observe(e); }); ends();
+  ul = all.filter(i => i.s === us); if (open4) want(ul); strip.innerHTML = unit[5] === 'ac' ? REELS.map(reel).join('') : ul.map((it,i) => card(it,i)).join(''); strip.scrollLeft = 0; clips(); [...strip.children].forEach(e => { live.observe(e); soon.observe(e); }); ends();
 };
 const mark = u => { $('logos').querySelectorAll('button').forEach((b,i) => b.setAttribute('aria-pressed', UNITS[i] === u)); glide($('logos')); };
 const enter = u => {
@@ -228,7 +240,7 @@ const enter = u => {
   $('unit').classList.remove('swap'); void $('unit').offsetWidth; $('unit').classList.add('swap'); shelf();
 };
 $('logos').innerHTML = UNITS.map(([n,a],i) => `<button data-u="${i}" aria-controls="unit"><img src="img/sub${n}.webp" width="500" height="500" alt="${a}" loading="lazy"></button>`).join('');
-$('logos').onclick = e => { const b = e.target.closest('[data-u]'); if (!b) return; const u = UNITS[b.dataset.u], dir = UNITS.indexOf(u) > UNITS.indexOf(unit) ? -1 : 1; mark(u); hush(); if (u !== unit) pour($('unit'), LIQID[u[0]], wait => { enter(u); deal(strip, dir, wait); });
+$('logos').onclick = e => { const b = e.target.closest('[data-u]'); if (!b) return; const u = UNITS[b.dataset.u], dir = UNITS.indexOf(u) > UNITS.indexOf(unit) ? -1 : 1; mark(u); hush(); if (u !== unit) pour($('unit'), LIQID[u[0]], u[5] === 'ac' ? [] : all.filter(i => i.s === u[4][0]), wait => { enter(u); deal(strip, dir, wait); });
   // العلامات كلها بتضل باينة فوق الخانة، والصفحة بتتحرك مرة وحدة بس
   if ($('unit').getBoundingClientRect().top > innerHeight*.42) scrollBy({ top:$('logos').getBoundingClientRect().top-(innerWidth > 820 ? 100 : 84), behavior: calmly ? 'auto' : 'smooth' }); };
 $('units').onclick = e => { const b = e.target.closest('button'); if (!b) return; const dir = +b.dataset.i > unit[4].indexOf(us) ? -1 : 1; us = unit[4][b.dataset.i]; $('units').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); glide($('units')); shelf(); deal(strip, dir);
