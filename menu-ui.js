@@ -193,13 +193,30 @@ $('moodt').textContent = hour >= 5 && hour < 12 ? 'صباح الخير، شو ن
 const chipset = (box, names, on) => { box.innerHTML = names.map((n,i) => `<button data-i="${i}" aria-pressed="${i === on}">${n}</button>`).join(''); };
 const suggest = fresh => {
   if (fresh || pool.length < 3) { const last = given; pool = MOOD[m1][1][m2][1]().map(i => [Math.random() + (last.includes(i) ? 1 : 0), i]).sort((a,b) => a[0]-b[0]).map(x => x[1]); }
-  given = pool.splice(0,3); $('moodl').querySelectorAll('li').forEach(li => { live.unobserve(li); breathe(li.querySelector('.vap'), false); });
-  $('moodl').innerHTML = given.map((it,i) => card(it,i)).join(''); $('moodl').scrollLeft = 0; [...$('moodl').children].forEach(e => { live.observe(e); soon.observe(e); });
+  given = pool.splice(0,3); change(given); want(pool.slice(0,3)); // اللي بعدهم بينزلوا من هلأ
+};
+// تغيير الاقتراحات: البطاقة البيضا بتضل مكانها، الصنف القديم بينزلق لبرا والجديد بيدخل محله بنفس اللحظة. ولا لحظة فاضية.
+let turn = 0;
+const change = items => {
+  const ul = $('moodl'), me = ++turn, old = [...ul.children];
+  const put = () => {
+    if (me !== turn) return; const olds = [...ul.children]; olds.forEach(li => { live.unobserve(li); soon.unobserve(li); breathe(li.querySelector('.vap'), false); });
+    const ghosts = olds.map(li => li.querySelector('.actor:not(.gone)')); ul.innerHTML = items.map((it,i) => card(it,i)).join('');
+    [...ul.children].forEach((li,i) => {
+      live.observe(li); soon.observe(li); const g = ghosts[i]; if (!g || calmly) return;
+      const pane = li.querySelector('.pane'), T = { duration:720, delay:i*90, easing:'cubic-bezier(.3,1.25,.4,1)', fill:'backwards' }; g.classList.add("gone"); pane.prepend(g);
+      g.animate([{ transform:'none' },{ transform:`translateX(${SG*-115}%) rotate(${SG*-14}deg)` }], { duration:480, delay:i*90, easing:'cubic-bezier(.5,0,.75,.4)', fill:'both' }).onfinish = () => g.remove();
+      li.querySelector('.actor:not(.gone)').animate([{ transform:`translateX(${SG*115}%) rotate(${SG*12}deg)` },{ transform:'none' }], { ...T, delay:i*90+140 });
+      pane.animate([{ scale:'1' },{ scale:'.965' },{ scale:'1' }], { duration:620, delay:i*90, easing:'ease-in-out' });
+      li.querySelectorAll('.nm,.ds,.price,.br').forEach((e,n) => e.animate([{ opacity:0, transform:'translateY(10px)' },{ opacity:1, transform:'none' }], { duration:420, delay:i*90+200+n*50, easing:'ease-out', fill:'backwards' }));
+    });
+  };
+  old.length ? ready(items, 350).then(put) : put();
 };
 const mood = () => { chipset($('mood1'), MOOD.map(x => x[0]), m1); chipset($('mood2'), MOOD[m1][1].map(x => x[0]), m2); suggest(true); };
-$('mood1').onclick = e => { const b = e.target.closest('button'); if (b) { m1 = +b.dataset.i; m2 = 0; mood(); $('mood1').children[m1].focus({ preventScroll:true }); deal($('moodl'), -1); } };
-$('mood2').onclick = e => { const b = e.target.closest('button'); if (b) { m2 = +b.dataset.i; mood(); $('mood2').children[m2].focus({ preventScroll:true }); deal($('moodl'), -1); } };
-$('again').onclick = () => { suggest(); deal($('moodl'), -1); };
+$('mood1').onclick = e => { const b = e.target.closest('button'); if (b) { m1 = +b.dataset.i; m2 = 0; mood(); $('mood1').children[m1].focus({ preventScroll:true }); } };
+$('mood2').onclick = e => { const b = e.target.closest('button'); if (b) { m2 = +b.dataset.i; mood(); $('mood2').children[m2].focus({ preventScroll:true }); } };
+$('again').onclick = e => { suggest(); if (!calmly) $('again').querySelector('svg').animate([{ transform:'rotate(0)' },{ transform:`rotate(${SG*-360}deg)` }], { duration:800, easing:'cubic-bezier(.3,1.25,.4,1)' }); };
 $('moodl').onclick = e => { const b = e.target.closest('[data-key]'); if (b) open(b.dataset.key, given); };
 mood();
 

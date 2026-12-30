@@ -6,7 +6,7 @@ const q = new URLSearchParams(location.search).get('lang'), EN = (q === 'en' || 
 window.EN = EN; window.SG = EN ? -1 : 1; window.MISS = new Set(); window.T = s => s;
 window.setLang = l => { try { localStorage.setItem('lang', l); } catch {} const u = new URL(location.href); u.searchParams.set('lang', l); u.hash = ''; location.replace(u); };
 if (EN) {
-root.lang = 'en'; root.dir = 'ltr'; document.title = 'Marouf Coffee | The taste you know';
+root.lang = 'en'; root.dir = 'ltr'; document.title = 'Marouf Coffee | Your coffee tastes Marouf';
 const D = {}; `
 د.أ|JD
 كافيه|Café
@@ -384,8 +384,8 @@ const D = {}; `
 آراء الزبائن|Reviews
 فروعنا|Branches
 اطلب|Order
-طعمها|A taste
-معروف|you know
+قهوتك طعمها|Your coffee tastes
+معروف|Marouf
 كوفي هاوس أردني. قهوة مختصة، ومخبوزات طازة، وقعدة بتشبهك، من عمّان لهونغ كونغ وشيكاغو.|A Jordanian coffee house. Specialty coffee, fresh bakes and a place that feels like you, from Amman to Hong Kong and Chicago.
 شوف المشروبات|See the drinks
 أقرب فرع إلك|Nearest branch
