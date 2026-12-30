@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const BR = { c:'فروع الكافيه', b:'فروع البن', k:'فروع المخبز', s:'فرع الشوكولاتة' };
 const HERO = { cafe:'3-21', coffee:'2-37', bakery:'3-106', choco:'5-21', healthy:'1-9' };
 const esc = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const cell = id => { const [f,n] = PICS[id]; return { u:`url(img/menu/${f}.webp?v=5)`, p:`${n%4/3*100}% ${(n>>2)/2*100}%` }; };
+const cell = id => { const [f,n] = PICS[id]; return { u:`url(img/menu/${f}.webp?v=6)`, p:`${n%4/3*100}% ${(n>>2)/2*100}%` }; };
 const jd = p => (p % 1 ? p.toFixed(2) : String(p));
 const all = [];
 MENU.forEach(h => h.secs.forEach(s => s.items.forEach(([img,ar,en,p,old,d,c,tag]) => all.push({ key:`${s.id}-${img}`, n:all.length, h, s, img, ar, en, p, old, d:d||s.d, c, tag }))));
@@ -14,12 +14,11 @@ const where = h => { const l = at(h.br); return !l.length ? 'اسأل عن أق�
 
 // مسرح واحد لكل الأصناف: نفس الخلفية والإضاءة والظل والانعكاس. البخار للساخن، والضباب البارد للمثلّج.
 const HOT = { hot:1, sig:1, choc:1, trad:1, tea:1, pizza:.6, manq:.6, calz:.6, mini:.5, past:.5, crois:.5, sour:.5, plates:.6 };
-const COLD = { matcha:1, season:1, iced:1, chill:1, chill2:1, smooth:1, icetea:1, star:1, soda:1, juice:1, soft:.8 };
 const at0 = id => { const c = cell(id); return `background-image:${c.u};background-position:${c.p}`; };
 const pic = id => `<span class="ph" style="${at0(id)}"></span>`;
-const actor = it => { const [,,bw,bx] = PICS[it.img], c = cell(it.img), m = `-webkit-mask-image:${c.u};mask-image:${c.u};-webkit-mask-position:${c.p};mask-position:${c.p}`;
-  return `<span class="actor"><span class="sh" style="--bw:${bw}%;--bx:${bx}%"></span><span class="spin"><span class="ph ref" style="${at0(it.img)}"></span><span class="ph" style="${at0(it.img)}"></span><span class="glint" style="${m}"></span></span></span>`; };
-const vapour = it => HOT[it.s.id] || COLD[it.s.id] ? `<canvas class="vap${HOT[it.s.id] ? "" : " cold"}" data-v="${it.img}" data-k="${HOT[it.s.id] || -COLD[it.s.id]}" aria-hidden="true"></canvas>` : '';
+// الصورة الأصلية على أبيض، بدون قص. بتندمج مع البطاقة بـ multiply، فما إلها أطراف.
+const actor = it => `<span class="actor"><span class="spin"><span class="ph" style="${at0(it.img)}"></span><span class="glint"></span></span></span>`;
+const vapour = it => HOT[it.s.id] ? `<canvas class="vap" data-v="${it.img}" data-k="${HOT[it.s.id]}" aria-hidden="true"></canvas>` : '';
 const stage = it => `${actor(it)}${vapour(it)}`;
 
 // رسم البخار: 60 صورة من محاكاة حقيقية (img/steam.webp)، بترسمها كل الكاسات الظاهرة على الشاشة.
@@ -36,19 +35,18 @@ const drawAir = now => {
     const f = (now-c.t0)/1000*17 % 60, i = Math.floor(f), m = f-i;
     g.setTransform(q,0,0,q,0,0); g.clearRect(0,0,w,h);
     const put = (x,y,sw,sh,al,flip) => [[i,1-m],[(i+1)%60,m]].forEach(([n,a]) => { g.globalAlpha = al*a*age; g.save(); g.translate(x,y); g.scale(flip?-1:1, k<0?-1:1); g.drawImage(puff, n%10*144, Math.floor(n/10)*192, 144, 192, -sw/2, -sh, sw, sh); g.restore(); });
-    if (k > 0) { const y = base-(96.7-top)/100*P, sw = Math.max(tw/100*P*1.55, P*.62), sh = Math.max(y*1.08, P*.62); put(L+tx/100*P, y+P*.085, sw, sh, .95*k); }
-    else [[-.34,0],[.30,1]].forEach(([o,fl]) => put(L+bx/100*P+o*P, base-P*.13, P*1.15, P*.2, .85*-k, fl));
+    { const y = base-(88.3-top)/100*P, sw = Math.max(tw/100*P*1.55, P*.62), sh = Math.max(y*1.08, P*.62); put(L+tx/100*P, y+P*.085, sw, sh, .95*k); }
   });
 };
 const breathe = (c,on) => { if (!c || calmly) return; if (on) { c.born = null; air.add(c); if (!ticking) ticking = requestAnimationFrame(drawAir); } else air.delete(c); };
 const price = it => `<span class="price"><b>${jd(it.p)}</b> د.أ${it.old ? ` <s>${jd(it.old)}</s>` : ''}</span>`;
-const card = (it,i) => `<li style="--i:${i%4}"><button class="it" data-key="${it.key}" aria-haspopup="dialog"><span class="pane">${stage(it)}${it.tag ? `<em>عرض ${it.tag}</em>` : it.old ? '<em>خصم 40%</em>' : ''}</span><span class="nm">${esc(it.ar)}</span><span class="ds">${esc(it.d)}</span>${price(it)}<span class="br">${where(it.h)}</span></button></li>`;
+const card = (it,i,wide) => `<li${wide ? ' class="wide"' : ''} style="--i:${i%4}"><button class="it" data-key="${it.key}" aria-haspopup="dialog"><span class="pane">${stage(it)}${it.tag ? `<em>عرض ${it.tag}</em>` : it.old ? '<em>خصم 40%</em>' : ''}</span><span class="nm">${esc(it.ar)}</span><span class="ds">${esc(it.d)}</span>${price(it)}<span class="br">${where(it.h)}</span></button></li>`;
 
 const live = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('live', e.isIntersecting); if (e.isIntersecting) e.target.classList.add('seen'); breathe(e.target.querySelector('.vap'), e.isIntersecting); }), { rootMargin:'0px 0px -4% 0px' });
 const STEP = 12; let house = MENU[0], sec = house.secs[0], shown = STEP, list = [];
 const paint = (from=0) => {
   if (!from) { [...$('items').children].forEach(li => { live.unobserve(li); air.delete(li.querySelector('.vap')); }); $('items').innerHTML = ''; }
-  $('items').insertAdjacentHTML('beforeend', list.slice(from,shown).map(card).join(''));
+  $('items').insertAdjacentHTML('beforeend', list.slice(from,shown).map((it,i) => card(it, from+i, !from && !i && list.length%2 === 1 && list.length > 2)).join(''));
   [...$('items').children].slice(from).forEach(e => live.observe(e));
   $('moreitems').hidden = shown >= list.length;
 };
@@ -85,7 +83,7 @@ const pour = (host, id, swap) => {
 };
 const show = (h,s,jump) => {
   if ($('secs').dataset.h !== h.id) { $('secs').dataset.h = h.id; $('secs').innerHTML = h.secs.map(x => `<button data-s="${x.id}">${x.ar}</button>`).join(''); $('secs').scrollLeft = 0; }
-  house = h; sec = s; shown = STEP; list = all.filter(i => i.s === s); $('find').value = '';
+  house = h; sec = s; shown = STEP + s.items.length%2; list = all.filter(i => i.s === s); $('find').value = '';
   $('houses').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.h === h.id));
   $('secs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === s.id));
   $('secs').hidden = false; $('st').textContent = s.ar; $('sd').textContent = s.d; paint(); center(); glide($('secs')); glide($('houses'));
@@ -105,11 +103,12 @@ all.forEach(i => i.q = norm(`${i.ar} ${i.en} ${i.s.ar} ${i.d}`));
 $('find').oninput = () => {
   const w = norm($('find').value).split(/\s+/).filter(Boolean); if (!w.length) return show(house, sec);
   const rank = i => { const a = norm(i.ar); return a.startsWith(w[0]) ? 0 : a.includes(w[0]) ? 1 : 2; };
-  list = all.filter(i => w.every(x => i.q.includes(x))).sort((a,b) => rank(a)-rank(b)); shown = STEP;
+  list = all.filter(i => w.every(x => i.q.includes(x))).sort((a,b) => rank(a)-rank(b)); shown = STEP + list.length%2;
   $('secs').hidden = true; $('st').textContent = list.length ? 'نتائج البحث' : 'ما لقينا هالصنف'; $('sd').textContent = list.length ? '' : 'جرّب كلمة أقصر، مثل: لاتيه أو فستق.'; paint();
 };
 
 // لما نعرف مكان الزبون، كل صنف بيبيّن أقرب فرع إله
+addEventListener('here', () => document.documentElement.classList.add('near'));
 addEventListener('here', () => document.querySelectorAll('#items [data-key], #moodl [data-key], #unitl [data-key]').forEach(b => { b.querySelector('.br').textContent = where(all.find(i => i.key === b.dataset.key).h); }));
 
 // روابط الطلب: كل بيت إله صفحته على طلبات. هيلثي ما لقينا إله صفحة.
@@ -169,7 +168,7 @@ const chipset = (box, names, on) => { box.innerHTML = names.map((n,i) => `<butto
 const suggest = fresh => {
   if (fresh || pool.length < 3) { const last = given; pool = MOOD[m1][1][m2][1]().map(i => [Math.random() + (last.includes(i) ? 1 : 0), i]).sort((a,b) => a[0]-b[0]).map(x => x[1]); }
   given = pool.splice(0,3); $('moodl').querySelectorAll('li').forEach(li => { live.unobserve(li); breathe(li.querySelector('.vap'), false); });
-  $('moodl').innerHTML = given.map(card).join(''); $('moodl').scrollLeft = 0; [...$('moodl').children].forEach(e => live.observe(e));
+  $('moodl').innerHTML = given.map((it,i) => card(it,i)).join(''); $('moodl').scrollLeft = 0; [...$('moodl').children].forEach(e => live.observe(e));
 };
 const mood = () => { chipset($('mood1'), MOOD.map(x => x[0]), m1); chipset($('mood2'), MOOD[m1][1].map(x => x[0]), m2); suggest(true); };
 $('mood1').onclick = e => { const b = e.target.closest('button'); if (b) { m1 = +b.dataset.i; m2 = 0; mood(); $('mood1').children[m1].focus({ preventScroll:true }); deal($('moodl'), -1); } };
@@ -205,7 +204,7 @@ const ends = () => { const x = Math.abs(strip.scrollLeft), m = strip.scrollWidth
 const shelf = () => {
   hush(); strip.querySelectorAll('.clip video').forEach(v => away.unobserve(v));
   strip.querySelectorAll('li').forEach(li => { live.unobserve(li); breathe(li.querySelector('.vap'), false); });
-  ul = all.filter(i => i.s === us); strip.innerHTML = unit[5] === 'ac' ? REELS.map(reel).join('') : ul.map(card).join(''); strip.scrollLeft = 0; clips(); [...strip.children].forEach(e => live.observe(e)); ends();
+  ul = all.filter(i => i.s === us); strip.innerHTML = unit[5] === 'ac' ? REELS.map(reel).join('') : ul.map((it,i) => card(it,i)).join(''); strip.scrollLeft = 0; clips(); [...strip.children].forEach(e => live.observe(e)); ends();
 };
 const mark = u => { $('logos').querySelectorAll('button').forEach((b,i) => b.setAttribute('aria-pressed', UNITS[i] === u)); glide($('logos')); };
 const enter = u => {
