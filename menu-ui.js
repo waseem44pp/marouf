@@ -132,7 +132,7 @@ const MOOD = [
   ['لقمة خفيفة', [['ساندويش', () => of('sand')], ['سلطة', () => of('salad')], ['من الفرن', () => of('pizza','manq','mini')]]],
 ];
 const hour = new Date().getHours(); let m1 = hour >= 5 && hour < 12 ? 0 : hour >= 12 && hour < 18 ? 1 : 2, m2 = 0, pool = [], given = [];
-$('moodt').textContent = hour >= 5 && hour < 12 ? 'صباح الخير، شو نفسك؟' : hour >= 18 || hour < 5 ? 'مسا الخير، شو نفسك؟' : 'شو نفسك هلق؟';
+$('moodt').textContent = hour >= 5 && hour < 12 ? 'صباح الخير، شو نفسك؟' : hour >= 18 || hour < 5 ? 'مسا الخير، شو نفسك؟' : 'شو نفسك هلأ؟';
 const chipset = (box, names, on) => { box.innerHTML = names.map((n,i) => `<button data-i="${i}" aria-pressed="${i === on}">${n}</button>`).join(''); };
 const suggest = fresh => {
   if (fresh || pool.length < 3) { const last = given; pool = MOOD[m1][1][m2][1]().map(i => [Math.random() + (last.includes(i) ? 1 : 0), i]).sort((a,b) => a[0]-b[0]).map(x => x[1]); }
@@ -146,7 +146,7 @@ $('again').onclick = () => suggest();
 $('moodl').onclick = e => { const b = e.target.closest('[data-key]'); if (b) open(b.dataset.key, given); };
 mood();
 
-// علامات معروف: كل علامة بتفتح أصنافها، والأكاديمية بتفتح فيديوهاتها من إنستغرام (مشغّل إنستغرام نفسه).
+// علامات معروف: كل علامة بتفتح أصنافها، والأكاديمية بتفتح فيديوهاتها.
 const houseOf = id => MENU.find(h => h.id === id), COF = houseOf('coffee');
 const UNITS = [
   [1,'Marouf Coffee','بن معروف','بن طازة، وكبسولات، وشاي، وكل إشي لقهوة البيت.', COF.secs.filter(s => s.id !== 'spec' && s.id !== 'offer').concat(COF.secs.filter(s => s.id === 'offer')), 'b'],
@@ -154,20 +154,29 @@ const UNITS = [
   [5,'Marouf Bakery','معروف بيكري','خبز ساوردو وبيتزا ومناقيش ومعجنات من الفرن.', houseOf('bakery').secs, 'k'],
   [3,'Marouf Specialty','معروف سبيشالتي','قهوة أرابيكا مختصة، كل نوع من بلد ومزرعة.', COF.secs.filter(s => s.id === 'spec'), ''],
   [2,'Marouf Chocolate','معروف شوكولاتة','ألواح وشوكولاتة بلجيكية وراحة وعلب هدايا.', houseOf('choco').secs, 's'],
-  [6,'Marouf Academy','أكاديمية معروف','تدريب فريق معروف، وورشات للصغار.', [{ ar:'فيديوهات' }], 'ig'],
+  [6,'Marouf Academy','أكاديمية معروف','تدريب فريق معروف، وورشات للصغار.', [{ ar:'الأكاديمية' }], 'ac'],
 ];
-const REELS = [['DTH6XC-DJjY','جوّا قاعة التدريب','التعلّم بالتجربة والتركيز والممارسة.'],['DWoYpgDDmwi','تدريب فريق معروف','جلسة تدريب للفريق على المنتجات.'],['DR_wSskjGps','أولى جلسات التدريب','البداية مع فريق معروف.'],['DTfbFweCpJz','ورشة كوكيز للصغار','الأطفال بيتعلّموا صناعة الكوكيز خطوة بخطوة.']];
-const reel = ([id,t,d]) => `<li class="reel"><iframe src="https://www.instagram.com/reel/${id}/embed/" title="${t}، فيديو من أكاديمية معروف" loading="lazy" scrolling="no" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe><b class="nm">${t}</b><span class="ds">${d}</span></li>`;
+// فيديوهات الأكاديمية: ملفات على الموقع نفسه (img/academy)، بعثها صاحب الموقع. الفيديو ما بينزل إلا لما الزبون يضغط.
+const REELS = [['أولى جلسات التدريب','البداية مع فريق معروف.'],['جوّا قاعة التدريب','تعلّم بالتجربة والتركيز والممارسة.'],['تدريب الفريق على المشروبات','كل خطوة بتنعمل وبتتجرّب قدام الفريق.'],['ورشة كوكيز للصغار','أساسيات صناعة الكوكيز، خطوة بخطوة.']];
+const reel = ([t,d],i) => `<li class="reel"><div class="clip"><video src="img/academy/${i+1}.mp4" poster="img/academy/${i+1}.webp" width="720" height="1280" preload="none" playsinline aria-label="${t}"></video><button aria-label="شغّل فيديو ${t}"></button></div><b class="nm">${t}</b><span class="ds">${d}</span></li>`;
+const hush = but => document.querySelectorAll('.clip video').forEach(v => { if (v !== but) v.pause(); });
+const away = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && !document.fullscreenElement) e.target.pause(); }));
+const clips = () => strip.querySelectorAll('.clip').forEach(c => {
+  const v = c.querySelector('video'), b = c.querySelector('button'), rest = () => { c.classList.remove('on'); v.controls = false; v.load(); };
+  b.onclick = () => { hush(v); c.classList.add('on'); v.controls = true; v.play().catch(rest); v.focus({ preventScroll:true }); if (innerWidth <= 820) c.scrollIntoView({ block:'center', inline:'center', behavior: calmly ? 'auto' : 'smooth' }); };
+  v.onplay = () => hush(v); v.onended = rest; away.observe(v);
+});
 let unit = UNITS[0], us = unit[4][0], ul = [];
 const strip = $('unitl'), NOTE = { b:'فروع البن', c:'فروع الكافيه', k:'فروع المخبز', s:'فرع الشوكولاتة' };
 const ends = () => { const x = Math.abs(strip.scrollLeft), m = strip.scrollWidth-strip.clientWidth; $('unitp').disabled = x < 8; $('unitx').disabled = x > m-8; $('unitp').parentNode.hidden = m < 8; };
 const shelf = () => {
+  hush(); strip.querySelectorAll('.clip video').forEach(v => away.unobserve(v));
   strip.querySelectorAll('li').forEach(li => { live.unobserve(li); breathe(li.querySelector('.vap'), false); });
-  ul = all.filter(i => i.s === us); strip.innerHTML = unit[5] === 'ig' ? REELS.map(reel).join('') : ul.map(card).join(''); strip.scrollLeft = 0; [...strip.children].forEach(e => live.observe(e)); ends();
+  ul = all.filter(i => i.s === us); strip.innerHTML = unit[5] === 'ac' ? REELS.map(reel).join('') : ul.map(card).join(''); strip.scrollLeft = 0; clips(); [...strip.children].forEach(e => live.observe(e)); ends();
 };
 const enter = u => {
   unit = u; us = u[4][0]; [...$('logos').children].forEach((b,i) => b.setAttribute('aria-pressed', UNITS[i] === u));
-  $('unitt').textContent = u[2]; $('unitd').textContent = u[3]; $('unitb').hidden = !u[5]; if (u[5]) $('unitb').textContent = u[5] === 'ig' ? 'الأكاديمية على إنستغرام' : u[5] === 's' ? 'شوف الفرع على الخريطة' : `شوف ${NOTE[u[5]]} (${spots.filter(s => s.k.includes(u[5])).length})`;
+  $('unitt').textContent = u[2]; $('unitd').textContent = u[3]; $('unitb').hidden = !NOTE[u[5]]; if (NOTE[u[5]]) $('unitb').textContent = u[5] === 's' ? 'شوف الفرع على الخريطة' : `شوف ${NOTE[u[5]]} (${spots.filter(s => s.k.includes(u[5])).length})`;
   $('units').hidden = u[4].length < 2; chipset($('units'), u[4].map(s => s.ar), 0); $('units').scrollLeft = 0;
   $('unit').classList.remove('swap'); void $('unit').offsetWidth; $('unit').classList.add('swap'); shelf();
 };
@@ -176,7 +185,7 @@ $('logos').onclick = e => { const b = e.target.closest('[data-u]'); if (!b) retu
   const r = $('unit').getBoundingClientRect(); if (r.top > innerHeight*.42) scrollBy({ top:r.top-innerHeight*(innerWidth > 820 ? .3 : .17), behavior: calmly ? 'auto' : 'smooth' }); };
 $('units').onclick = e => { const b = e.target.closest('button'); if (!b) return; us = unit[4][b.dataset.i]; [...$('units').children].forEach(x => x.setAttribute('aria-pressed', x === b)); shelf();
   const r = b.getBoundingClientRect(), q = $('units').getBoundingClientRect(); $('units').scrollBy({ left:r.left+r.width/2-q.left-q.width/2, behavior:'smooth' }); };
-$('unitb').onclick = () => { if (unit[5] === 'ig') return window.open('https://www.instagram.com/maroufacademy.jo/', '_blank', 'noopener'); $('map').scrollIntoView({ behavior:'instant', block:'center' }); window.showKind(unit[5]); };
+$('unitb').onclick = () => { $('map').scrollIntoView({ behavior:'instant', block:'center' }); window.showKind(unit[5]); };
 strip.onclick = e => { const b = e.target.closest('[data-key]'); if (b) open(b.dataset.key, ul); };
 strip.addEventListener('scroll', ends, { passive:true }); new ResizeObserver(ends).observe(strip);
 $('unitp').onclick = () => strip.scrollBy({ left:strip.clientWidth*.8, behavior:'smooth' }); $('unitx').onclick = () => strip.scrollBy({ left:-strip.clientWidth*.8, behavior:'smooth' });

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
-<link rel="stylesheet" href="site.css?v=14">
+<link rel="stylesheet" href="site.css?v=15">
 </head>
 <body>
 <header id="top">
@@ -67,7 +67,7 @@
 
 <section class="mood" id="mood">
   <i class="emblem mark" aria-hidden="true"></i>
-  <div class="head"><h2 id="moodt" data-in>شو نفسك هلق؟</h2><p data-in>اختار مزاجك، وبنقترح عليك من المنيو.</p></div>
+  <div class="head"><h2 id="moodt" data-in>شو نفسك هلأ؟</h2><p data-in>اختار مزاجك، وبنقترح عليك من المنيو.</p></div>
   <div class="picks"><div class="chips" id="mood1" role="group" aria-label="شو نفسك"></div><div class="chips soft" id="mood2" role="group" aria-label="حدد أكثر"></div></div>
   <ul class="items three" id="moodl" aria-live="polite"></ul>
   <button class="btn line" id="again">اقترح غيرهم</button>
@@ -88,7 +88,7 @@
 
 <section class="caps" id="capsules">
   <div class="screen"><video id="vid" src="img/capsules.mp4" poster="img/capsules.webp" width="1600" height="694" muted loop playsinline preload="metadata" aria-label="فيلم كبسولات بن معروف"></video>
-  <button id="play" aria-pressed="false">إيقاف الفيديو</button></div>
+  <button id="play" aria-label="إيقاف الفيديو"></button></div>
   <div class="capt"><h2 data-in>طعم الكافيه، ببيتك</h2><p data-in>12 نكهة كبسولات: كلاسيك، ريستريتو، لونغو، كراميل، فانيلا، بندق، برازيلي، كولومبي، إثيوبي، تركي، موسمي، وبدون كافيين.</p></div>
 </section>
 
@@ -126,8 +126,8 @@
   <div class="score"><div><b class="num" id="avg">4.3</b><i class="stars" id="avgstars"></i><p id="total"></p></div>
   <blockquote><p>«اذا في ٧ نجوم عشان الموظفين بعطيهم»</p><cite>من تقييم على Google، فرع الجاردنز</cite></blockquote></div>
   <div class="belt" id="belt" tabindex="0" aria-label="شو بيحكوا الزبائن عن الفروع"></div>
-  <div class="rank"><h3>تقييم كل فرع</h3><ul id="rank"></ul><button class="btn line" id="more" aria-expanded="false">كل الفروع</button></div>
-  <p class="src">الأرقام من خرائط Google بتاريخ 27 كانون الأول 2026، لـ 22 موقع. النصوص تلخيص منّا لتقييمات منشورة.</p>
+  <div class="rank"><h3>أعلى الفروع تقييمًا</h3><ul id="rank"></ul></div>
+  <p class="src">المصدر: خرائط Google، 27 كانون الأول 2026. المتوسط لـ 22 فرع، والنصوص ملخّص لآراء الزبائن.</p>
 </section>
 
 <section class="branches" id="branches">
@@ -159,7 +159,7 @@
 
 <section class="order" id="order" data-light>
   <div class="phone"><img width="552" height="1158" src="img/phone.webp" alt="تطبيق بن معروف على الموبايل" loading="lazy"></div>
-  <div class="copy2"><h2 data-in>وين بتطلب؟</h2><p data-in>الطلب والدفع بيصيروا عندهم، مش من هالموقع.</p>
+  <div class="copy2"><h2 data-in>وين بتطلب؟</h2><p data-in>اختار الطريقة الأسهل إلك.</p>
     <div class="ways">
       <section class="tal"><h3>طلبات</h3><p>اختار شو بدك تطلب:</p><div><a href="https://www.talabat.com/ar/jordan/marouf-cafe" target="_blank" rel="noopener">كافيه</a><a href="https://www.talabat.com/ar/jordan/bon-marouf" target="_blank" rel="noopener">بن وشاي</a><a href="https://www.talabat.com/ar/jordan/marouf-bakery" target="_blank" rel="noopener">مخبز</a><a href="https://www.talabat.com/ar/jordan/marouf-chocolate" target="_blank" rel="noopener">شوكولاتة</a></div></section>
       <section class="mar"><h3>تطبيق معروف</h3><p>كل الأصناف والعروض.</p><div><a href="https://apps.apple.com/jo/app/marouf/id6446931832" target="_blank" rel="noopener">آيفون</a><a href="https://play.google.com/store/apps/details?id=tech.evokey.marouf" target="_blank" rel="noopener">أندرويد</a></div></section>
@@ -193,12 +193,12 @@
   </div>
   <small>نموذج تصميم أولي للعرض، وليس الموقع الرسمي.</small>
 </footer>
-<script src="data.js?v=14"></script>
-<script src="site.js?v=14"></script>
-<script src="menu.js?v=14"></script>
-<script src="menu-pics.js?v=14"></script>
-<script src="menu-ui.js?v=14"></script>
-<script src="near.js?v=14"></script>
-<script type="module" src="scene.js?v=14" onerror="document.documentElement.classList.add('nogl')"></script>
+<script src="data.js?v=15"></script>
+<script src="site.js?v=15"></script>
+<script src="menu.js?v=15"></script>
+<script src="menu-pics.js?v=15"></script>
+<script src="menu-ui.js?v=15"></script>
+<script src="near.js?v=15"></script>
+<script type="module" src="scene.js?v=15" onerror="document.documentElement.classList.add('nogl')"></script>
 </body>
 </html>

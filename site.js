@@ -25,7 +25,7 @@ chips.forEach((b,i) => b.onclick = () => { const el = items[i].el, off = run * c
 
 // ---------- capsules film ----------
 const vid = $('vid'), play = $('play'); let wanted = !calm;
-const sync = () => { play.textContent = wanted ? 'إيقاف الفيديو' : 'تشغيل الفيديو'; play.setAttribute('aria-pressed', !wanted); };
+const sync = () => { play.setAttribute('aria-label', wanted ? 'إيقاف الفيديو' : 'تشغيل الفيديو'); play.classList.toggle('off', !wanted); };
 play.onclick = () => { wanted = !wanted; wanted ? vid.play().catch(()=>{}) : vid.pause(); sync(); }; sync();
 new IntersectionObserver(e => { e[0].isIntersecting && wanted ? vid.play().catch(()=>{ wanted = false; sync(); }) : vid.pause(); }, { threshold:.2 }).observe(vid);
 
@@ -41,8 +41,7 @@ $('avg').textContent = avg.toFixed(1); $('avgstars').style.setProperty('--p', `$
 $('total').textContent = `متوسط ${total.toLocaleString('en')} تقييم على Google`;
 const says = [['الجاردنز',4.3,504,'القعدة بالطابق الثاني والتراس هي الأحب على قلوبهم، ومعها ترحيب الموظفين وخدمة السيارات.'],['هونغ كونغ',4.6,676,'مكان مريح للقراءة والشغل. أكثر إشي بينمدح: الحلويات ولاتيه الفستق.'],['شيكاغو',4.5,792,'الطلاب بيحبوه للدراسة، والكل بيحكي عن لطف الفريق وكثرة المعجنات.'],['أبو نصير',4.4,286,'زبائن بيشكروا الشباب على حسن الاستقبال والتعامل.'],['ضاحية الأمير راشد',4.5,252,'ناس معتبرينه مكانهم الأول للقهوة، وبيرجعوا عليه.']];
 $('belt').innerHTML = says.map(([n,r,c,t]) => `<article><i class="stars" style="--p:${r*20}%" role="img" aria-label="${r} من 5"></i><h3>${n}</h3><p>${t}</p><small>${r} من 5، ${c} تقييم</small></article>`).join('');
-$('rank').innerHTML = rated.map(([n,r,c],i) => `<li ${i>7?'hidden':''}>${n}<i style="--v:${r/5}"></i><span>${r.toFixed(1)} <small>(${c})</small></span></li>`).join('');
-$('more').onclick = e => { const open = e.target.getAttribute('aria-expanded') !== 'true'; e.target.setAttribute('aria-expanded', open); e.target.textContent = open ? 'أقل' : 'كل الفروع'; [...$('rank').children].forEach((l,i) => l.hidden = !open && i>7); };
+$('rank').innerHTML = rated.filter(r => r[1] >= 4.3 && r[2] >= 100).sort((a,b) => b[1]-a[1] || b[2]-a[2]).map(([n,r,c]) => `<li>${n}<i style="--v:${r/5}"></i><span>${r.toFixed(1)} <small>(${c})</small></span></li>`).join('');
 
 // ---------- branch map ----------
 const M = window.MAP, map = $('map'), svg = $('svg'), px = (lat,lng) => [(lng-M.lng0)*M.K*M.U, (M.lat0-lat)*M.U];
@@ -118,7 +117,7 @@ new IntersectionObserver(e => { const on = e[0].isIntersecting; map.classList.to
 const FACTS = [[1978,'أول محل بوسط عمّان'],[spots.length,'فرع بالأردن'],[437,'صنف بالمنيو'],[4,'بلاد: الأردن والعراق وأمريكا وهونغ كونغ']];
 $('facts').innerHTML = FACTS.map(([n,t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join('');
 if (!calm) new IntersectionObserver((e,o) => { if (!e[0].isIntersecting) return; o.disconnect(); const t0 = performance.now();
-  const run = t => { const k = clamp((t-t0)/1500), q = 1-(1-k)**4; all('#facts dd').forEach((d,i) => { const n = FACTS[i][0], from = n === 1978 ? 1900 : 0; d.textContent = Math.round(from+(n-from)*q); }); if (k<1) requestAnimationFrame(run); }; requestAnimationFrame(run); }, { threshold:.4 }).observe($('facts'));
+  const run = t => { const k = clamp((t-t0)/1500), q = 1-(1-k)**4; all('#facts dd').forEach((d,i) => { const n = FACTS[i][0]; if (n !== 1978) d.textContent = Math.round(n*q); }); if (k<1) requestAnimationFrame(run); }; requestAnimationFrame(run); }, { threshold:.4 }).observe($('facts'));
 
 // ---------- scroll ----------
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold:.15, rootMargin:'0px 0px -6% 0px' });
