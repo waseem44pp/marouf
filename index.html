@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
-<link rel="stylesheet" href="site.css?v=13">
+<link rel="stylesheet" href="site.css?v=14">
 </head>
 <body>
 <header id="top">
@@ -101,7 +101,15 @@
   </div>
 </section>
 
-<section class="house" data-light><h2 data-in>ستة أسماء، بيت واحد</h2><div class="logos" id="logos"></div></section>
+<section class="house" data-light><h2 data-in>ستة أسماء، بيت واحد</h2><p class="lead" data-in>اضغط على أي علامة وشوف شو عندها.</p>
+  <div class="logos" id="logos" role="group" aria-label="علامات معروف"></div>
+  <div class="unit" id="unit">
+    <div class="unith"><div><h3 id="unitt" aria-live="polite"></h3><p id="unitd"></p></div><button class="btn gold" id="unitb"></button></div>
+    <div class="chips soft" id="units" role="group" aria-label="أقسام العلامة"></div>
+    <ul class="items strip" id="unitl"></ul>
+    <div class="unitn"><button id="unitp" aria-label="السابق">→</button><button id="unitx" aria-label="التالي">←</button></div>
+  </div>
+</section>
 
 <section class="story" id="story">
   <div class="head"><h2 data-in>من محل صغير بوسط عمّان</h2><p data-in>فتحه الشيخ محمود أبو عودة سنة 1978، وكبر فيه ابنه إسماعيل. اضغط على أي سنة وشوف شو صار.</p></div>
@@ -185,12 +193,12 @@
   </div>
   <small>نموذج تصميم أولي للعرض، وليس الموقع الرسمي.</small>
 </footer>
-<script src="data.js?v=13"></script>
-<script src="site.js?v=13"></script>
-<script src="menu.js?v=13"></script>
-<script src="menu-pics.js?v=13"></script>
-<script src="menu-ui.js?v=13"></script>
-<script src="near.js?v=13"></script>
-<script type="module" src="scene.js?v=13" onerror="document.documentElement.classList.add('nogl')"></script>
+<script src="data.js?v=14"></script>
+<script src="site.js?v=14"></script>
+<script src="menu.js?v=14"></script>
+<script src="menu-pics.js?v=14"></script>
+<script src="menu-ui.js?v=14"></script>
+<script src="near.js?v=14"></script>
+<script type="module" src="scene.js?v=14" onerror="document.documentElement.classList.add('nogl')"></script>
 </body>
 </html>

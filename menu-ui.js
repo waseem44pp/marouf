@@ -78,7 +78,7 @@ $('find').oninput = () => {
 };
 
 // لما نعرف مكان الزبون، كل صنف بيبيّن أقرب فرع إله
-addEventListener('here', () => document.querySelectorAll('#items [data-key], #moodl [data-key]').forEach(b => { b.querySelector('.br').textContent = where(all.find(i => i.key === b.dataset.key).h); }));
+addEventListener('here', () => document.querySelectorAll('#items [data-key], #moodl [data-key], #unitl [data-key]').forEach(b => { b.querySelector('.br').textContent = where(all.find(i => i.key === b.dataset.key).h); }));
 
 // روابط الطلب: كل بيت إله صفحته على طلبات. هيلثي ما لقينا إله صفحة.
 const TAL = { cafe:'https://www.talabat.com/ar/jordan/marouf-cafe', coffee:'https://www.talabat.com/ar/jordan/bon-marouf', bakery:'https://www.talabat.com/ar/jordan/marouf-bakery', choco:'https://www.talabat.com/ar/jordan/marouf-chocolate' };
@@ -145,6 +145,42 @@ $('mood2').onclick = e => { const b = e.target.closest('button'); if (b) { m2 = 
 $('again').onclick = () => suggest();
 $('moodl').onclick = e => { const b = e.target.closest('[data-key]'); if (b) open(b.dataset.key, given); };
 mood();
+
+// علامات معروف: كل علامة بتفتح أصنافها، والأكاديمية بتفتح فيديوهاتها من إنستغرام (مشغّل إنستغرام نفسه).
+const houseOf = id => MENU.find(h => h.id === id), COF = houseOf('coffee');
+const UNITS = [
+  [1,'Marouf Coffee','بن معروف','بن طازة، وكبسولات، وشاي، وكل إشي لقهوة البيت.', COF.secs.filter(s => s.id !== 'spec' && s.id !== 'offer').concat(COF.secs.filter(s => s.id === 'offer')), 'b'],
+  [4,'Marouf Cafe','معروف كافيه','مشروبات ساخنة وباردة، وساندويشات وسلطات وحلويات.', houseOf('cafe').secs, 'c'],
+  [5,'Marouf Bakery','معروف بيكري','خبز ساوردو وبيتزا ومناقيش ومعجنات من الفرن.', houseOf('bakery').secs, 'k'],
+  [3,'Marouf Specialty','معروف سبيشالتي','قهوة أرابيكا مختصة، كل نوع من بلد ومزرعة.', COF.secs.filter(s => s.id === 'spec'), ''],
+  [2,'Marouf Chocolate','معروف شوكولاتة','ألواح وشوكولاتة بلجيكية وراحة وعلب هدايا.', houseOf('choco').secs, 's'],
+  [6,'Marouf Academy','أكاديمية معروف','تدريب فريق معروف، وورشات للصغار.', [{ ar:'فيديوهات' }], 'ig'],
+];
+const REELS = [['DTH6XC-DJjY','جوّا قاعة التدريب','التعلّم بالتجربة والتركيز والممارسة.'],['DWoYpgDDmwi','تدريب فريق معروف','جلسة تدريب للفريق على المنتجات.'],['DR_wSskjGps','أولى جلسات التدريب','البداية مع فريق معروف.'],['DTfbFweCpJz','ورشة كوكيز للصغار','الأطفال بيتعلّموا صناعة الكوكيز خطوة بخطوة.']];
+const reel = ([id,t,d]) => `<li class="reel"><iframe src="https://www.instagram.com/reel/${id}/embed/" title="${t}، فيديو من أكاديمية معروف" loading="lazy" scrolling="no" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe><b class="nm">${t}</b><span class="ds">${d}</span></li>`;
+let unit = UNITS[0], us = unit[4][0], ul = [];
+const strip = $('unitl'), NOTE = { b:'فروع البن', c:'فروع الكافيه', k:'فروع المخبز', s:'فرع الشوكولاتة' };
+const ends = () => { const x = Math.abs(strip.scrollLeft), m = strip.scrollWidth-strip.clientWidth; $('unitp').disabled = x < 8; $('unitx').disabled = x > m-8; $('unitp').parentNode.hidden = m < 8; };
+const shelf = () => {
+  strip.querySelectorAll('li').forEach(li => { live.unobserve(li); breathe(li.querySelector('.vap'), false); });
+  ul = all.filter(i => i.s === us); strip.innerHTML = unit[5] === 'ig' ? REELS.map(reel).join('') : ul.map(card).join(''); strip.scrollLeft = 0; [...strip.children].forEach(e => live.observe(e)); ends();
+};
+const enter = u => {
+  unit = u; us = u[4][0]; [...$('logos').children].forEach((b,i) => b.setAttribute('aria-pressed', UNITS[i] === u));
+  $('unitt').textContent = u[2]; $('unitd').textContent = u[3]; $('unitb').hidden = !u[5]; if (u[5]) $('unitb').textContent = u[5] === 'ig' ? 'الأكاديمية على إنستغرام' : u[5] === 's' ? 'شوف الفرع على الخريطة' : `شوف ${NOTE[u[5]]} (${spots.filter(s => s.k.includes(u[5])).length})`;
+  $('units').hidden = u[4].length < 2; chipset($('units'), u[4].map(s => s.ar), 0); $('units').scrollLeft = 0;
+  $('unit').classList.remove('swap'); void $('unit').offsetWidth; $('unit').classList.add('swap'); shelf();
+};
+$('logos').innerHTML = UNITS.map(([n,a],i) => `<button data-u="${i}" aria-controls="unit"><img src="img/sub${n}.webp" width="500" height="500" alt="${a}" loading="lazy"></button>`).join('');
+$('logos').onclick = e => { const b = e.target.closest('[data-u]'); if (!b) return; enter(UNITS[b.dataset.u]);
+  const r = $('unit').getBoundingClientRect(); if (r.top > innerHeight*.42) scrollBy({ top:r.top-innerHeight*(innerWidth > 820 ? .3 : .17), behavior: calmly ? 'auto' : 'smooth' }); };
+$('units').onclick = e => { const b = e.target.closest('button'); if (!b) return; us = unit[4][b.dataset.i]; [...$('units').children].forEach(x => x.setAttribute('aria-pressed', x === b)); shelf();
+  const r = b.getBoundingClientRect(), q = $('units').getBoundingClientRect(); $('units').scrollBy({ left:r.left+r.width/2-q.left-q.width/2, behavior:'smooth' }); };
+$('unitb').onclick = () => { if (unit[5] === 'ig') return window.open('https://www.instagram.com/maroufacademy.jo/', '_blank', 'noopener'); $('map').scrollIntoView({ behavior:'instant', block:'center' }); window.showKind(unit[5]); };
+strip.onclick = e => { const b = e.target.closest('[data-key]'); if (b) open(b.dataset.key, ul); };
+strip.addEventListener('scroll', ends, { passive:true }); new ResizeObserver(ends).observe(strip);
+$('unitp').onclick = () => strip.scrollBy({ left:strip.clientWidth*.8, behavior:'smooth' }); $('unitx').onclick = () => strip.scrollBy({ left:-strip.clientWidth*.8, behavior:'smooth' });
+enter(unit);
 let sx = 0, sy = 0;
 dlg.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive:true });
 dlg.addEventListener('touchend', e => { const x = e.changedTouches[0].clientX-sx, y = e.changedTouches[0].clientY-sy; if (Math.abs(x) > 60 && Math.abs(x) > Math.abs(y)*2) step(x > 0 ? 1 : -1); }, { passive:true });

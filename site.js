@@ -30,7 +30,6 @@ play.onclick = () => { wanted = !wanted; wanted ? vid.play().catch(()=>{}) : vid
 new IntersectionObserver(e => { e[0].isIntersecting && wanted ? vid.play().catch(()=>{ wanted = false; sync(); }) : vid.pause(); }, { threshold:.2 }).observe(vid);
 
 // ---------- house, story ----------
-$('logos').innerHTML = [['1','Marouf Coffee'],['4','Marouf Cafe'],['5','Marouf Bakery'],['3','Marouf Specialty'],['2','Marouf Chocolate'],['6','Marouf Academy']].map(([n,a]) => `<img src="img/sub${n}.webp" alt="${a}" loading="lazy">`).join('');
 const years = [['1978','story','محل صغير بوسط عمّان، واسم بيكبر بالسمعة.'],['2018','hx-factory','تأسيس الشركة والمصنع.'],['2019','hx-branch','أول فرع، على طريق المطار.'],['2020','hx-cafe','أول معروف كافيه، والقصة صارت كوفي هاوس.'],['2021','hx-kitchen','مطبخ خاص للمعجنات والسلطات والسندويشات.'],['2022','hx-academy','أكاديمية معروف لتدريب الباريستا.'],['2023','hx-export','وصلنا هونغ كونغ والعراق وأمريكا.'],['2025','hx-special','أول كافيه للقهوة المختصة.']];
 $('years').innerHTML = years.map(([y,img,t],i) => `<button class="year" aria-expanded="${i===3}"><img src="img/${img}.webp" alt="" loading="lazy"><b>${y}</b><span>${t}</span></button>`).join('');
 all('.year').forEach(b => { const open = () => all('.year').forEach(o => o.setAttribute('aria-expanded', o===b)); b.onclick = open; if (matchMedia('(hover:hover) and (min-width:821px)').matches) b.onpointerenter = open; });
@@ -97,6 +96,12 @@ window.setHere = (lat,lng) => {
   dispatchEvent(new Event('here'));
 };
 window.NEAR = k => here ? spots.filter(s => !k || s.k.includes(k)).map(s => ({ ...s, d:km(here,s) })).sort((a,b) => a.d-b.d) : null;
+// فروع علامة وحدة على الخريطة
+window.showKind = k => {
+  kind = k; $('q').value = ''; press(all('#kinds button'), all('#kinds button').find(b => b.dataset.k === k)); const h = list(); arrived = true; $('card').hidden = true; pins.forEach(p => p.classList.remove('on'));
+  if (h.length === 1) return pick(h[0].i);
+  const near = h.filter(s => s.lat > 31.7 && s.lat < 32.2 && s.lng < 36.2); go(wide(near.length ? VIEWS.amman : VIEWS.jordan));
+};
 const zoom = f => { go([view[0], view[1], clamp(view[2]*f, 350, 90000)]); };
 $('zin').onclick = () => zoom(.55); $('zout').onclick = () => zoom(1.8);
 all('.views button').forEach(b => b.onclick = () => { press(all('.views button'), b); go(wide(VIEWS[b.dataset.view])); });
