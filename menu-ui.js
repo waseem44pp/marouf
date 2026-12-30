@@ -59,28 +59,33 @@ const center = () => { const w = $('secs'), b = w.querySelector('[aria-pressed=t
 const glide = box => {
   const b = box.querySelector('[aria-pressed=true]'); let k = box.querySelector(':scope > .ink'); if (!b) return k && k.remove();
   const put = () => { k.style.width = `${b.offsetWidth}px`; k.style.height = `${b.offsetHeight}px`; k.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop}px)`; };
+  requestAnimationFrame(() => { if (k.isConnected && b.isConnected) put(); }); // بعد الترجمة بيتغير عرض الزر
   if (k) return put();
   k = document.createElement('i'); k.className = 'ink still'; k.setAttribute('aria-hidden','true'); box.append(k); put(); void k.offsetWidth; k.classList.remove('still');
 };
 const deal = (box, dir, wait=0) => { if (calmly) return; const L = box.getBoundingClientRect(); let n = 0;
   [...box.children].forEach(li => { const r = li.getBoundingClientRect(); if (n > 9 || r.right < -40 || r.left > innerWidth+40 || r.top > innerHeight+80 || r.bottom < 0) return;
-    li.animate([{ opacity:0, transform:`perspective(900px) translateX(${dir*SG*120}px) rotateY(${dir*SG*-42}deg) scale(.84)` },{ opacity:1, offset:.6 },{ opacity:1, transform:'perspective(900px) translateX(0) rotateY(0) scale(1)' }], { duration:850, delay:wait+n++*75, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards' }); }); };
+    li.animate([{ opacity:0, transform:`perspective(900px) translateX(${dir*SG*120}px) rotateY(${dir*SG*-22}deg) scale(.9)` },{ opacity:1, offset:.6 },{ opacity:1, transform:'perspective(900px) translateX(0) rotateY(0) scale(1)' }], { duration:850, delay:wait+n++*75, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards' }); }); };
 const POURS = new Map(), LIQ = { cafe:['#7b4a26','#d9b88a','CAFE'], coffee:['#3d2212','#b98348','COFFEE'], bakery:['#935720','#ecca8e','BAKERY'], choco:['#371a10','#8f5a3c','CHOCOLATE'], healthy:['#56642f','#b9c486','HEALTHY'], spec:['#5a3a2c','#cda078','SPECIALTY'], academy:['#8d6a30','#ecd9ae','ACADEMY'] };
 const pour = (host, id, swap) => {
   if (calmly || document.hidden) return swap(0);
-  const r = host.getBoundingClientRect(), top = Math.max(0,-r.top), H = Math.min(r.height-top, innerHeight-Math.max(0,r.top)+60), W = r.width; if (H < 160 || r.bottom < 0) return swap(0);
+  // القهوة بتغطي الخانة كلها. قسم المنيو طويل كثير، فبتغطي شاشة وربع منه. الطول بينقاس كل لقطة، لأن الصفحة بتتحرك والمحتوى بيتغير تحتها.
+  const r = host.getBoundingClientRect(), tall = r.height > innerHeight*1.4, top = tall ? Math.max(0,-r.top) : 0, W = r.width; if (r.bottom < 0) return swap(0);
+  const size = () => tall ? Math.min(host.offsetHeight-top, innerHeight*1.25) : host.offsetHeight; let H = size();
   let p = POURS.get(host);
   if (!p) { const el = document.createElement('div'); el.className = 'flood'; el.setAttribute('aria-hidden','true'); el.innerHTML = `<svg preserveAspectRatio="none"><defs><linearGradient id="liq${POURS.size}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0"><stop/><stop offset=".3"/><stop offset="1"/></linearGradient></defs><path/><path/></svg><div><i class="emblem"></i><b>MAROUF</b><span></span></div>`; host.append(el); p = { el, lvl:0 }; POURS.set(host, p); }
   const { el } = p, [dark,foam,name] = LIQ[id], [a,b] = el.querySelectorAll('path'), tag = el.lastChild;
-  Object.assign(el.style, { top:`${top}px`, height:`${H}px` }); el.firstChild.setAttribute('viewBox', `0 0 ${W} ${H}`); a.setAttribute('fill', foam); const gr = el.querySelector('linearGradient'); b.setAttribute('fill', `url(#${gr.id})`); [`color-mix(in srgb,${foam} 34%,${dark})`, dark, `color-mix(in srgb,#000 42%,${dark})`].forEach((v,i) => { gr.children[i].style.stopColor = v; }); el.querySelector('span').textContent = name; el.style.setProperty('--foam', foam);
-  Object.assign(p, { swap, from:p.lvl, phase:'up', t0:performance.now() }); el.classList.add('on'); el.classList.remove('out'); tag.style.animation = 'none'; void tag.offsetWidth; tag.style.animation = '';
+  const fit = () => { el.style.height = `${H}px`; el.firstChild.setAttribute('viewBox', `0 0 ${W} ${H}`); tag.style.height = `${Math.min(H, innerHeight*.8)}px`; }; el.style.top = `${top}px`; fit(); a.setAttribute('fill', foam); const gr = el.querySelector('linearGradient'); b.setAttribute('fill', `url(#${gr.id})`); [`color-mix(in srgb,${foam} 34%,${dark})`, dark, `color-mix(in srgb,#000 42%,${dark})`].forEach((v,i) => { gr.children[i].style.stopColor = v; }); el.querySelector('span').textContent = name; el.style.setProperty('--foam', foam);
+  Object.assign(p, { swap, from:p.lvl, phase:'up', t0:performance.now() }); el.classList.add('on'); tag.style.opacity = 0;
   const dx = Math.max(8, W/70), wave = (y,amp,ph,lip) => { let d = `M0 ${H+4}`; for (let x = 0; x <= W+dx; x += dx) { const u = x/W; d += `L${x.toFixed(1)} ${(y + Math.sin(u*6+ph)*amp + Math.sin(u*11-ph*1.4)*amp*.3 - lip*(1+.45*Math.sin(u*15+ph*1.9))).toFixed(1)}`; } return `${d}L${W+dx} ${H+4}Z`; };
   p.draw = now => {
-    const t = now-p.t0;
+    const t = now-p.t0, h2 = size(); if (Math.abs(h2-H) > 1) { H = h2; fit(); }
     if (p.phase === 'up') { const T = Math.max(1, 560*(1-p.from)), k = Math.min(1, t/T); p.lvl = p.from+(1-p.from)*(k<.5 ? 2*k*k : 1-(-2*k+2)**2/2); if (k === 1) { p.phase = 'hold'; p.t0 = now; p.swap(330); } }
-    else if (p.phase === 'hold') { if (t > 300) { p.phase = 'down'; p.t0 = now; setTimeout(() => p.phase === 'down' && el.classList.add('out'), 110); } }
-    else { const k = Math.min(1, t/680); p.lvl = 1-k*k*(3-2*k); if (k === 1) { p.lvl = 0; p.live = 0; el.classList.remove('on','out'); return; } }
-    const amp = Math.min(26, H*.05)*(.35+Math.sin(Math.PI*Math.min(1,Math.max(0,p.lvl)))), y = H+34-p.lvl*(H+90); a.setAttribute('d', wave(y,amp,now/210,13)); b.setAttribute('d', wave(y,amp,now/210,0)); gr.setAttribute('y1', y-amp); gr.setAttribute('y2', H+amp); p.live = requestAnimationFrame(p.draw);
+    else if (p.phase === 'hold') { if (t > 300) { p.phase = 'down'; p.t0 = now;  } }
+    else { const k = Math.min(1, t/680); p.lvl = 1-k*k*(3-2*k); if (k === 1) { p.lvl = 0; p.live = 0; el.classList.remove('on'); return; } }
+    // الاسم بيطلع مع القهوة، مش قبلها
+    const seen = Math.min(1, Math.max(0, (p.lvl-.68)/.26)); tag.style.opacity = seen; tag.style.transform = `translateY(${((1-seen)*34).toFixed(1)}px)`;
+    const amp = Math.min(24, W*.045)*(.35+Math.sin(Math.PI*Math.min(1,Math.max(0,p.lvl)))), y = H+34-p.lvl*(H+90); a.setAttribute('d', wave(y,amp,now/210,13)); b.setAttribute('d', wave(y,amp,now/210,0)); gr.setAttribute('y1', y-amp); gr.setAttribute('y2', H+amp); p.live = requestAnimationFrame(p.draw);
   };
   if (!p.live) p.live = requestAnimationFrame(p.draw); else { cancelAnimationFrame(p.live); p.live = requestAnimationFrame(p.draw); }
 };
@@ -218,7 +223,8 @@ const enter = u => {
 };
 $('logos').innerHTML = UNITS.map(([n,a],i) => `<button data-u="${i}" aria-controls="unit"><img src="img/sub${n}.webp" width="500" height="500" alt="${a}" loading="lazy"></button>`).join('');
 $('logos').onclick = e => { const b = e.target.closest('[data-u]'); if (!b) return; const u = UNITS[b.dataset.u], dir = UNITS.indexOf(u) > UNITS.indexOf(unit) ? -1 : 1; mark(u); hush(); if (u !== unit) pour($('unit'), LIQID[u[0]], wait => { enter(u); deal(strip, dir, wait); });
-  const r = $('unit').getBoundingClientRect(); if (r.top > innerHeight*.42) scrollBy({ top:r.top-innerHeight*(innerWidth > 820 ? .3 : .17), behavior: calmly ? 'auto' : 'smooth' }); };
+  // العلامات كلها بتضل باينة فوق الخانة، والصفحة بتتحرك مرة وحدة بس
+  if ($('unit').getBoundingClientRect().top > innerHeight*.42) scrollBy({ top:$('logos').getBoundingClientRect().top-(innerWidth > 820 ? 100 : 84), behavior: calmly ? 'auto' : 'smooth' }); };
 $('units').onclick = e => { const b = e.target.closest('button'); if (!b) return; const dir = +b.dataset.i > unit[4].indexOf(us) ? -1 : 1; us = unit[4][b.dataset.i]; $('units').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); glide($('units')); shelf(); deal(strip, dir);
   const r = b.getBoundingClientRect(), q = $('units').getBoundingClientRect(); $('units').scrollBy({ left:r.left+r.width/2-q.left-q.width/2, behavior:'smooth' }); };
 $('unitb').onclick = () => { $('map').scrollIntoView({ behavior:'instant', block:'center' }); window.showKind(unit[5]); };
