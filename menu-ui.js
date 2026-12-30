@@ -7,7 +7,10 @@ const esc = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&l
 const cell = id => { const [f,n] = PICS[id]; return { u:`url(img/menu/${f}.webp?v=6)`, p:`${n%4/3*100}% ${(n>>2)/2*100}%` }; };
 const jd = p => (p % 1 ? p.toFixed(2) : String(p));
 const all = [];
-MENU.forEach(h => h.secs.forEach(s => s.items.forEach(([img,ar,en,p,old,d,c,tag]) => all.push({ key:`${s.id}-${img}`, n:all.length, h, s, img, ar, en, p, old, d:d||s.d, c, tag }))));
+// الاسم الإنجليزي كما هو بتطبيق معروف، مع ترتيب الاختصارات
+const tidy = e => e.replace(/Star Mix\s*-\s*/,'Star Mix ').replace(/ [—-]+ ?(?=\d)/,', ').replace(/ (\d+) TB$/,', $1 tea bags').replace('Caps.','capsules').replace('-Espresso Capsules',' Espresso Capsules').replace(/^American$/,'American Coffee');
+const NM = it => EN ? it.en : it.ar;
+MENU.forEach(h => h.secs.forEach(s => s.items.forEach(([img,ar,en,p,old,d,c,tag]) => all.push({ key:`${s.id}-${img}`, n:all.length, h, s, img, ar, en:tidy(en), p, old, d:d||s.d, c, tag }))));
 const spots = MAP.branches.map((b,i) => ({ i, n:b[0], k:b[1] }));
 const at = k => !k ? [] : window.NEAR(k) || spots.filter(s => s.k.includes(k));
 const where = h => { const l = at(h.br); return !l.length ? 'اسأل عن أقرب فرع' : l[0].d < 150 ? `الأقرب: ${l[0].n}، ${distText(l[0].d)}` : l.length === 1 ? `فرع ${l[0].n}` : `${BR[h.br]} (${l.length})`; };
@@ -40,7 +43,7 @@ const drawAir = now => {
 };
 const breathe = (c,on) => { if (!c || calmly) return; if (on) { c.born = null; air.add(c); if (!ticking) ticking = requestAnimationFrame(drawAir); } else air.delete(c); };
 const price = it => `<span class="price"><b>${jd(it.p)}</b> د.أ${it.old ? ` <s>${jd(it.old)}</s>` : ''}</span>`;
-const card = (it,i,wide) => `<li${wide ? ' class="wide"' : ''} style="--i:${i%4}"><button class="it" data-key="${it.key}" aria-haspopup="dialog"><span class="pane">${stage(it)}${it.tag ? `<em>عرض ${it.tag}</em>` : it.old ? '<em>خصم 40%</em>' : ''}</span><span class="nm">${esc(it.ar)}</span><span class="ds">${esc(it.d)}</span>${price(it)}<span class="br">${where(it.h)}</span></button></li>`;
+const card = (it,i,wide) => `<li${wide ? ' class="wide"' : ''} style="--i:${i%4}"><button class="it" data-key="${it.key}" aria-haspopup="dialog"><span class="pane">${stage(it)}${it.tag ? `<em>عرض ${it.tag}</em>` : it.old ? '<em>خصم 40%</em>' : ''}</span><span class="nm">${esc(NM(it))}</span><span class="ds">${esc(it.d)}</span>${price(it)}<span class="br">${where(it.h)}</span></button></li>`;
 
 const live = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('live', e.isIntersecting); if (e.isIntersecting) e.target.classList.add('seen'); breathe(e.target.querySelector('.vap'), e.isIntersecting); }), { rootMargin:'0px 0px -4% 0px' });
 const STEP = 12; let house = MENU[0], sec = house.secs[0], shown = STEP, list = [];
@@ -61,7 +64,7 @@ const glide = box => {
 };
 const deal = (box, dir, wait=0) => { if (calmly) return; const L = box.getBoundingClientRect(); let n = 0;
   [...box.children].forEach(li => { const r = li.getBoundingClientRect(); if (n > 9 || r.right < -40 || r.left > innerWidth+40 || r.top > innerHeight+80 || r.bottom < 0) return;
-    li.animate([{ opacity:0, transform:`perspective(900px) translateX(${dir*120}px) rotateY(${dir*-42}deg) scale(.84)` },{ opacity:1, offset:.6 },{ opacity:1, transform:'perspective(900px) translateX(0) rotateY(0) scale(1)' }], { duration:850, delay:wait+n++*75, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards' }); }); };
+    li.animate([{ opacity:0, transform:`perspective(900px) translateX(${dir*SG*120}px) rotateY(${dir*SG*-42}deg) scale(.84)` },{ opacity:1, offset:.6 },{ opacity:1, transform:'perspective(900px) translateX(0) rotateY(0) scale(1)' }], { duration:850, delay:wait+n++*75, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards' }); }); };
 const POURS = new Map(), LIQ = { cafe:['#7b4a26','#d9b88a','CAFE'], coffee:['#3d2212','#b98348','COFFEE'], bakery:['#935720','#ecca8e','BAKERY'], choco:['#371a10','#8f5a3c','CHOCOLATE'], healthy:['#56642f','#b9c486','HEALTHY'], spec:['#5a3a2c','#cda078','SPECIALTY'], academy:['#8d6a30','#ecd9ae','ACADEMY'] };
 const pour = (host, id, swap) => {
   if (calmly || document.hidden) return swap(0);
@@ -99,10 +102,10 @@ $('moreitems').onclick = () => { const f = shown; shown += STEP; paint(f); $('it
 
 // بحث بالعربي والإنجليزي
 const norm = t => t.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْ’']/g,'').replace(/(^|\s)ال/g,'$1').trim();
-all.forEach(i => i.q = norm(`${i.ar} ${i.en} ${i.s.ar} ${i.d}`));
+all.forEach(i => i.q = norm(`${i.ar} ${i.en} ${i.s.ar} ${i.d}${EN ? ` ${T(i.s.ar)} ${T(i.d)}` : ''}`));
 $('find').oninput = () => {
   const w = norm($('find').value).split(/\s+/).filter(Boolean); if (!w.length) return show(house, sec);
-  const rank = i => { const a = norm(i.ar); return a.startsWith(w[0]) ? 0 : a.includes(w[0]) ? 1 : 2; };
+  const rank = i => { const a = norm(NM(i)); return a.startsWith(w[0]) ? 0 : a.includes(w[0]) ? 1 : 2; };
   list = all.filter(i => w.every(x => i.q.includes(x))).sort((a,b) => rank(a)-rank(b)); shown = STEP + list.length%2;
   $('secs').hidden = true; $('st').textContent = list.length ? 'نتائج البحث' : 'ما لقينا هالصنف'; $('sd').textContent = list.length ? '' : 'جرّب كلمة أقصر، مثل: لاتيه أو فستق.'; paint();
 };
@@ -124,10 +127,10 @@ const open = (key,from,dir=0) => {
   const l = at(it.h.br);
   const places = l.length ? `<p class="note">${l.length === 1 ? 'متوفر بفرع الشوكولاتة.' : `متوفر بـ${BR[it.h.br]}.`} اضغط اسم الفرع وشوفه على الخريطة.</p><ul class="brs">${l.map((b,j) => `<li><button data-b="${b.i}"${b.d < 150 && !j ? ' class="closest"' : ''}>${b.n}${b.d < 150 ? ` <small>${distText(b.d)}</small>` : ''}</button></li>`).join('')}</ul>` : '<p class="note">اتصل واسأل عن أقرب فرع بيقدّم أصناف هيلثي: <a href="tel:+962790791111"><bdi>079 079 1111</bdi></a></p>';
   const old = dir && !calmly && $('sheetin').querySelector('.actor');
-  $('sheetin').innerHTML = `<div class="big">${stage(it)}</div><div class="info"><p class="crumb">${it.h.ar}، ${it.s.ar}</p><h3 id="sheett">${esc(it.ar)}</h3><p class="en" lang="en" dir="ltr">${esc(it.en)}</p>${price(it)}<p>${esc(it.d)}</p>${it.tag ? '<p class="deal">عليه عرض 1+1 بتطبيق معروف.</p>' : ''}${buy(it.h)}<button class="send" data-send>ابعث هالصنف لصاحبك</button><h4>الفروع</h4>${places}</div>`;
+  $('sheetin').innerHTML = `<div class="big">${stage(it)}</div><div class="info"><p class="crumb">${it.h.ar}، ${it.s.ar}</p><h3 id="sheett">${esc(NM(it))}</h3>${EN ? `<p class="en" lang="ar" dir="rtl" data-ar>${esc(it.ar)}</p>` : `<p class="en" lang="en" dir="ltr">${esc(it.en)}</p>`}${price(it)}<p>${esc(it.d)}</p>${it.tag ? '<p class="deal">عليه عرض 1+1 بتطبيق معروف.</p>' : ''}${buy(it.h)}<button class="send" data-send>ابعث هالصنف لصاحبك</button><h4>الفروع</h4>${places}</div>`;
   dlg.classList.remove('in'); if (!dlg.open) { dlg.showModal(); try { history.pushState({ sheet:1 }, ''); } catch {} } $('sheetin').scrollTop = 0; void dlg.offsetWidth; dlg.classList.add('in');
-  const big = $('sheetin').querySelector('.big'); big.style.setProperty('--from', dir ? `${-dir*70}%` : '0%'); big.classList.toggle('swap', !!dir); breathe(big.querySelector('.vap'), true);
-  if (old) { old.classList.add('gone'); old.style.setProperty('--to', `${dir*70}%`); big.append(old); old.addEventListener('animationend', e => { if (e.target === old) old.remove(); }); }
+  const big = $('sheetin').querySelector('.big'); big.style.setProperty('--from', dir ? `${-dir*SG*70}%` : '0%'); big.classList.toggle('swap', !!dir); breathe(big.querySelector('.vap'), true);
+  if (old) { old.classList.add('gone'); old.style.setProperty('--to', `${dir*SG*70}%`); big.append(old); old.addEventListener('animationend', e => { if (e.target === old) old.remove(); }); }
  
   $('prev').disabled = run.indexOf(it) <= 0; $('next').disabled = run.indexOf(it) >= run.length-1;
 };
@@ -141,14 +144,14 @@ dlg.addEventListener('click', e => {
   const b = e.target.closest('[data-b]'); if (!b) return;
   try { history.replaceState(null, ''); } catch {} dlg.close(); $('map').scrollIntoView({ behavior:'instant', block:'center' }); window.pickBranch(+b.dataset.b);
 });
-dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(1); if (e.key === 'ArrowRight') step(-1); });
+dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(SG); if (e.key === 'ArrowRight') step(-SG); });
 // زر الرجوع بالتلفون بيسكّر صفحة الصنف، مش الموقع
 dlg.addEventListener('close', () => { breathe($('sheetin').querySelector('.vap'), false); if (history.state && history.state.sheet) history.back(); });
 addEventListener('popstate', () => { if (dlg.open) dlg.close(); });
 // رابط لكل صنف: ‎#i=hot-3-0
 const send = async b => {
-  const url = `${location.href.split('#')[0]}#i=${cur.key}`, text = `${cur.ar} من معروف، ${jd(cur.p)} د.أ`;
-  try { if (navigator.share) return await navigator.share({ title:cur.ar, text, url }); await navigator.clipboard.writeText(`${text}\n${url}`); b.textContent = 'انتسخ الرابط'; }
+  const url = `${location.href.split('#')[0]}#i=${cur.key}`, text = EN ? `${cur.en} at Marouf, ${jd(cur.p)} JD` : `${cur.ar} من معروف، ${jd(cur.p)} د.أ`;
+  try { if (navigator.share) return await navigator.share({ title:NM(cur), text, url }); await navigator.clipboard.writeText(`${text}\n${url}`); b.textContent = 'انتسخ الرابط'; }
   catch (e) { if (e && e.name === 'AbortError') return; b.textContent = 'ما قدرنا ننسخ الرابط'; }
   setTimeout(() => { b.textContent = 'ابعث هالصنف لصاحبك'; }, 2200);
 };
@@ -221,11 +224,11 @@ $('units').onclick = e => { const b = e.target.closest('button'); if (!b) return
 $('unitb').onclick = () => { $('map').scrollIntoView({ behavior:'instant', block:'center' }); window.showKind(unit[5]); };
 strip.onclick = e => { const b = e.target.closest('[data-key]'); if (b) open(b.dataset.key, ul); };
 strip.addEventListener('scroll', ends, { passive:true }); new ResizeObserver(ends).observe(strip);
-$('unitp').onclick = () => strip.scrollBy({ left:strip.clientWidth*.8, behavior:'smooth' }); $('unitx').onclick = () => strip.scrollBy({ left:-strip.clientWidth*.8, behavior:'smooth' });
+$('unitp').onclick = () => strip.scrollBy({ left:SG*strip.clientWidth*.8, behavior:'smooth' }); $('unitx').onclick = () => strip.scrollBy({ left:-SG*strip.clientWidth*.8, behavior:'smooth' });
 enter(unit);
 new ResizeObserver(() => ['logos','units','houses','secs'].forEach(id => { const k = $(id).querySelector(':scope > .ink'); if (k) k.remove(); if (!$(id).hidden) glide($(id)); })).observe($('logos'));
 document.fonts && document.fonts.ready.then(() => ['units','secs'].forEach(id => { const k = $(id).querySelector(':scope > .ink'); if (k) { k.remove(); glide($(id)); } }));
 let sx = 0, sy = 0;
 dlg.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive:true });
-dlg.addEventListener('touchend', e => { const x = e.changedTouches[0].clientX-sx, y = e.changedTouches[0].clientY-sy; if (Math.abs(x) > 60 && Math.abs(x) > Math.abs(y)*2) step(x > 0 ? 1 : -1); }, { passive:true });
+dlg.addEventListener('touchend', e => { const x = e.changedTouches[0].clientX-sx, y = e.changedTouches[0].clientY-sy; if (Math.abs(x) > 60 && Math.abs(x) > Math.abs(y)*2) step(x > 0 ? SG : -SG); }, { passive:true });
 }

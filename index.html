@@ -18,15 +18,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
-<link rel="stylesheet" href="site.css?v=18">
+<link rel="stylesheet" href="site.css?v=19">
 </head>
-<body>
+<body><script>try{const q=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang");if(q==="en"){document.documentElement.dir="ltr";document.documentElement.lang="en"}}catch{}</script>
 <header id="top">
   <a class="brand" href="#top" aria-label="بن معروف، الصفحة الرئيسية"><i class="emblem"></i><b>MAROUF</b></a>
   <nav aria-label="القائمة الرئيسية">
     <a href="#drinks">مشروباتنا</a><a href="#menu">المنيو</a><a href="#cafe">الكافيه</a><a href="#story">حكايتنا</a><a href="#reviews">آراء الزبائن</a><a href="#branches">فروعنا</a>
   </nav>
-  <div class="acts"><a class="btn line" href="#menu">المنيو</a><a class="btn gold" href="#order">اطلب</a></div>
+  <div class="acts"><button class="btn line lang" data-lang data-ar>EN</button><a class="btn gold" href="#order">اطلب</a></div>
 </header>
 
 <main>
@@ -191,14 +191,16 @@
     <nav aria-label="الزيارة والطلب"><h3>زورنا أو اطلب</h3><a href="#branches">فروعنا</a><a href="#order">طلبات</a><a href="#order">تطبيق معروف</a></nav>
     <nav aria-label="التواصل"><h3>احكي معنا</h3><a href="tel:+962790791111"><bdi>079 079 1111</bdi></a><a href="https://www.instagram.com/maroufcoffeeofficial/" target="_blank" rel="noopener">إنستغرام</a><a href="https://www.facebook.com/MaroufCoffee" target="_blank" rel="noopener">فيسبوك</a><p>شارع المطار، مجمع جاموس بلازا، عمّان</p></nav>
   </div>
+  <button class="btn line langf" data-lang data-long="1" data-ar>English</button>
   <small>نموذج تصميم أولي للعرض، وليس الموقع الرسمي.</small>
 </footer>
-<script src="data.js?v=18"></script>
-<script src="site.js?v=18"></script>
-<script src="menu.js?v=18"></script>
-<script src="menu-pics.js?v=18"></script>
-<script src="menu-ui.js?v=18"></script>
-<script src="near.js?v=18"></script>
-<script type="module" src="scene.js?v=18" onerror="document.documentElement.classList.add('nogl')"></script>
+<script src="en.js?v=19"></script>
+<script src="data.js?v=19"></script>
+<script src="site.js?v=19"></script>
+<script src="menu.js?v=19"></script>
+<script src="menu-pics.js?v=19"></script>
+<script src="menu-ui.js?v=19"></script>
+<script src="near.js?v=19"></script>
+<script type="module" src="scene.js?v=19" onerror="document.documentElement.classList.add('nogl')"></script>
 </body>
 </html>

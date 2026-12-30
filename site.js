@@ -73,11 +73,11 @@ $('card').hidden = false; $('card').innerHTML = `<button class="shut" aria-label
   $('card').querySelector('.shut').onclick = () => { $('card').hidden = true; pins[i].classList.remove('on'); };
   if (move) go(over(s, Math.min(view[2], 900)));
 };
-const norm = t => t.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْ]/g,'').trim();
+const norm = t => t.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْ]/g,'').trim();
 const km = (a,b) => { const r = Math.PI/180, d = Math.sin((b.lat-a.lat)*r/2)**2 + Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lng-a.lng)*r/2)**2; return 12742*Math.asin(Math.sqrt(d)); };
 let here = null;
 const list = () => {
-  const q = norm($('q').value); let hit = spots.filter(s => (kind==='all'||s.k.includes(kind)) && norm(s.n).includes(q));
+  const q = norm($('q').value); let hit = spots.filter(s => (kind==='all'||s.k.includes(kind)) && norm(`${s.n} ${T(s.n)}`).includes(q));
   if (here) hit = hit.map(s => ({ ...s, d:km(here,s) })).sort((a,b) => a.d-b.d);
   const ids = new Set(hit.map(s => s.i)); pins.forEach((p,i) => p.hidden = !ids.has(i));
   $('list').innerHTML = hit.map(s => `<li><button data-i="${s.i}">${s.n}<small>${s.d!=null ? `${s.d.toFixed(1)} كم` : s.type}</small></button></li>`).join('') || '<li>ما في فرع بهالاسم. جرّب اسم منطقة ثانية.</li>';
@@ -153,7 +153,7 @@ const tick = () => {
   }
   const big = innerWidth > 820;
   drift.forEach(e => { const d = seen(e); if (d!==null) e.style.transform = big ? `translate3d(0,${d*-e.dataset.drift*1.6}px,0)` : ''; });
-  let d = seen(slide); if (d!==null) slide.style.transform = `translate3d(${(.5-d)*Math.min(innerWidth*.5,600)-innerWidth*.1}px,0,0)`;
+  let d = seen(slide); if (d!==null) slide.style.transform = `translate3d(${EN ? (.5-d)*Math.min(innerWidth*.2,240) : (.5-d)*Math.min(innerWidth*.5,600)-innerWidth*.1}px,0,0)`;
   d = seen(screen); if (d!==null) screen.style.setProperty('--z', 1-clamp(Math.abs(d)-.1,0,1)*.3);
   d = seen(phone); if (d!==null) phone.style.transform = `translate3d(0,${d*60}px,0) rotate(${d*-9}deg)`;
 };
