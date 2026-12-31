@@ -225,9 +225,6 @@ const D = {}; `
 الأحجام|Sizes
 صغير|Small
 كبير|Large
-12 أونصة|12 oz
-14 أونصة|14 oz
-16 أونصة|16 oz
 كرواسون ورقي وطري.|Flaky outside, soft inside.
 كيك|Cakes
 قطعة كيك مع قهوتك.|A slice to go with your coffee.
@@ -344,7 +341,6 @@ const D = {}; `
 أزهار بابونج مجففة.|Dried chamomile flowers.
 مشروب تقليدي بالهيل والزعفران.|A traditional drink with cardamom and saffron.
 ليمون طازة وشرائح زنجبيل وعسل.|Fresh lemon, ginger slices and honey.
-كاسة 16 أونصة.|16 oz cup.
 إسبريسو وماء بارد وثلج.|Espresso, cold water and ice.
 قهوة منقوعة على مهل، ناعمة وحموضتها خفيفة.|Slow-steeped, smooth and low in acidity.
 كولد برو بقوام رغوي وكريمي.|Cold brew with a foamy, creamy body.

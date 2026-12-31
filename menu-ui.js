@@ -50,7 +50,7 @@ const drawAir = now => {
 };
 const breathe = (c,on) => { if (!c || calmly) return; if (on) { if (!puff.src) puff.src = 'img/steam.webp'; c.born = null; air.add(c); if (!ticking) ticking = requestAnimationFrame(drawAir); } else air.delete(c); };
 // صنف بحجمين: «من» السعر الصغير على البطاقة، والحجمين بصفحة الصنف (tools/sizes.py)
-const sizes = it => `<ul class="szs" aria-label="الأحجام">${it.sz.map(([o,p],i) => `<li><span>${i ? 'كبير' : 'صغير'}</span><small>${o} أونصة</small><b>${jd(p)} <i>د.أ</i></b></li>`).join('')}</ul>`;
+const sizes = it => `<ul class="szs" aria-label="الأحجام">${it.sz.map(([,p],i) => `<li><span>${i ? 'كبير' : 'صغير'}</span><b>${jd(p)} <i>د.أ</i></b></li>`).join('')}</ul>`;
 const price = it => `<span class="price">${it.sz ? '<small>من</small> ' : ''}<b>${jd(it.p)}</b> د.أ${it.old ? ` <s>${jd(it.old)}</s>` : ''}</span>`;
 const have = new Set(); // الصور اللي نزلت: بطاقتها بتطلع واضحة من أول لحظة
 const card = (it,i,wide) => `<li class="${wide ? 'wide' : ''}${have.has(it.img) ? ' load' : ''}" data-i="${it.img}" style="--i:${i%4}"><button class="it" data-key="${it.key}" aria-haspopup="dialog"><span class="pane">${stage(it)}${it.tag ? `<em>عرض ${it.tag}</em>` : it.old ? '<em>خصم 40%</em>' : ''}</span><span class="nm">${esc(NM(it))}</span><span class="ds">${esc(it.d)}</span>${price(it)}<span class="br">${where(it.h)}</span></button></li>`;
