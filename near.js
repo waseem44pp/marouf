@@ -1,4 +1,4 @@
-// أول ما يفتح الزبون الموقع: بنطلب إذن موقعه، وبنقترح أقرب فرع. الموقع الجغرافي بيضل على جهازه وما بينبعت لأي مكان.
+// لما الزبون يفتح صفحة الفروع: بنطلب إذن موقعه، وبنقترح أقرب فرع. الموقع الجغرافي بيضل على جهازه وما بينبعت لأي مكان.
 {
 const box = document.getElementById('nearby'), $ = s => box.querySelector(s);
 const save = v => { try { sessionStorage.setItem('nearby', v); } catch {} }, saved = () => { try { return sessionStorage.getItem('nearby'); } catch { return null; } };
@@ -20,10 +20,11 @@ const locate = () => {
 box.addEventListener('click', e => { if (e.target.closest('[data-go]')) locate(); else if (e.target.closest('[data-no],.x')) hide(); });
 document.getElementById('near').onclick = () => { $('h2').textContent = 'وين أقرب فرع إلك؟'; locate(); };
 window.distText = dist;
-(async () => {
-  if (self !== top) return; // داخل claude.ai الموقع الجغرافي ممنوع، فما بنسأل
+// ولا مسج أول ما يفتح الموقع. بيطلع بس لما الزبون يفوت على «الفروع» (site.js بيبعث 'visit').
+addEventListener('visit', async () => {
+  if (self !== top || window.NEAR()) return; // داخل claude.ai الموقع الجغرافي ممنوع، وإذا عرفنا مكانه خلص
   let state = 'prompt'; try { state = (await navigator.permissions.query({ name:'geolocation' })).state; } catch {}
   if (state === 'granted') return locate();
-  if (saved() !== 'later') setTimeout(ask, 1200);
-})();
+  if (saved() !== 'later') setTimeout(() => { if (document.getElementById('branches').open && box.hidden) ask(); }, 600);
+});
 }

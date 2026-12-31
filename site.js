@@ -100,11 +100,11 @@ let arrived = calm;
 // صفحة الفروع: ما بتبين بالصفحة الرئيسية. بتفتح من أي رابط «الفروع»، وزر الرجوع بالتلفون بيسكّرها.
 const page = $('branches'), ask = $('nearby'), home = ask.parentNode;
 window.openBranches = () => { if (page.open) return; page.append(ask); page.showModal(); page.scrollTop = 0; try { history.pushState({ branches:1 }, ''); } catch {} };
-document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; if (a.hash === '#branches') { e.preventDefault(); openBranches(); if (a.matches('[data-near]')) $('near').click(); } else if (page.open) { try { history.replaceState(null, ''); } catch {} page.close(); } });
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; if (a.hash === '#branches') { e.preventDefault(); openBranches(); a.matches('[data-near]') ? $('near').click() : dispatchEvent(new Event('visit')); } else if (page.open) { try { history.replaceState(null, ''); } catch {} page.close(); } });
 $('brx').onclick = () => page.close();
-page.addEventListener('close', () => { home.append(ask); if (history.state && history.state.branches) history.back(); });
+page.addEventListener('close', () => { ask.hidden = true; home.append(ask); if (history.state && history.state.branches) history.back(); });
 addEventListener('popstate', () => { if (page.open) page.close(); });
-if (location.hash === '#branches') { try { history.replaceState(null, '', location.pathname + location.search); } catch {} openBranches(); }
+if (location.hash === '#branches') { try { history.replaceState(null, '', location.pathname + location.search); } catch {} openBranches(); addEventListener('load', () => dispatchEvent(new Event('visit'))); }
 window.pickBranch = i => { kind = 'all'; $('q').value = ''; press(all('#kinds button'), $('kinds').children[0]); list(); arrived = true; view = [...wide(VIEWS.amman)]; go(over(spots[i], 1400)); pick(i, false); };
  if (!calm) view = [...VIEWS.jordan];
 new IntersectionObserver(e => { const on = e[0].isIntersecting; map.classList.toggle('live', on); if (on && !arrived) { arrived = true; go(wide(VIEWS.amman)); } }, { threshold:.35 }).observe(map);
