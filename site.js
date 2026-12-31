@@ -162,7 +162,7 @@ const tick = () => {
   drift.forEach(e => { const d = seen(e); if (d!==null) e.style.transform = big ? `translate3d(0,${d*-e.dataset.drift*1.6}px,0)` : ''; });
   let d = seen(slide); if (d!==null) slide.style.transform = `translate3d(${EN ? (.5-d)*Math.min(innerWidth*.2,240) : (.5-d)*Math.min(innerWidth*.5,600)-innerWidth*.1}px,0,0)`;
   d = seen(screen); if (d!==null) screen.style.setProperty('--z', 1-clamp(Math.abs(d)-.1,0,1)*.3);
-  d = seen(phone); if (d!==null) phone.style.transform = `translate3d(0,${d*60}px,0) rotate(${d*-9}deg)`;
+  d = seen(phone); if (d!==null) phone.style.transform = `translate3d(0,${d*(innerWidth < 821 ? 8 : 60)}px,0) rotate(${d*(innerWidth < 821 ? -5 : -9)}deg)`;
 };
 if (!calm) requestAnimationFrame(tick);
 }
