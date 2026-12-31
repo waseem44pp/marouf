@@ -9,7 +9,9 @@ const ask = () => put('وين أقرب فرع إلك؟', 'اسمح للموقع 
 const fail = e => put('ما قدرنا نحدد مكانك', e && e.code === 1 ? 'الإذن مسكّر من المتصفح أو التلفون. افتحه من إعدادات الموقع وجرّب كمان مرة.' : 'تأكد إن خدمة الموقع شغّالة بتلفونك وجرّب كمان مرة.', '<button class="btn gold" data-go>جرّب كمان مرة</button><a class="btn line" href="#branches" data-no>شوف كل الفروع</a>');
 const found = () => {
   const b = window.NEAR()[0];
-  if (b.d > 150) return put('شكلك بعيد عن فروعنا بالأردن', 'شوف كل الفروع على الخريطة، ومعها فروعنا برا الأردن.', '<a class="btn gold" href="#branches" data-no>كل الفروع</a>');
+  const r = window.NEARKSA();
+  if (r.d < 150) return put(`أقرب فرع إلك: ${r.n}`, `الرياض، على بعد ${dist(r.d)} تقريبًا.`, `<a class="btn gold" target="_blank" rel="noopener" href="${r.go}">الاتجاهات</a><a class="btn line" href="#branches" data-ksa data-no>فروع الرياض</a>`);
+  if (b.d > 150) return put('شكلك بعيد عن فروعنا', 'شوف كل الفروع على الخريطة، ومعها فروعنا برا الأردن.', '<a class="btn gold" href="#branches" data-no>كل الفروع</a>');
   put(`أقرب فرع إلك: ${b.n}`, `${b.type}، على بعد ${dist(b.d)} تقريبًا.`, `<a class="btn gold" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}">الاتجاهات</a><a class="btn line" href="#menu" data-no>شوف المنيو</a>`);
 };
 const locate = () => {
