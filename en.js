@@ -385,7 +385,7 @@ const D = {}; `
 اطلب|Order
 قهوتك طعمها|Your coffee tastes
 معروف|Marouf
-كوفي هاوس أردني. قهوة مختصة، ومخبوزات طازة، وقعدة بتشبهك، من عمّان للرياض وهونغ كونغ وشيكاغو.|A Jordanian coffee house. Specialty coffee, fresh bakes and a place that feels like you, from Amman to Riyadh, Hong Kong and Chicago.
+كوفي هاوس أردني. قهوة مختصة، ومخبوزات طازة، وقعدة بتشبهك، من عمّان لهونغ كونغ وشيكاغو.|A Jordanian coffee house. Specialty coffee, fresh bakes and a place that feels like you, from Amman to Hong Kong and Chicago.
 شوف المشروبات|See the drinks
 أقرب فرع إلك|Nearest branch
 الحبة|Bean
@@ -568,21 +568,7 @@ const D = {}; `
 الشوارع: ©|Streets: ©
 إغلاق|Close
 افتح الاتجاهات|Get directions
-وبرا الأردن والسعودية|Beyond Jordan and Saudi Arabia
-4 فروع بالرياض.|4 branches in Riyadh.
-فروع الرياض|Riyadh branches
-فروعنا بالسعودية|Our branches in Saudi Arabia
-الرياض|Riyadh
-العارض|Al Arid
-السليمانية|As Sulimaniyah
-الدرعية|Diriyah
-إشبيليا|Ishbiliyah
-طريق الملك عبدالعزيز|King Abdulaziz Rd
-شارع الأمير ممدوح بن عبدالعزيز|Prince Mamduh Bin Abdulaziz St
-طريق الملك خالد|King Khalid Rd
-طريق الملك عبدالله|King Abdullah Rd
-ووصلنا الرياض|Then we reached Riyadh
-أول فرع بالسعودية بنيسان، وهلأ صاروا أربعة.|The first Saudi branch came in April. Now there are four.
+وبرا الأردن|Outside Jordan
 تطبيق بن معروف على الموبايل|The Marouf Coffee app on a phone
 وين بتطلب؟|Where to order
 اختار الطريقة الأسهل إلك.|Choose whichever is easiest for you.
@@ -635,7 +621,7 @@ const D = {}; `
 افتح الخريطة، واختار فرعك، وخذ الاتجاهات.|Open the map, pick your branch and get directions.
 شوف الفروع|See the branches
 شوف كل الفروع|See all branches
-شكلك بعيد عن فروعنا|You seem far from our branches
+شكلك بعيد عن فروعنا بالأردن|You seem far from our branches in Jordan
 شوف كل الفروع على الخريطة، ومعها فروعنا برا الأردن.|See every branch on the map, including those outside Jordan.
 كل الفروع|All branches
 الاتجاهات|Directions
@@ -644,7 +630,7 @@ const D = {}; `
 `.trim().split('\n').forEach(l => { const i = l.indexOf('|'); D[l.slice(0,i)] = l.slice(i+1); });
 const AR = /[\u0600-\u06ff]/, unit = s => s.replace(' متر',' m').replace(' كم',' km');
 const R = [
-  [/^(\d+) فرع بالأردن، و(\d+) بالرياض، و(\d+) صنف\.$/, m => `${m[1]} branches in Jordan, ${m[2]} in Riyadh and ${m[3]} items on the menu.`],
+  [/^(\d+) فرع بالأردن، و(\d+) صنف\.$/, m => `${m[1]} branches in Jordan and ${m[2]} items on the menu.`],
   [/^([\d.,]+) (?:غرام)\.$/, m => `${m[1]} g.`], [/^([\d.]+) كيلو\.$/, m => `${m[1]} kg.`], [/^(\d+) مل\.$/, m => `${m[1]} ml.`], [/^(\d+) كبسولات\.$/, m => `${m[1]} capsules.`],
   [/^الأقرب: (.+)، ([\d.]+ (?:كم|متر))$/, m => `Nearest: ${tr(m[1])}, ${unit(m[2])}`], [/^([\d.]+ (?:كم|متر))$/, m => unit(m[1])],
   [/^أقرب فرع(?: إلك)?: (.+)$/, m => `Nearest branch: ${tr(m[1])}`], [/^(.+)، على بعد (.+) تقريبًا\.$/, m => `${tr(m[1])}, about ${unit(m[2])} away.`],

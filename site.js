@@ -99,19 +99,8 @@ list(); new ResizeObserver(draw).observe(map);
 let arrived = calm;
 // صفحة الفروع: ما بتبين بالصفحة الرئيسية. بتفتح من أي رابط «الفروع»، وزر الرجوع بالتلفون بيسكّرها.
 const page = $('branches'), ask = $('nearby'), home = ask.parentNode;
-// فروع السعودية (خرائط جوجل، 31 كانون الأول 2026): الاسم، الشارع، الموقع، رقم المكان على جوجل
-window.KSA = [
-  ['العارض','طريق الملك عبدالعزيز',24.8517117,46.6276165,'ChIJDczXEADlLj4RHpD9Ct47NeE'],
-  ['السليمانية','شارع الأمير ممدوح بن عبدالعزيز',24.7087143,46.6886975,'ChIJhRGG3d8DLz4RmJv0PfBj6FI'],
-  ['الدرعية','طريق الملك خالد',24.7648271,46.5764094,'ChIJw09irj_hLj4RKUGy5JzRW3A'],
-  ['إشبيليا','طريق الملك عبدالله',24.7877672,46.8029448,'ChIJ28qKE30BLz4RlSBJQ9JEzac'],
-].map(([n,st,lat,lng,id]) => ({ n, st, lat, lng, go:`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&destination_place_id=${id}` }));
-$('ksal').innerHTML = KSA.map(b => `<li><b>${b.n}</b><span>${b.st}</span><a class="btn gold" target="_blank" rel="noopener" href="${b.go}">افتح الاتجاهات</a></li>`).join('');
-window.NEARKSA = () => here ? KSA.map(b => ({ ...b, d:km(here,b) })).sort((a,b) => a.d-b.d)[0] : null;
-const toKsa = smooth => { $('ksa').scrollIntoView({ block:'start', behavior:smooth ? 'smooth' : 'auto' }); $('ksah').focus({ preventScroll:true }); };
-$('toksa').onclick = () => toKsa(!matchMedia('(prefers-reduced-motion:reduce)').matches);
 window.openBranches = () => { if (page.open) return; page.append(ask); page.showModal(); page.scrollTop = 0; try { history.pushState({ branches:1 }, ''); } catch {} };
-document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; if (a.hash === '#branches') { e.preventDefault(); openBranches(); if (a.matches('[data-ksa]')) return toKsa(); a.matches('[data-near]') ? $('near').click() : dispatchEvent(new Event('visit')); } else if (page.open) { try { history.replaceState(null, ''); } catch {} page.close(); } });
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; if (a.hash === '#branches') { e.preventDefault(); openBranches(); a.matches('[data-near]') ? $('near').click() : dispatchEvent(new Event('visit')); } else if (page.open) { try { history.replaceState(null, ''); } catch {} page.close(); } });
 $('brx').onclick = () => page.close();
 page.addEventListener('close', () => { ask.hidden = true; home.append(ask); if (history.state && history.state.branches) history.back(); });
 addEventListener('popstate', () => { if (page.open) page.close(); });
