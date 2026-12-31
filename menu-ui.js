@@ -56,7 +56,7 @@ const card = (it,i,wide) => `<li class="${wide ? 'wide' : ''}${have.has(it.img) 
 const live = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('live', e.isIntersecting); if (e.isIntersecting) e.target.classList.add('seen'); breathe(e.target.querySelector('.vap'), e.isIntersecting); }), { rootMargin:'0px 0px -4% 0px' });
 // ولا صورة بتنزل قبل كبسة الزبون. fetchPic بيبلّش من لحظة ما إصبعه يلمس الزر، وready بيستنى أول 6 قبل ما يبينوا.
 const got = new Map();
-const fetchPic = id => { if (got.has(id)) return got.get(id); const im = new Image(); im.decoding = 'async'; im.fetchPriority = 'high'; const p = new Promise((y,n) => { im.onload = y; im.onerror = n; }).then(() => { have.add(id); document.querySelectorAll(`li[data-i="${id}"]`).forEach(e => e.classList.add('load')); }, () => { got.delete(id); }); im.src = url(id); p.im = im; got.set(id, p); return p; };
+const fetchPic = id => { if (got.has(id)) return got.get(id); const im = new Image(); im.decoding = 'async'; im.fetchPriority = 'high'; const p = new Promise((y,n) => { let k = 0; im.onload = y; im.onerror = () => k++ < 4 ? setTimeout(() => { im.src = `${url(id)}${url(id).includes('?') ? '&' : '?'}r=${k}`; }, 400*2**k) : n(); }).then(() => { have.add(id); document.querySelectorAll(`li[data-i="${id}"]`).forEach(e => { if (im.src !== new URL(url(id), location.href).href) e.querySelectorAll('.ph').forEach(p => p.style.setProperty('--u', `url(${im.src})`)); e.classList.add('load'); }); }, () => { got.delete(id); }); im.src = url(id); p.im = im; got.set(id, p); return p; };
 const want = items => items.forEach(i => fetchPic(i.img));
 const ready = (items, ms) => { const l = items.slice(0,6); return Promise.race([Promise.all(l.map(i => { const p = fetchPic(i.img); return p.then(() => p.im.decode()).catch(() => {}); })), new Promise(r => setTimeout(r, ms))]); };
 const soon = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('load'); soon.unobserve(e.target); } }), { rootMargin:'500px 400px' });
@@ -268,7 +268,7 @@ const enter = u => {
   $('units').hidden = u[4].length < 2; chipset($('units'), u[4].map(s => s.ar), 0); glide($('units')); $('units').scrollLeft = 0;
   $('unit').classList.remove('swap'); void $('unit').offsetWidth; $('unit').classList.add('swap'); shelf();
 };
-$('logos').innerHTML = UNITS.map(([n,a],i) => `<button data-u="${i}" aria-controls="unit"><img src="img/sub${n}.webp" width="500" height="500" alt="${a}" loading="lazy"></button>`).join('');
+$('logos').innerHTML = UNITS.map(([n,a],i) => `<button data-u="${i}" data-n="${a}" aria-controls="unit"><img src="img/sub${n}.webp" width="500" height="500" alt="${a}" loading="lazy"></button>`).join('');
 $('logos').addEventListener('pointerdown', e => { const b = e.target.closest('[data-u]'); if (b && UNITS[b.dataset.u][5] !== 'ac') ready(inSec(UNITS[b.dataset.u][4][0]), 0); }, { passive:true });
 $('logos').onclick = e => { const b = e.target.closest('[data-u]'); if (!b) return; const u = UNITS[b.dataset.u], dir = unit && UNITS.indexOf(u) < UNITS.indexOf(unit) ? 1 : -1, need = u[5] === 'ac' ? [] : inSec(u[4][0]); mark(u); hush();
   if (!unit) { enter(u); $('unit').hidden = false; $('unit').classList.add('veil'); ends(); glide($('units')); pour($('unit'), LIQID[u[0]], need, wait => { $('unit').classList.remove('veil'); deal(strip, dir, wait); }); }
