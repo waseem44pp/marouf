@@ -555,7 +555,7 @@ const D = {}; `
 زبائن بيشكروا الشباب على حسن الاستقبال والتعامل.|Customers thank the team for their warm welcome and service.
 ناس معتبرينه مكانهم الأول للقهوة، وبيرجعوا عليه.|For many it is their first choice for coffee, and they keep coming back.
 رجوع|Back
-75 فرع، وواحد منهم قريب|75 branches, and one is near you
+75 فرع، استكشف الأقرب إلك|75 branches. Explore the one nearest you
 أقرب فرع إلي|Find my nearest branch
 أو دوّر على منطقتك|Or search your area
 مثلًا: خلدا، عبدون، إربد|Try: Khalda, Abdoun, Irbid

@@ -25,10 +25,10 @@ document.addEventListener('error', e => { const i = e.target; if (i.tagName !== 
 document.addEventListener('load', e => { if (e.target.tagName === 'IMG') e.target.classList.remove('oops'); }, true);
 addEventListener('online', () => document.querySelectorAll('img.oops').forEach(again)); }
 </script>
-<link rel="stylesheet" href="site.css?v=31">
+<link rel="stylesheet" href="site.css?v=32">
 <script>
 // إذا نزل تعديل جديد على الموقع والمتصفح لسا ماسك النسخة القديمة، بنجيب الجديدة لحالنا
-{ const V = '31', look = async () => { try { const v = (await (await fetch('v.txt?' + Date.now(), { cache:'no-store' })).text()).trim(); if (!/^\d+$/.test(v) || V === '0' || +v <= +V || sessionStorage.getItem('v') === v) return; sessionStorage.setItem('v', v); await fetch(location.href.split('#')[0], { cache:'reload' }); if (scrollY < innerHeight || document.hidden) location.reload(); } catch {} };
+{ const V = '32', look = async () => { try { const v = (await (await fetch('v.txt?' + Date.now(), { cache:'no-store' })).text()).trim(); if (!/^\d+$/.test(v) || V === '0' || +v <= +V || sessionStorage.getItem('v') === v) return; sessionStorage.setItem('v', v); await fetch(location.href.split('#')[0], { cache:'reload' }); if (scrollY < innerHeight || document.hidden) location.reload(); } catch {} };
 addEventListener('load', look); document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); }); }
 </script>
 </head>
@@ -143,7 +143,7 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
 
 <section class="visit" id="visit">
   <i class="emblem mark" aria-hidden="true"></i>
-  <h2 data-in>75 فرع، وواحد منهم قريب</h2><p data-in>افتح الخريطة، واختار فرعك، وخذ الاتجاهات.</p>
+  <h2 data-in>75 فرع، استكشف الأقرب إلك</h2><p data-in>افتح الخريطة، واختار فرعك، وخذ الاتجاهات.</p>
   <div class="row"><a class="btn gold" href="#branches">شوف الفروع</a><a class="btn line" href="#branches" data-near>أقرب فرع إلي</a></div>
 </section>
 
@@ -184,10 +184,10 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
   <button class="btn line langf" data-lang data-long="1" data-ar>English</button>
   <small>نموذج تصميم أولي للعرض، وليس الموقع الرسمي.</small>
 </footer>
-<script src="en.js?v=31"></script>
+<script src="en.js?v=32"></script>
 <!-- الفروع والخريطة: صفحة لحالها، بتفتح بس لما الزبون يكبس على «الفروع» -->
 <dialog class="branches" id="branches" aria-labelledby="brt">
-  <div class="brh"><h2 id="brt">75 فرع، وواحد منهم قريب</h2><button class="btn gold" id="brx">رجوع</button></div>
+  <div class="brh"><h2 id="brt">75 فرع، استكشف الأقرب إلك</h2><button class="btn gold" id="brx">رجوع</button></div>
   <div class="finder">
     <div class="side">
       <button class="btn gold" id="near">أقرب فرع إلي</button>
@@ -212,13 +212,13 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
     <li><b>شيكاغو</b><bdi>15022 LaGrange Rd, Orland Park, IL</bdi></li>
     <li><b>بغداد</b><span>فندق بابل روتانا</span><span>بالمز أوف بغداد</span></li></ul></div>
 </dialog>
-<script src="data.js?v=31"></script>
-<script src="site.js?v=31"></script>
-<script src="tale.js?v=31"></script>
-<script src="menu.js?v=31"></script>
-<script src="menu-pics.js?v=31"></script>
-<script src="menu-ui.js?v=31"></script>
-<script src="near.js?v=31"></script>
-<script type="module" src="scene.js?v=31" onerror="document.documentElement.classList.add('nogl')"></script>
+<script src="data.js?v=32"></script>
+<script src="site.js?v=32"></script>
+<script src="tale.js?v=32"></script>
+<script src="menu.js?v=32"></script>
+<script src="menu-pics.js?v=32"></script>
+<script src="menu-ui.js?v=32"></script>
+<script src="near.js?v=32"></script>
+<script type="module" src="scene.js?v=32" onerror="document.documentElement.classList.add('nogl')"></script>
 </body>
 </html>
