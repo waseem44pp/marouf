@@ -199,7 +199,7 @@ blockquote p{font-size:clamp(30px,4.6vw,70px);font-weight:900;line-height:1.4;ma
 .phone{display:grid;place-items:center;height:100%;background:radial-gradient(circle at 50% 50%,#f3e6cc,#fff 68%)}.phone{padding-block:50px}.phone img{width:min(62%,330px);clip-path:inset(0 round 15%/7.2%);will-change:transform}
 .copy2{padding:clamp(60px,8vw,130px) var(--gut);display:grid;gap:22px}.copy2 p{font-size:19px}.copy2 p a{font-weight:700;text-underline-offset:6px}
 footer{position:relative;overflow:hidden;padding:clamp(60px,7vw,110px) var(--gut) 40px;border-top:1px solid #c7a05b40;display:grid;gap:50px}
-footer .cols{position:relative;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px clamp(24px,4vw,70px)}
+footer .cols{position:relative;display:grid;grid-template-columns:1.3fr repeat(4,1fr) 1.4fr;gap:36px clamp(20px,2.6vw,48px)}@media(max-width:1180px){footer .cols{grid-template-columns:repeat(3,1fr)}}
 footer .id{display:grid;gap:16px;align-content:start}footer .id img{width:170px}footer .id p,footer nav p{color:var(--mute);font-size:16px}
 footer nav{display:grid;align-content:start;justify-items:start}footer h3{font-size:16px;color:var(--gold);margin-bottom:8px}
 footer nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;transition:color .3s}footer nav a:hover{color:var(--gold2)}footer small{position:relative;font-size:14px;color:var(--mute)}
@@ -314,3 +314,5 @@ img.oops{visibility:hidden}
 @media(max-width:820px){.order{position:relative}.order .phone{position:absolute;inset:32px var(--gut) auto auto;width:104px;height:auto;padding:0;background:none;z-index:1}[dir=rtl] .order .phone{inset:32px auto auto var(--gut)}.order .phone img{width:104px;height:auto}.order .copy2{padding-top:44px}.order .copy2>h2,.order .copy2>h2+p{padding-inline-end:124px}.order .copy2>h2{padding-top:38px}.order .copy2>h2+p{min-height:86px}}
 .hero .lands{color:var(--gold2);text-wrap:pretty}
 @media(max-width:820px){.shots figure{will-change:auto}}
+.card .hr{font-size:16px;font-weight:600}.card .hr+.hr{margin-top:-8px}.card .hr a{font-weight:700;text-underline-offset:5px}.hnote{font-size:14px;color:var(--mute);line-height:1.6;padding-bottom:14px}.mail{line-height:1.5}
+[dir=rtl] .mail{text-align:right}.mail bdi{display:block}[dir=rtl] .mail bdi{text-align:right}

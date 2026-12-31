@@ -24,10 +24,10 @@ document.addEventListener('error', e => { const i = e.target; if (i.tagName !== 
 document.addEventListener('load', e => { if (e.target.tagName === 'IMG') e.target.classList.remove('oops'); }, true);
 addEventListener('online', () => document.querySelectorAll('img.oops').forEach(again)); }
 </script>
-<link rel="stylesheet" href="site.css?v=39">
+<link rel="stylesheet" href="site.css?v=40">
 <script>
 // إذا نزل تعديل جديد على الموقع والمتصفح لسا ماسك النسخة القديمة، بنجيب الجديدة لحالنا
-{ const V = '39', look = async () => { try { const v = (await (await fetch('v.txt?' + Date.now(), { cache:'no-store' })).text()).trim(); if (!/^\d+$/.test(v) || V === '0' || +v <= +V || sessionStorage.getItem('v') === v) return; sessionStorage.setItem('v', v); await fetch(location.href.split('#')[0], { cache:'reload' }); if (scrollY < innerHeight || document.hidden) location.reload(); } catch {} };
+{ const V = '40', look = async () => { try { const v = (await (await fetch('v.txt?' + Date.now(), { cache:'no-store' })).text()).trim(); if (!/^\d+$/.test(v) || V === '0' || +v <= +V || sessionStorage.getItem('v') === v) return; sessionStorage.setItem('v', v); await fetch(location.href.split('#')[0], { cache:'reload' }); if (scrollY < innerHeight || document.hidden) location.reload(); } catch {} };
 addEventListener('load', look); document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); }); }
 </script>
 </head>
@@ -179,14 +179,16 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
     <div class="id"><img src="img/logo-light.png" width="356" height="289" alt="Marouf Coffee"><p>من محل صغير بوسط عمّان سنة 1978.</p></div>
     <nav aria-label="أقسام الموقع"><h3>الموقع</h3><a href="#drinks">مشروباتنا</a><a href="#mood">شو نفسك؟</a><a href="#menu">المنيو</a><a href="#story">حكايتنا</a></nav>
     <nav aria-label="الزيارة والطلب"><h3>زورنا أو اطلب</h3><a href="#branches">فروعنا</a><a href="#order">طلبات</a><a href="#order">تطبيق معروف</a></nav>
-    <nav aria-label="التواصل"><h3>احكي معنا</h3><a href="tel:+962790791111"><bdi>079 079 1111</bdi></a><a href="https://www.instagram.com/maroufcoffeeofficial/" target="_blank" rel="noopener">إنستغرام</a><a href="https://www.facebook.com/MaroufCoffee" target="_blank" rel="noopener">فيسبوك</a><p>شارع المطار، مجمع جاموس بلازا، عمّان</p></nav>
+    <nav aria-label="معروف"><h3>معروف</h3><a href="https://maroufcoffee.com/for-business/" target="_blank" rel="noopener">للشركات والامتياز</a><a href="https://maroufcoffee.com/careers/" target="_blank" rel="noopener">التوظيف</a><a href="privacy.html">سياسة الخصوصية</a></nav>
+    <nav aria-label="تابعنا"><h3>تابعنا</h3><a href="https://www.instagram.com/maroufcoffeeofficial/" target="_blank" rel="noopener">إنستغرام</a><a href="https://www.facebook.com/MaroufCoffee" target="_blank" rel="noopener">فيسبوك</a><a href="https://www.youtube.com/@MaroufOfficial" target="_blank" rel="noopener">يوتيوب</a><a href="https://twitter.com/maroufcoffee" target="_blank" rel="noopener"><bdi>X</bdi></a><a href="https://www.linkedin.com/company/marouf-for-food-industry-/" target="_blank" rel="noopener">لينكدإن</a></nav>
+    <nav aria-label="التواصل"><h3>احكي معنا</h3><a href="tel:+962790791111"><bdi>079 079 1111</bdi></a><a class="mail" href="mailto:customerservice@maroufcoffee.com"><bdi>customerservice@<wbr>maroufcoffee.com</bdi></a><p>شارع المطار، مجمع جاموس بلازا، عمّان</p></nav>
   </div>
   <button class="btn line langf" data-lang data-long="1" data-ar>English</button>
   <small>نموذج تصميم أولي للعرض، وليس الموقع الرسمي.</small>
 </footer>
 <script>
 // ملف الترجمة بينزل بس للي بيختار English
-if (document.documentElement.lang === 'en') document.write('<script src="en.js?v=39"><\/script>');
+if (document.documentElement.lang === 'en') document.write('<script src="en.js?v=40"><\/script>');
 else { window.EN = false; window.SG = 1; window.T = s => s; document.querySelectorAll('[data-lang]').forEach(b => { b.lang = 'en'; b.setAttribute('aria-label','English'); b.onclick = () => { try { localStorage.setItem('lang','en'); } catch {} const u = new URL(location.href); u.searchParams.set('lang','en'); u.hash = ''; location.replace(u); }; }); }
 </script>
 <!-- الفروع والخريطة: صفحة لحالها، بتفتح بس لما الزبون يكبس على «الفروع» -->
@@ -201,6 +203,7 @@ else { window.EN = false; window.SG = 1; window.T = s => s; document.querySelect
       <div class="chips" id="kinds" role="group" aria-label="نوع الفرع"></div>
       
       <ul id="list"></ul>
+      <p class="hnote">ساعات الدوام من خرائط جوجل بتاريخ 31 كانون الأول 2026، وبتختلف برمضان والأعياد.</p>
     </div>
     <div class="map" id="map">
       <svg id="svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><path id="land"/><path id="r2"/><path id="r1"/><path id="flow"/></svg>
@@ -216,13 +219,13 @@ else { window.EN = false; window.SG = 1; window.T = s => s; document.querySelect
     <li><b>شيكاغو</b><bdi>15022 LaGrange Rd, Orland Park, IL</bdi></li>
     <li><b>بغداد</b><span>فندق بابل روتانا</span><span>بالمز أوف بغداد</span></li></ul></div>
 </dialog>
-<script src="data.js?v=39"></script>
-<script src="site.js?v=39"></script>
-<script src="tale.js?v=39"></script>
-<script src="menu.js?v=39"></script>
-<script src="menu-pics.js?v=39"></script>
-<script src="menu-ui.js?v=39"></script>
-<script src="near.js?v=39"></script>
-<script type="module" src="scene.js?v=39" onerror="document.documentElement.classList.add('nogl')"></script>
+<script src="data.js?v=40"></script>
+<script src="site.js?v=40"></script>
+<script src="tale.js?v=40"></script>
+<script src="menu.js?v=40"></script>
+<script src="menu-pics.js?v=40"></script>
+<script src="menu-ui.js?v=40"></script>
+<script src="near.js?v=40"></script>
+<script type="module" src="scene.js?v=40" onerror="document.documentElement.classList.add('nogl')"></script>
 </body>
 </html>

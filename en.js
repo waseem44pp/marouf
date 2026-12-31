@@ -54,6 +54,172 @@ const D = {}; `
 سلطات|Salads
 سلطات محضّرة بمطبخ معروف.|Prepared in the Marouf kitchen.
 كرواسون|Croissants
+السعر لـ100 غرام.|Price per 100 g.
+ماتشا باردة بنكهة المانجو والباشن فروت.|Iced matcha with mango and passion fruit.
+ماتشا باردة بنكهة الفراولة.|Iced matcha with strawberry.
+مشروب موسمي بنكهة التفاح والتوت.|A seasonal drink with apple and berry flavours.
+مشروب موسمي بنكهات استوائية.|A seasonal drink with tropical flavours.
+سموذي بارد بطعم الفراولة.|A cold strawberry smoothie.
+سموذي بارد بطعم المانجو.|A cold mango smoothie.
+سموذي بارد بطعم الدراق.|A cold peach smoothie.
+سموذي بارد بحموضة الباشن فروت.|A cold smoothie with the tang of passion fruit.
+سموذي بارد بطعم التوت الأحمر.|A cold red berry smoothie.
+شاي مثلّج بنكهة الدراق.|Iced tea with peach.
+شاي مثلّج بنكهة الفراولة.|Iced tea with strawberry.
+شاي مثلّج بنكهة الليمون.|Iced tea with lime.
+مشروب بارد منشّط بنكهة البطيخ.|A cold, refreshing watermelon drink.
+مشروب بارد منشّط بنكهة العلكة.|A cold, refreshing bubble gum drink.
+مشروب بارد منشّط بنكهات استوائية.|A cold, refreshing drink with tropical flavours.
+صودا فوّارة بنكهة الفراولة.|Sparkling soda with strawberry.
+صودا فوّارة بنكهة الكرز.|Sparkling soda with cherry.
+صودا فوّارة بنكهة الباشن فروت.|Sparkling soda with passion fruit.
+عصير ليمون مع نعنع، بارد ومنعش.|Lemon juice with mint, cold and fresh.
+عصير برتقال طبيعي.|Natural orange juice.
+عصير موز وفراولة.|Banana and strawberry juice.
+علبة مشروب طاقة باردة.|A cold can of energy drink.
+كرواسون سادة، ورقي وطري.|A plain croissant, flaky and soft.
+كرواسون ورقي بالزعتر.|A flaky croissant with zaatar.
+كرواسون ورقي بالجبنة.|A flaky croissant with cheese.
+كرواسون ورقي بالشوكولاتة.|A flaky croissant with chocolate.
+كيكة بطعم التيراميسو والقهوة.|Cake with the coffee taste of tiramisu.
+قهوة تركية بتحميص فاتح، مع هيل.|Light roast Turkish coffee with cardamom.
+قهوة تركية بتحميص وسط، مع هيل.|Medium roast Turkish coffee with cardamom.
+قهوة تركية بتحميص وسط، بدون هيل.|Medium roast Turkish coffee without cardamom.
+قهوة تركية بتحميص غامق، مع هيل.|Dark roast Turkish coffee with cardamom.
+بنطحنها قدامك وقت الطلب.|Ground when you order it.
+قهوة عربية مطحونة على الطريقة الأردنية.|Ground Arabic coffee, the Jordanian way.
+قهوة أردنية سريعة التحضير، مع هيل.|Instant Jordanian coffee with cardamom.
+قهوة أردنية سريعة التحضير، بتكفي 8 دلال.|Instant Jordanian coffee, enough for 8 dallahs.
+قهوة أمريكية تحضّرها بالبيت.|American coffee to brew at home.
+قهوة لبنانية من بن أرابيكا.|Lebanese coffee from arabica beans.
+كابتشينو سريع: ماء ساخن وبيكون جاهز.|Instant cappuccino: just add hot water.
+بتعمل رغوة الحليب بالبيت.|Makes milk foam at home.
+إبريق زجاج شفاف لتقديم القهوة والشاي.|A clear glass pot for coffee and tea.
+كاسة زجاج بطبقتين.|A glass cup with a double wall.
+كاسة زجاج شفافة لشوت الإسبريسو.|A clear glass for your espresso shot.
+كاسة زجاج شفافة للاتيه.|A clear glass for your latte.
+كاسة زجاج شفافة للأمريكانو.|A clear glass for your americano.
+كاسة زجاج بلون أخضر.|A cup in green glass.
+بيتزا بصوص ألفريدو.|Pizza with alfredo sauce.
+المارغريتا الكلاسيكية.|The classic margherita.
+بيتزا بشرائح السلامي.|Pizza with salami slices.
+بيتزا بالخضار.|Pizza with vegetables.
+بيتزا بنكهة الباربكيو.|Pizza with barbecue flavour.
+بيتزا سوبريم على طريقة معروف.|Supreme pizza, the Marouf way.
+رغيف ساوردو أبيض، مخبوز على مهل.|A white sourdough loaf, baked slowly.
+رغيف ساوردو بحبوب متعددة.|A sourdough loaf with mixed grains.
+باغيت بعجينة الساوردو.|A baguette made with sourdough.
+رغيف بالشوفان.|A loaf with oats.
+رغيف ساوردو بالتوت البري والبيكان.|A sourdough loaf with cranberry and pecan.
+رغيف ساوردو بالنخالة.|A sourdough loaf with bran.
+رغيف ساوردو بالشوفان.|A sourdough loaf with oats.
+رغيف ساوردو بالجبنة والنعنع.|A sourdough loaf with cheese and mint.
+عجينة محشية سبانخ ومخبوزة.|Baked dough filled with spinach.
+منقوشة سخنة بالزعتر.|A hot manousheh with zaatar.
+منقوشة سخنة بأجبان مشكّلة.|A hot manousheh with mixed cheese.
+منقوشة سخنة، زعتر وجبنة.|A hot manousheh with zaatar and cheese.
+منقوشة سخنة بالجبنة.|A hot manousheh with cheese.
+منقوشة سخنة بالتيركي والجبنة.|A hot manousheh with turkey and cheese.
+منقوشة سخنة بالزعتر واللبنة والمكدوس.|A hot manousheh with zaatar, labneh and makdous.
+فطيرة صغيرة محشية سبانخ بلدي.|A small pastry filled with baladi spinach.
+فطيرة صغيرة بالجبنة الكريمية والزيتون.|A small pastry with cream cheese and olives.
+فطيرة صغيرة بنكهة الفاهيتا.|A small pastry with fajita flavour.
+فطيرة بطعم المسخّن.|A pastry with the taste of musakhan.
+فوكاشيا صغيرة بجبنة عكاوي.|A small focaccia with akkawi cheese.
+هوت دوغ ملفوف بالعجين.|A hot dog wrapped in dough.
+بيتزا صغيرة بحجم لقمتين.|A small pizza, a couple of bites.
+فطيرة جبنة صغيرة.|A small cheese pastry.
+فطيرة صغيرة بالجبنة والبطاطا.|A small pastry with cheese and potato.
+فطيرة صغيرة بالزعتر والجبنة.|A small pastry with zaatar and cheese.
+فوكاشيا بالزيتون.|Focaccia with olives.
+فوكاشيا بالخضار.|Focaccia with vegetables.
+لوح شوكولاتة بالحليب مع فستق وتوت بري، 100 غرام.|Milk chocolate bar with pistachio and cranberry, 100 g.
+لوح شوكولاتة بالحليب مع لوز، 100 غرام.|Milk chocolate bar with almonds, 100 g.
+لوح شوكولاتة بالحليب مع بندق، 100 غرام.|Milk chocolate bar with hazelnuts, 100 g.
+لوح شوكولاتة غامقة مع لوز، 100 غرام.|Dark chocolate bar with almonds, 100 g.
+لوح شوكولاتة غامقة مع بندق، 100 غرام.|Dark chocolate bar with hazelnuts, 100 g.
+لوح شوكولاتة غامقة مع فستق، 100 غرام.|Dark chocolate bar with pistachios, 100 g.
+لوح شوكولاتة بيضا مع فواكه، 100 غرام.|White chocolate bar with fruit, 100 g.
+لوح شوكولاتة روبي بلونها الزهري الطبيعي، 100 غرام.|Ruby chocolate bar with its natural pink colour, 100 g.
+حبة شوكولاتة بنكهة الباشن فروت.|A chocolate with passion fruit.
+روشيه بالفستق.|Rocher with pistachio.
+حبة على طريقة الفيريرو روشيه.|A chocolate in the Ferrero Rocher style.
+شوكولاتة مع كورن فليكس مقرمش.|Chocolate with crunchy corn flakes.
+شوكولاتة بيضا مقرمشة.|Crispy white chocolate.
+حبة أسطوانية بطعم التشيز كيك.|A cylinder with the taste of cheesecake.
+روشيه بالبندق.|Rocher with hazelnut.
+روشيه باللوز، بتغليف فضي.|Rocher with almond, in silver foil.
+شوكولاتة بعجينة الفستق.|Chocolate with pistachio paste.
+شوكولاتة مع الكنافة.|Chocolate with konafa.
+كرات بجوز الهند على طريقة الرافايلو.|Coconut balls in the Raffaello style.
+شوكولاتة كريمية بطعم التيراميسو.|Creamy chocolate with the taste of tiramisu.
+روشيه باللوز، بتغليف ذهبي.|Rocher with almond, in gold foil.
+روشيه غامقة بحبيبات البندق.|Dark rocher with hazelnut pieces.
+ويفر مغطّس بالشوكولاتة.|Wafer dipped in chocolate.
+حبة شوكولاتة على شكل كب كيك.|A chocolate shaped like a cupcake.
+شوكولاتة على طريقة كندر بوينو.|Chocolate in the Kinder Bueno style.
+شوكولاتة بطعم التيراميسو.|Chocolate with the taste of tiramisu.
+شوكولاتة بالكراميل المملّح.|Chocolate with salted caramel.
+شوكولاتة غامقة بالتوت الأزرق.|Dark chocolate with blueberry.
+شوكولاتة غامقة باللوز.|Dark chocolate with almond.
+بسكويت وكراميل على طريقة التويكس.|Biscuit and caramel in the Twix style.
+شوكولاتة بطعم البوظة العربية.|Chocolate with the taste of Arabic ice cream.
+حبة تارت بالباشن فروت.|A little passion fruit tart.
+شوكولاتة بطعم التشيز كيك.|Chocolate with the taste of cheesecake.
+شوكولاتة سادة بدون حشوة.|Plain chocolate, no filling.
+شوكولاتة بالكروكان المقرمش.|Chocolate with crunchy croquant.
+شوكولاتة بكريمة البندق.|Chocolate with hazelnut cream.
+شوكولاتة بكريمة القهوة.|Chocolate with coffee cream.
+شوكولاتة بكريمة اللوتس.|Chocolate with Lotus cream.
+ويفر بني مغطّس بالشوكولاتة.|Brown wafer dipped in chocolate.
+شوكولاتة غامقة بالبرتقال.|Dark chocolate with orange.
+قطع شوكولاتة باللوز.|Chocolate pieces with almond.
+قطع شوكولاتة بالبندق.|Chocolate pieces with hazelnut.
+ويفر مقرمش مع الشوكولاتة.|Crunchy wafer with chocolate.
+شوكولاتة بكريمة الفستق.|Chocolate with pistachio cream.
+شوكولاتة غامقة ببذور التوت الأزرق.|Dark chocolate with blueberry seeds.
+شوكولاتة بطعم الكابتشينو.|Chocolate with the taste of cappuccino.
+شوكولاتة غامقة سادة بدون حشوة.|Plain dark chocolate, no filling.
+بندق مغطّى بشوكولاتة الحليب، بدون سكر.|Hazelnuts in sugar-free milk chocolate.
+لوز مغطّى بشوكولاتة الحليب.|Almonds in milk chocolate.
+بندق مغطّى بشوكولاتة الحليب.|Hazelnuts in milk chocolate.
+حبات مقرمشة مغطّاة بشوكولاتة الحليب.|Crispy pieces in milk chocolate.
+حبوب قهوة مغطّاة بشوكولاتة الحليب.|Coffee beans in milk chocolate.
+لوز مغطّى بالشوكولاتة الغامقة.|Almonds in dark chocolate.
+حبات مقرمشة مغطّاة بالشوكولاتة الغامقة.|Crispy pieces in dark chocolate.
+بندق مغطّى بالشوكولاتة الغامقة.|Hazelnuts in dark chocolate.
+لوز مغطّى بالشوكولاتة البيضا.|Almonds in white chocolate.
+بندق مغطّى بالشوكولاتة البيضا.|Hazelnuts in white chocolate.
+بيكان مغطّى بشوكولاتة ماربل.|Pecans in marbled chocolate.
+راحة الحلقوم بطعم الورد.|Turkish delight with rose.
+راحة الحلقوم بقمر الدين.|Turkish delight with apricot.
+راحة الحلقوم السادة.|Plain Turkish delight.
+راحة الحلقوم بالمنّ والسلوى والهيل.|Turkish delight with mann, salwa and cardamom.
+راحة الحلقوم بالتوت.|Turkish delight with mulberry.
+راحة الحلقوم على شكل قروش.|Turkish delight shaped like coins.
+راحة الحلقوم على شكل جدايل.|Turkish delight in braids.
+علبة خشب معبّاية شوكولاتة بلجيكية.|A wooden box filled with Belgian chocolate.
+علبة هدايا سودا، شوكولاتة بلجيكية ونوغا.|A black gift box with Belgian chocolate and nougat.
+صينية ضيافة فضية دائرية مع شوكولاتة بلجيكية.|A round silver platter with Belgian chocolate.
+صينية ضيافة بيضاوية بمسكة، مع شوكولاتة بلجيكية.|An oval tray with a handle and Belgian chocolate.
+صحن كريستال دائري مع دراجيه.|A round crystal platter with dragées.
+صينية ضيافة ذهبية بيضاوية مع شوكولاتة بلجيكية.|A gold oval tray with Belgian chocolate.
+صحن مزيّن بالخط العربي مع شوكولاتة بلجيكية.|A platter with Arabic calligraphy and Belgian chocolate.
+صحن على شكل يقطين مع شوكولاتة مشكّلة.|A pumpkin plate with assorted chocolates.
+زبدية على شكل يقطين مع شوكولاتة مشكّلة.|A pumpkin bowl with assorted chocolates.
+صحن على شكل يقطين مع ألواح شوكولاتة مشكّلة.|A pumpkin plate with assorted chocolate slabs.
+علبة خشب فيها دبدوب زجاج ودراجيه.|A wooden box with a glass teddy bear and dragées.
+علبة جلد لضيافة العيد.|A leather box for Eid.
+صينية جلد بغطاء أكريليك لضيافة العيد.|A leather tray with an acrylic cover for Eid.
+الدوام:|Hours:
+اتصل وتأكد|Call to check
+ساعات الدوام من خرائط جوجل بتاريخ 31 كانون الأول 2026، وبتختلف برمضان والأعياد.|Opening hours are from Google Maps on 31 December 2026, and change in Ramadan and on holidays.
+للشركات والامتياز|Business & Franchise
+التوظيف|Careers
+سياسة الخصوصية|Privacy Policy
+تابعنا|Follow us
+يوتيوب|YouTube
+لينكدإن|LinkedIn
 كرواسون ورقي وطري.|Flaky outside, soft inside.
 كيك|Cakes
 قطعة كيك مع قهوتك.|A slice to go with your coffee.
@@ -630,7 +796,9 @@ const D = {}; `
 بندوّر على أقرب فرع...|Finding your nearest branch...
 `.trim().split('\n').forEach(l => { const i = l.indexOf('|'); D[l.slice(0,i)] = l.slice(i+1); });
 const AR = /[\u0600-\u06ff]/, unit = s => s.replace(' متر',' m').replace(' كم',' km');
+const HR = t => t.replace('بنص الليل','AM').replace('بالليل','AM').replace('الصبح','AM').replace('العصر','PM').replace('المسا','PM');
 const R = [
+  [/^(كل يوم|السبت للخميس|الجمعة) من (.+) لـ(\d.+)$/, m => `${{ 'كل يوم':'Every day', 'السبت للخميس':'Sat to Thu', 'الجمعة':'Friday' }[m[1]]}, ${HR(m[2])} to ${HR(m[3])}`],
   [/^(\d+) فرع بالأردن، و(\d+) صنف\.$/, m => `${m[1]} branches in Jordan and ${m[2]} items on the menu.`],
   [/^([\d.,]+) (?:غرام)\.$/, m => `${m[1]} g.`], [/^([\d.]+) كيلو\.$/, m => `${m[1]} kg.`], [/^(\d+) مل\.$/, m => `${m[1]} ml.`], [/^(\d+) كبسولات\.$/, m => `${m[1]} capsules.`],
   [/^الأقرب: (.+)، ([\d.]+ (?:كم|متر))$/, m => `Nearest: ${tr(m[1])}, ${unit(m[2])}`], [/^([\d.]+ (?:كم|متر))$/, m => unit(m[1])],
