@@ -569,9 +569,7 @@ const D = {}; `
 إغلاق|Close
 افتح الاتجاهات|Get directions
 وبرا الأردن والسعودية|Beyond Jordan and Saudi Arabia
-ومعروف كمان بالسعودية|Marouf is in Saudi Arabia too
 4 فروع بالرياض.|4 branches in Riyadh.
-شوف فروع الرياض|See the Riyadh branches
 فروع الرياض|Riyadh branches
 فروعنا بالسعودية|Our branches in Saudi Arabia
 الرياض|Riyadh
