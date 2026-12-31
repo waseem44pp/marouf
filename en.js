@@ -385,7 +385,8 @@ const D = {}; `
 اطلب|Order
 قهوتك طعمها|Your coffee tastes
 معروف|Marouf
-كوفي هاوس أردني. قهوة مختصة، ومخبوزات طازة، وقعدة بتشبهك، من عمّان لهونغ كونغ وشيكاغو.|A Jordanian coffee house. Specialty coffee, fresh bakes and a place that feels like you, from Amman to Hong Kong and Chicago.
+كوفي هاوس أردني. قهوة مختصة، ومخبوزات طازة، وقعدة بتشبهك.|A Jordanian coffee house. Specialty coffee, fresh bakes and a place that feels like you.
+من عمّان لفلسطين والسعودية والإمارات وسلطنة عُمان والعراق وأمريكا وهونغ كونغ.|From Amman to Palestine, Saudi Arabia, the UAE, Oman, Iraq, the USA and Hong Kong.
 شوف المشروبات|See the drinks
 أقرب فرع إلك|Nearest branch
 الحبة|Bean
