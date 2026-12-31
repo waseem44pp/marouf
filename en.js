@@ -381,7 +381,6 @@ const D = {}; `
 المنيو|Menu
 الكافيه|The Café
 حكايتنا|Our Story
-آراء الزبائن|Reviews
 فروعنا|Branches
 اطلب|Order
 قهوتك طعمها|Your coffee tastes
@@ -444,7 +443,9 @@ const D = {}; `
 ساندويش|Sandwich
 سلطة|Salad
 من الفرن|From the oven
-كل أصناف معروف بأسعارها. اضغط على أي صنف وشوف تفاصيله والفروع اللي بتوفره.|Everything Marouf makes, with prices. Tap any item for its details and branches.
+اختار القسم اللي بدك ياه، وبتطلع لك أصنافه وصورها وأسعارها.|Pick a section to see its items, photos and prices.
+أقسام المنيو|Menu sections
+كل الأقسام|All sections
 دوّر على صنف|Search the menu
 مثلًا: لاتيه، فستق، بيتزا|Try: latte, pistachio, pizza
 أقسام معروف|Marouf sections
@@ -548,16 +549,12 @@ const D = {}; `
 جائزة الملك عبدالله الثاني للتميّز|King Abdullah II Award for Excellence
 أرفع تكريم للتميّز بالأردن، وبن معروف من الشركات اللي أخذته.|Jordan's highest honour for excellence, and Marouf is among the companies that have received it.
 صورة جماعية من حفل توزيع جوائز الملك عبدالله الثاني للتميّز|Group photo from the King Abdullah II Award for Excellence ceremony
-«اذا في ٧ نجوم عشان الموظفين بعطيهم»|“If there were 7 stars, I'd give them all for the staff”
-من تقييم على Google، فرع الجاردنز|From a Google review of the Gardens branch, translated from Arabic
-شو بيحكوا الزبائن عن الفروع|What customers say about the branches
 القعدة بالطابق الثاني والتراس هي الأحب على قلوبهم، ومعها ترحيب الموظفين وخدمة السيارات.|The second-floor seating and the terrace are the favourites, along with the friendly staff and drive-thru.
 مكان مريح للقراءة والشغل. أكثر إشي بينمدح: الحلويات ولاتيه الفستق.|A comfortable place to read and work. Most praised: the desserts and the pistachio latte.
 الطلاب بيحبوه للدراسة، والكل بيحكي عن لطف الفريق وكثرة المعجنات.|Students love it for studying, and everyone mentions the kind team and the choice of pastries.
 زبائن بيشكروا الشباب على حسن الاستقبال والتعامل.|Customers thank the team for their warm welcome and service.
 ناس معتبرينه مكانهم الأول للقهوة، وبيرجعوا عليه.|For many it is their first choice for coffee, and they keep coming back.
-أعلى الفروع تقييمًا|Top-rated branches
-المصدر: خرائط Google، 27 كانون الأول 2026. المتوسط لـ 22 فرع، والنصوص ملخّص لآراء الزبائن.|Source: Google Maps, 27 December 2026. The average covers 22 branches, and the texts summarise customer reviews.
+رجوع|Back
 75 فرع، وواحد منهم قريب|75 branches, and one is near you
 أقرب فرع إلي|Find my nearest branch
 أو دوّر على منطقتك|Or search your area
@@ -636,7 +633,6 @@ const R = [
   [/^الأقرب: (.+)، ([\d.]+ (?:كم|متر))$/, m => `Nearest: ${tr(m[1])}, ${unit(m[2])}`], [/^([\d.]+ (?:كم|متر))$/, m => unit(m[1])],
   [/^أقرب فرع(?: إلك)?: (.+)$/, m => `Nearest branch: ${tr(m[1])}`], [/^(.+)، على بعد (.+) تقريبًا\.$/, m => `${tr(m[1])}, about ${unit(m[2])} away.`],
   [/^شوف (فروع .+) \((\d+)\)$/, m => `See the ${tr(m[1]).toLowerCase()} (${m[2]})`], [/^(.+) \((\d+)\)$/, m => `${tr(m[1])} (${m[2]})`],
-  [/^متوسط ([\d,]+) تقييم على Google$/, m => `Average of ${m[1]} Google reviews`], [/^([\d.]+) من 5، ([\d,]+) تقييم$/, m => `${m[1]} out of 5, ${m[2]} reviews`], [/^([\d.]+) من 5$/, m => `${m[1]} out of 5`],
   [/^شغّل فيديو (.+)$/, m => `Play video: ${tr(m[1])}`], [/^فرع (.+)$/, m => `${tr(m[1])} branch`], [/^(.+) من معروف$/, m => `${tr(m[1])} by Marouf`],
 ];
 const look = s => { if (D[s]) return D[s]; for (const [r,f] of R) { const m = r.exec(s); if (m) return f(m); }

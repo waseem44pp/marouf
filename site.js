@@ -31,15 +31,6 @@ new IntersectionObserver(e => { e[0].isIntersecting && wanted ? vid.play().catch
 
 
 
-// ---------- reviews: Google Maps ratings, 27 Dec 2026 ----------
-const rated = [['أورلاند بارك، شيكاغو',4.5,792],['تسيم شا تسوي، هونغ كونغ',4.6,676],['طبربور، دوار المشاغل',4.2,523],['الجاردنز',4.3,504],['الإذاعة والتلفزيون',4.2,440],['طبربور 1',3.9,413],['عبدون',4.3,388],['بيكرز فيليج',4,333],['أبو نصير',4.4,286],['ضاحية الأمير راشد',4.5,252],['بدر الجديدة',4.5,245],['أم أذينة',4.2,227],['العبدلي مول',4.1,194],['الكرسي',4.3,161],['الياسمين',3.9,119],['عبدالله غوشة',4,112],['مرج الحمام',4.2,85],['خلدا العساف',4.2,68],['فيترو',4,59],['كوريدور عبدون',4.4,27],['جبل عمّان',4.9,8],['طريق المطار، الحجرة',5,2]];
-const total = rated.reduce((a,r) => a+r[2], 0), avg = rated.reduce((a,r) => a+r[1]*r[2], 0)/total;
-$('avg').textContent = avg.toFixed(1); $('avgstars').style.setProperty('--p', `${avg*20}%`);
-$('total').textContent = `متوسط ${total.toLocaleString('en')} تقييم على Google`;
-const says = [['الجاردنز',4.3,504,'القعدة بالطابق الثاني والتراس هي الأحب على قلوبهم، ومعها ترحيب الموظفين وخدمة السيارات.'],['هونغ كونغ',4.6,676,'مكان مريح للقراءة والشغل. أكثر إشي بينمدح: الحلويات ولاتيه الفستق.'],['شيكاغو',4.5,792,'الطلاب بيحبوه للدراسة، والكل بيحكي عن لطف الفريق وكثرة المعجنات.'],['أبو نصير',4.4,286,'زبائن بيشكروا الشباب على حسن الاستقبال والتعامل.'],['ضاحية الأمير راشد',4.5,252,'ناس معتبرينه مكانهم الأول للقهوة، وبيرجعوا عليه.']];
-$('belt').innerHTML = says.map(([n,r,c,t]) => `<article><i class="stars" style="--p:${r*20}%" role="img" aria-label="${r} من 5"></i><h3>${n}</h3><p>${t}</p><small>${r} من 5، ${c} تقييم</small></article>`).join('');
-$('rank').innerHTML = rated.filter(r => r[1] >= 4.3 && r[2] >= 100).sort((a,b) => b[1]-a[1] || b[2]-a[2]).map(([n,r,c]) => `<li>${n}<i style="--v:${r/5}"></i><span>${r.toFixed(1)} <small>(${c})</small></span></li>`).join('');
-
 // ---------- branch map ----------
 const M = window.MAP, map = $('map'), svg = $('svg'), px = (lat,lng) => [(lng-M.lng0)*M.K*M.U, (M.lat0-lat)*M.U];
 $('land').setAttribute('d', M.border); $('r1').setAttribute('d', M.major); $('r2').setAttribute('d', M.minor); $('flow').setAttribute('d', M.major);
@@ -50,7 +41,7 @@ const pins = [...$('pins').children];
 const VIEWS = { amman:[...px(31.948,35.872), 2900], jordan:[...px(31.25,36.4), 34000] };
 let view = [...VIEWS.amman], kind = 'all', me = null, meEl = null, fly = 0;
 const draw = () => {
-  const w = map.clientWidth, h = map.clientHeight, W = view[2], H = W*h/w, x0 = view[0]-W/2, y0 = view[1]-H/2;
+  const w = map.clientWidth, h = map.clientHeight; if (!w) return; const W = view[2], H = W*h/w, x0 = view[0]-W/2, y0 = view[1]-H/2;
   svg.setAttribute('viewBox', `${x0} ${y0} ${W} ${H}`);
   const put = (el,p) => { el.style.transform = `translate(${(p[0]-x0)/W*w}px,${(p[1]-y0)/H*h}px)`; };
   spots.forEach((s,i) => put(pins[i], s.p)); if (meEl) put(meEl, me);
@@ -63,7 +54,7 @@ const go = to => {
   fly = requestAnimationFrame(step);
 };
 // on phones the branch sits above its card, not behind it
-const over = (s, W) => [s.p[0], s.p[1] + (map.clientWidth < 600 ? W*map.clientHeight/map.clientWidth*.3 : 0), W];
+const over = (s, W) => [s.p[0], s.p[1] + (map.clientWidth && map.clientWidth < 600 ? W*map.clientHeight/map.clientWidth*.3 : 0), W];
 const pick = (i, move=true) => {
   const s = spots[i]; pins.forEach((p,j) => p.classList.toggle('on', j===i)); all('#list button').forEach(b => b.setAttribute('aria-current', +b.dataset.i===i));
 $('card').hidden = false; $('card').innerHTML = `<button class="shut" aria-label="إغلاق">×</button><h3>${s.n}</h3><p>${s.type}</p><a class="btn dark" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}">افتح الاتجاهات</a>`;
@@ -106,13 +97,21 @@ map.addEventListener('pointerdown', e => { if (e.target.closest('button,a,.card'
   const up = () => { map.classList.remove('drag'); map.removeEventListener('pointermove', mv); }; map.addEventListener('pointermove', mv); map.addEventListener('pointerup', up, { once:true }); map.addEventListener('pointercancel', up, { once:true }); });
 list(); new ResizeObserver(draw).observe(map);
 let arrived = calm;
+// صفحة الفروع: ما بتبين بالصفحة الرئيسية. بتفتح من أي رابط «الفروع»، وزر الرجوع بالتلفون بيسكّرها.
+const page = $('branches'), ask = $('nearby'), home = ask.parentNode;
+window.openBranches = () => { if (page.open) return; page.append(ask); page.showModal(); page.scrollTop = 0; try { history.pushState({ branches:1 }, ''); } catch {} };
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; if (a.hash === '#branches') { e.preventDefault(); openBranches(); } else if (page.open) { try { history.replaceState(null, ''); } catch {} page.close(); } });
+$('brx').onclick = () => page.close();
+page.addEventListener('close', () => { home.append(ask); if (history.state && history.state.branches) history.back(); });
+addEventListener('popstate', () => { if (page.open) page.close(); });
+if (location.hash === '#branches') { try { history.replaceState(null, '', location.pathname + location.search); } catch {} openBranches(); }
 window.pickBranch = i => { kind = 'all'; $('q').value = ''; press(all('#kinds button'), $('kinds').children[0]); list(); arrived = true; view = [...wide(VIEWS.amman)]; go(over(spots[i], 1400)); pick(i, false); };
  if (!calm) view = [...VIEWS.jordan];
 new IntersectionObserver(e => { const on = e[0].isIntersecting; map.classList.toggle('live', on); if (on && !arrived) { arrived = true; go(wide(VIEWS.amman)); } }, { threshold:.35 }).observe(map);
 
 // ---------- scroll ----------
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold:.15, rootMargin:'0px 0px -6% 0px' });
-all('[data-in],.rank').forEach(e => io.observe(e));
+all('[data-in]').forEach(e => io.observe(e));
 const bar = document.querySelector('header'), film = $('film'), lights = all('[data-light]'), drift = all('[data-drift]'), slide = $('slide'), screen = document.querySelector('.screen'), phone = document.querySelector('.phone img');
 let last = scrollY;
 const root = document.documentElement, poster = $('poster'), dock = $('dock'), marks = [...dock.children].map(a => [a, document.querySelector(a.hash)]);

@@ -13,18 +13,18 @@
 <meta property="og:description" content="منيو معروف كامل بأسعاره، و75 فرع على الخريطة. نموذج تصميم أولي.">
 <meta property="og:image" content="https://waseem44pp.github.io/marouf/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Arabic homepage concept for a premium Jordanian coffee house in black, white and gold. A 3D gold emblem becomes a coffee bean and fills a black cup. A searchable, browse-only menu shows every drink, coffee bag, bakery item and chocolate with its price, a gentle animation and the branches that carry it, plus reviews, a map of 75 branches and links to the app and delivery services.">
+<meta name="claude:search" content="Arabic homepage concept for a premium Jordanian coffee house in black, white and gold. A 3D gold emblem becomes a coffee bean and fills a black cup. A searchable, browse-only menu shows every drink, coffee bag, bakery item and chocolate with its price, a gentle animation and the branches that carry it, plus a map of 75 branches and links to the app and delivery services.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
-<link rel="stylesheet" href="site.css?v=26">
+<link rel="stylesheet" href="site.css?v=27">
 </head>
 <body><script>try{const q=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang");if(q==="en"){document.documentElement.dir="ltr";document.documentElement.lang="en"}}catch{}</script>
 <header id="top">
   <a class="brand" href="#top" aria-label="بن معروف، الصفحة الرئيسية"><i class="emblem"></i><b>MAROUF</b></a>
   <nav aria-label="القائمة الرئيسية">
-    <a href="#drinks">مشروباتنا</a><a href="#menu">المنيو</a><a href="#cafe">الكافيه</a><a href="#story">حكايتنا</a><a href="#reviews">آراء الزبائن</a><a href="#branches">فروعنا</a>
+    <a href="#drinks">مشروباتنا</a><a href="#menu">المنيو</a><a href="#cafe">الكافيه</a><a href="#story">حكايتنا</a><a href="#branches">فروعنا</a>
   </nav>
   <div class="acts"><button class="btn line lang" data-lang data-ar>EN</button><a class="btn gold" href="#order">اطلب</a></div>
 </header>
@@ -89,12 +89,13 @@
 </section>
 
 <section class="menu" id="menu" data-light>
-  <div class="head"><h2 data-in>المنيو</h2><p data-in>كل أصناف معروف بأسعارها. اضغط على أي صنف وشوف تفاصيله والفروع اللي بتوفره.</p>
+  <div class="head"><h2 data-in>المنيو</h2><p data-in>اختار القسم اللي بدك ياه، وبتطلع لك أصنافه وصورها وأسعارها.</p>
   <label class="find"><span>دوّر على صنف</span><input id="find" type="search" placeholder="مثلًا: لاتيه، فستق، بيتزا" autocomplete="off"></label></div>
   <div class="houses" id="houses" role="group" aria-label="أقسام معروف"></div>
   <div class="bench" id="bench">
+    <ul class="index" id="index" aria-label="أقسام المنيو"></ul>
     <div class="secs" id="secs" role="group" aria-label="أنواع الأصناف"></div>
-    <div class="cap"><h3 id="st" aria-live="polite"></h3><p id="sd"></p></div>
+    <div class="cap"><div><h3 id="st" aria-live="polite"></h3><p id="sd"></p></div><button class="btn dark" id="allsecs">كل الأقسام</button></div>
     <ul class="items" id="items"></ul>
     <button class="btn dark" id="moreitems">كمان أصناف</button>
     <p class="fine">الأسعار بالدينار من تطبيق معروف بتاريخ 29 كانون الأول 2026، وبعض المشروبات بتزيد مع الحجم الأكبر. الفروع حسب نوع الفرع، والمتوفر ممكن يختلف من يوم ليوم.</p>
@@ -124,41 +125,6 @@
     <ul class="items strip" id="unitl"></ul>
     <div class="unitn"><button id="unitp" aria-label="السابق">→</button><button id="unitx" aria-label="التالي">←</button></div>
   </div>
-</section>
-
-<section class="reviews" id="reviews">
-  <div class="score"><div><b class="num" id="avg">4.3</b><i class="stars" id="avgstars"></i><p id="total"></p></div>
-  <blockquote><p>«اذا في ٧ نجوم عشان الموظفين بعطيهم»</p><cite>من تقييم على Google، فرع الجاردنز</cite></blockquote></div>
-  <div class="belt" id="belt" tabindex="0" aria-label="شو بيحكوا الزبائن عن الفروع"></div>
-  <div class="rank"><h3>أعلى الفروع تقييمًا</h3><ul id="rank"></ul></div>
-  <p class="src">المصدر: خرائط Google، 27 كانون الأول 2026. المتوسط لـ 22 فرع، والنصوص ملخّص لآراء الزبائن.</p>
-</section>
-
-<section class="branches" id="branches">
-  <div class="head"><h2 data-in>75 فرع، وواحد منهم قريب</h2></div>
-  <div class="finder">
-    <div class="side">
-      <button class="btn gold" id="near">أقرب فرع إلي</button>
-      <p id="status" role="status"></p>
-      <label for="q">أو دوّر على منطقتك</label>
-      <input id="q" type="search" placeholder="مثلًا: خلدا، عبدون، إربد" autocomplete="off">
-      <div class="chips" id="kinds" role="group" aria-label="نوع الفرع"></div>
-      
-      <ul id="list"></ul>
-    </div>
-    <div class="map" id="map">
-      <svg id="svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><path id="land"/><path id="r2"/><path id="r1"/><path id="flow"/></svg>
-      <div id="pins"></div>
-      <div class="zoom"><button id="zin" aria-label="تكبير">+</button><button id="zout" aria-label="تصغير">−</button></div>
-      <div class="views"><button data-view="amman" aria-pressed="true">عمّان</button><button data-view="jordan" aria-pressed="false">كل الأردن</button></div>
-      <div class="card" id="card" hidden></div>
-      <small>الشوارع: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></small>
-    </div>
-  </div>
-  <div class="abroad"><h3>وبرا الأردن</h3><ul>
-    <li><b>هونغ كونغ</b><bdi>8 Observatory Rd, Tsim Sha Tsui</bdi><bdi>3-3A Humphreys Ave, Tsim Sha Tsui</bdi></li>
-    <li><b>شيكاغو</b><bdi>15022 LaGrange Rd, Orland Park, IL</bdi></li>
-    <li><b>بغداد</b><span>فندق بابل روتانا</span><span>بالمز أوف بغداد</span></li></ul></div>
 </section>
 
 <section class="order" id="order" data-light>
@@ -191,21 +157,48 @@
   <i class="emblem mark" aria-hidden="true"></i>
   <div class="cols">
     <div class="id"><img src="img/logo-light.png" width="356" height="289" alt="Marouf Coffee"><p>من محل صغير بوسط عمّان سنة 1978.</p></div>
-    <nav aria-label="أقسام الموقع"><h3>الموقع</h3><a href="#drinks">مشروباتنا</a><a href="#mood">شو نفسك؟</a><a href="#menu">المنيو</a><a href="#story">حكايتنا</a><a href="#reviews">آراء الزبائن</a></nav>
+    <nav aria-label="أقسام الموقع"><h3>الموقع</h3><a href="#drinks">مشروباتنا</a><a href="#mood">شو نفسك؟</a><a href="#menu">المنيو</a><a href="#story">حكايتنا</a></nav>
     <nav aria-label="الزيارة والطلب"><h3>زورنا أو اطلب</h3><a href="#branches">فروعنا</a><a href="#order">طلبات</a><a href="#order">تطبيق معروف</a></nav>
     <nav aria-label="التواصل"><h3>احكي معنا</h3><a href="tel:+962790791111"><bdi>079 079 1111</bdi></a><a href="https://www.instagram.com/maroufcoffeeofficial/" target="_blank" rel="noopener">إنستغرام</a><a href="https://www.facebook.com/MaroufCoffee" target="_blank" rel="noopener">فيسبوك</a><p>شارع المطار، مجمع جاموس بلازا، عمّان</p></nav>
   </div>
   <button class="btn line langf" data-lang data-long="1" data-ar>English</button>
   <small>نموذج تصميم أولي للعرض، وليس الموقع الرسمي.</small>
 </footer>
-<script src="en.js?v=26"></script>
-<script src="data.js?v=26"></script>
-<script src="site.js?v=26"></script>
-<script src="tale.js?v=26"></script>
-<script src="menu.js?v=26"></script>
-<script src="menu-pics.js?v=26"></script>
-<script src="menu-ui.js?v=26"></script>
-<script src="near.js?v=26"></script>
-<script type="module" src="scene.js?v=26" onerror="document.documentElement.classList.add('nogl')"></script>
+<script src="en.js?v=27"></script>
+<!-- الفروع والخريطة: صفحة لحالها، بتفتح بس لما الزبون يكبس على «الفروع» -->
+<dialog class="branches" id="branches" aria-labelledby="brt">
+  <div class="brh"><h2 id="brt">75 فرع، وواحد منهم قريب</h2><button class="btn gold" id="brx">رجوع</button></div>
+  <div class="finder">
+    <div class="side">
+      <button class="btn gold" id="near">أقرب فرع إلي</button>
+      <p id="status" role="status"></p>
+      <label for="q">أو دوّر على منطقتك</label>
+      <input id="q" type="search" placeholder="مثلًا: خلدا، عبدون، إربد" autocomplete="off">
+      <div class="chips" id="kinds" role="group" aria-label="نوع الفرع"></div>
+      
+      <ul id="list"></ul>
+    </div>
+    <div class="map" id="map">
+      <svg id="svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><path id="land"/><path id="r2"/><path id="r1"/><path id="flow"/></svg>
+      <div id="pins"></div>
+      <div class="zoom"><button id="zin" aria-label="تكبير">+</button><button id="zout" aria-label="تصغير">−</button></div>
+      <div class="views"><button data-view="amman" aria-pressed="true">عمّان</button><button data-view="jordan" aria-pressed="false">كل الأردن</button></div>
+      <div class="card" id="card" hidden></div>
+      <small>الشوارع: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></small>
+    </div>
+  </div>
+  <div class="abroad"><h3>وبرا الأردن</h3><ul>
+    <li><b>هونغ كونغ</b><bdi>8 Observatory Rd, Tsim Sha Tsui</bdi><bdi>3-3A Humphreys Ave, Tsim Sha Tsui</bdi></li>
+    <li><b>شيكاغو</b><bdi>15022 LaGrange Rd, Orland Park, IL</bdi></li>
+    <li><b>بغداد</b><span>فندق بابل روتانا</span><span>بالمز أوف بغداد</span></li></ul></div>
+</dialog>
+<script src="data.js?v=27"></script>
+<script src="site.js?v=27"></script>
+<script src="tale.js?v=27"></script>
+<script src="menu.js?v=27"></script>
+<script src="menu-pics.js?v=27"></script>
+<script src="menu-ui.js?v=27"></script>
+<script src="near.js?v=27"></script>
+<script type="module" src="scene.js?v=27" onerror="document.documentElement.classList.add('nogl')"></script>
 </body>
 </html>

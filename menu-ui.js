@@ -2,9 +2,11 @@
 {
 const $ = id => document.getElementById(id);
 const BR = { c:'فروع الكافيه', b:'فروع البن', k:'فروع المخبز', s:'فرع الشوكولاتة' };
-// صور أزرار الأقسام بملف صغير واحد: img/houses.webp (سبانش لاتيه، حبوب، كرواسون، دبي، سلطة) بنفس ترتيب MENU
+// ما في ولا صورة صنف قبل ما الزبون يكبس على قسم (طلب صاحب الموقع، 31 كانون الأول 2026). أزرار الأقسام رسمات بخط واحد.
+const ICON = { cafe:'M11 17h23l-3 24H14zM9 17h27M12 17l2-6h17l2 6M12.600 27h20', coffee:'M34 10c8 8 4 21-6 26S9 40 8 32 14 15 22 10s9-3 12 0zM35 11c-4 9-12 7-14 14S15 35 10 37', bakery:'M5 33c1-14 9-21 19-21s18 7 19 21c-5 2-9 0-10-4-3 3-15 3-18 0-1 4-5 6-10 4zM15 29c-1-6 1-12 4-16M33 29c1-6-1-12-4-16', choco:'M11 7h26v34H11zM11 18.300h26M11 29.600h26M24 7v34', healthy:'M6 25h36c0 9-7 16-18 16S6 34 6 25zM13 25c-2-7 3-12 9-10M22 25c0-10 6-15 14-15 1 7-2 12-6 15' };
+const icon = id => `<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="${ICON[id]}"/></svg>`;
 const esc = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const url = f => `img/menu/${f}.webp?v=7`; document.documentElement.style.setProperty('--thumbs', `url(${new URL(url('thumbs'), location.href)})`); document.documentElement.style.setProperty('--th', `${ROWS*100}%`);
+const url = f => `img/menu/${f}.webp?v=8`;
 const jd = p => (p % 1 ? p.toFixed(2) : String(p));
 const all = [];
 // الاسم الإنجليزي كما هو بتطبيق معروف، مع ترتيب الاختصارات
@@ -17,8 +19,8 @@ const where = h => { const l = at(h.br); return !l.length ? 'اسأل عن أق�
 
 // مسرح واحد لكل الأصناف: نفس الخلفية والإضاءة والظل والانعكاس. البخار للساخن، والضباب البارد للمثلّج.
 const HOT = { hot:1, sig:1, choc:1, trad:1, tea:1, pizza:.6, manq:.6, calz:.6, mini:.5, past:.5, crois:.5, sour:.5, plates:.6 };
-// طبقتين: الصورة الواضحة، وتحتها نسختها المصغّرة (نازلة من الأول)، فما في بطاقة فاضية أبدًا
-const at0 = id => { const n = PICS[id][0]; return `--u:url(${new URL(url(id), location.href)});--t:${(n%20/19*100).toFixed(3)}% ${(Math.floor(n/20)/(ROWS-1)*100).toFixed(3)}%`; };
+// طبقتين: الصورة الواضحة، وتحتها نسختها المصغّرة (ملف كل قسم 2 لـ8 كيلوبايت)، فما في بطاقة فاضية أبدًا
+const at0 = id => { const n = PICS[id][0], s = PICS[id][6], r = ROWS[s]; return `--u:url(${new URL(url(id), location.href)});--m:url(${new URL(url(`t-${s}`), location.href)});--th:${r*100}%;--t:${n%6*20}% ${r > 1 ? (Math.floor(n/6)/(r-1)*100).toFixed(3) : 0}%`; };
 const pic = id => `<span class="ph" style="${at0(id)}"></span>`;
 // الصورة الأصلية على أبيض، بدون قص. بتندمج مع البطاقة بـ multiply، فما إلها أطراف.
 const actor = it => `<span class="actor"><span class="spin"><span class="ph" style="${at0(it.img)}"></span><span class="glint"></span></span></span>`;
@@ -52,15 +54,12 @@ const have = new Set(); // الصور اللي نزلت: بطاقتها بتطل
 const card = (it,i,wide) => `<li class="${wide ? 'wide' : ''}${have.has(it.img) ? ' load' : ''}" data-i="${it.img}" style="--i:${i%4}"><button class="it" data-key="${it.key}" aria-haspopup="dialog"><span class="pane">${stage(it)}${it.tag ? `<em>عرض ${it.tag}</em>` : it.old ? '<em>خصم 40%</em>' : ''}</span><span class="nm">${esc(NM(it))}</span><span class="ds">${esc(it.d)}</span>${price(it)}<span class="br">${where(it.h)}</span></button></li>`;
 
 const live = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('live', e.isIntersecting); if (e.isIntersecting) e.target.classList.add('seen'); breathe(e.target.querySelector('.vap'), e.isIntersecting); }), { rootMargin:'0px 0px -4% 0px' });
-// صور الأصناف بتنزل لحالها بالخلفية بعد ما تفتح الصفحة، فلما الزبون يوصل المنيو بتكون جاهزة. want: قدّم هدول على الباقي.
-const got = new Map(); let line = [], busy = 0, open4 = false;
-const fetchPic = id => { if (got.has(id)) return got.get(id); const im = new Image(); im.decoding = 'async'; const p = new Promise((y,n) => { im.onload = y; im.onerror = n; }).then(() => { have.add(id); document.querySelectorAll(`li[data-i="${id}"]`).forEach(e => e.classList.add('load')); }, () => { got.delete(id); }); im.src = url(id); p.im = im; got.set(id, p); /* بدون decode: 433 صورة مفكوكة بتاكل ذاكرة التلفون */ return p; };
-const pump = () => { while (open4 && busy < 5 && line.length) { const id = line.shift(); if (got.has(id)) continue; busy++; fetchPic(id).then(() => { busy--; pump(); }); } };
-const want = items => { const ids = items.map(i => i.img).filter(id => !got.has(id)), s = new Set(ids); line = [...ids, ...line.filter(id => !s.has(id))]; pump(); };
+// ولا صورة بتنزل قبل كبسة الزبون. fetchPic بيبلّش من لحظة ما إصبعه يلمس الزر، وready بيستنى أول 6 قبل ما يبينوا.
+const got = new Map();
+const fetchPic = id => { if (got.has(id)) return got.get(id); const im = new Image(); im.decoding = 'async'; im.fetchPriority = 'high'; const p = new Promise((y,n) => { im.onload = y; im.onerror = n; }).then(() => { have.add(id); document.querySelectorAll(`li[data-i="${id}"]`).forEach(e => e.classList.add('load')); }, () => { got.delete(id); }); im.src = url(id); p.im = im; got.set(id, p); return p; };
+const want = items => items.forEach(i => fetchPic(i.img));
 const ready = (items, ms) => { const l = items.slice(0,6); return Promise.race([Promise.all(l.map(i => { const p = fetchPic(i.img); return p.then(() => p.im.decode()).catch(() => {}); })), new Promise(r => setTimeout(r, ms))]); };
-const begin = () => { open4 = true; if (navigator.connection?.saveData) return pump(); const secs = MENU.flatMap(h => h.secs), of = s => all.filter(i => i.s === s), first = secs.flatMap(s => of(s).slice(0,6)), top = [...of(sec), ...house.secs.flatMap(s => of(s).slice(0,6)), ...first, ...all]; const q = new Set(line); line.push(...[...new Set(top.map(i => i.img))].filter(id => !q.has(id))); pump(); };
-document.readyState === 'complete' ? setTimeout(begin,300) : addEventListener('load', () => setTimeout(begin,300));
-const soon = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('load'); soon.unobserve(e.target); } }), { rootMargin:'900px 600px' });
+const soon = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('load'); soon.unobserve(e.target); } }), { rootMargin:'500px 400px' });
 const STEP = 12; let house = MENU[0], sec = house.secs[0], shown = STEP, list = [];
 const paint = (from=0) => {
   if (!from) { [...$('items').children].forEach(li => { live.unobserve(li); air.delete(li.querySelector('.vap')); }); $('items').innerHTML = ''; }
@@ -105,29 +104,42 @@ const pour = (host, id, need, swap) => {
   };
   if (!p.live) p.live = requestAnimationFrame(p.draw); else { cancelAnimationFrame(p.live); p.live = requestAnimationFrame(p.draw); }
 };
+// المنيو بحالتين: مسكّر (قائمة الأقسام، كلام ورسمات بس) ومفتوح على قسم (الأصناف وصورها).
+let opened = false, tap = 0;
+const state = on => { opened = on; $('menu').classList.toggle('asleep', !on); };
 const show = (h,s,jump) => {
   if ($('secs').dataset.h !== h.id) { $('secs').dataset.h = h.id; $('secs').innerHTML = h.secs.map(x => `<button data-s="${x.id}">${x.ar}</button>`).join(''); $('secs').scrollLeft = 0; }
-  house = h; sec = s; shown = STEP + s.items.length%2; list = all.filter(i => i.s === s); $('find').value = ''; if (open4) want([...list, ...all.filter(i => i.h === h)]);
+  house = h; sec = s; shown = STEP + s.items.length%2; list = all.filter(i => i.s === s); $('find').value = ''; state(true);
   $('houses').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.h === h.id));
   $('secs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === s.id));
-  $('secs').hidden = false; $('st').textContent = s.ar; $('sd').textContent = s.d; paint(); center(); glide($('secs')); glide($('houses'));
+  $('secs').hidden = false; $('st').textContent = s.ar; $('sd').textContent = s.d; paint(); requestAnimationFrame(center); glide($('secs')); glide($('houses'));
   if (jump && $('bench').getBoundingClientRect().top < 0) $('bench').scrollIntoView({ behavior:'instant' });
 };
-$('houses').innerHTML = MENU.map((h,i) => `<button data-h="${h.id}"><span class="ph" style="background-position:${i*25}% 0"></span><b>${h.ar}</b></button>`).join('');
-show(house, sec);
-$('houses').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b) { const s = MENU.find(x => x.id === b.dataset.h).secs[0]; ready(all.filter(i => i.s === s), 0); } }, { passive:true });
-$('secs').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b) ready(all.filter(i => i.s.id === b.dataset.s), 0); }, { passive:true });
-$('houses').onclick = e => { const b = e.target.closest('button'); if (!b) return; const h = MENU.find(x => x.id === b.dataset.h), bench = $('bench');
-  $('houses').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); glide($('houses')); if (bench.getBoundingClientRect().top < 0) bench.scrollIntoView({ behavior:'instant' });
-  if (h === house && !$('find').value) return; const dir = MENU.indexOf(h) > MENU.indexOf(house) ? -1 : 1; pour(bench, h.id, all.filter(i => i.s === h.secs[0]), wait => { show(h, h.secs[0], true); deal($('items'), dir, wait); }); };
-$('secs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const s = house.secs.find(x => x.id === b.dataset.s), dir = house.secs.indexOf(s) > house.secs.indexOf(sec) ? -1 : 1; show(house, s, true); deal($('items'), dir); };
+const shut = () => { tap++; $('find').value = ''; list = []; shown = STEP; paint(); state(false); if ($('index').getBoundingClientRect().top < 0) $('find').scrollIntoView({ behavior:'instant', block:'center' }); };
+const inSec = s => all.filter(i => i.s === s);
+$('houses').innerHTML = MENU.map(h => `<button data-h="${h.id}">${icon(h.id)}<b>${h.ar}</b></button>`).join('');
+$('index').innerHTML = MENU.map(h => `<li><button class="ih" data-h="${h.id}">${icon(h.id)}<b>${h.ar}</b></button><div class="is">${h.secs.map(s => `<button data-h="${h.id}" data-s="${s.id}">${s.ar}</button>`).join('')}</div></li>`).join('');
+state(false);
+const pick = b => { const h = MENU.find(x => x.id === (b.dataset.h || house.id)); return [h, h.secs.find(s => s.id === b.dataset.s) || h.secs[0]]; };
+['houses','secs','index'].forEach(id => $(id).addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b) ready(inSec(pick(b)[1]), 0); }, { passive:true }));
+// من القائمة المسكّرة أو من بيت لبيت: القهوة بتعبّي الخانة وبتنزل على الأصناف
+const enterHouse = (h,s,dir) => { const bench = $('bench'); tap++; if (bench.getBoundingClientRect().top < 0) bench.scrollIntoView({ behavior:'instant' });
+  pour(bench, h.id, inSec(s), wait => { const first = !opened; show(h, s, true); if (first && $('houses').getBoundingClientRect().top < 0) $('houses').scrollIntoView({ behavior:'instant' }); deal($('items'), dir, wait); }); };
+$('index').onclick = e => { const b = e.target.closest('button'); if (b) enterHouse(...pick(b), -1); };
+$('houses').onclick = e => { const b = e.target.closest('button'); if (!b) return; const [h,s] = pick(b);
+  $('houses').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); glide($('houses'));
+  if (h === house && !$('find').value) return; enterHouse(h, s, MENU.indexOf(h) > MENU.indexOf(house) ? -1 : 1); };
+$('secs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const s = pick(b)[1], dir = house.secs.indexOf(s) > house.secs.indexOf(sec) ? -1 : 1, me = ++tap;
+  $('secs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); glide($('secs')); ready(inSec(s), 700).then(() => { if (me !== tap) return; show(house, s, true); deal($('items'), dir); }); };
+$('allsecs').onclick = shut;
 $('moreitems').onclick = () => { const f = shown; shown += STEP; paint(f); $('items').children[f]?.querySelector('button').focus({ preventScroll:true }); };
 
 // بحث بالعربي والإنجليزي
 const norm = t => t.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْ’']/g,'').replace(/(^|\s)ال/g,'$1').trim();
 all.forEach(i => i.q = norm(`${i.ar} ${i.en} ${i.s.ar} ${i.d}${EN ? ` ${T(i.s.ar)} ${T(i.d)}` : ''}`));
+let was = false; // كان في قسم مفتوح قبل البحث
 $('find').oninput = () => {
-  const w = norm($('find').value).split(/\s+/).filter(Boolean); if (!w.length) return show(house, sec);
+  const w = norm($('find').value).split(/\s+/).filter(Boolean); tap++; if (!w.length) return $('secs').hidden && was ? show(house, sec) : shut(); if (!opened) was = false; else if (!$('secs').hidden) was = true; state(true);
   const rank = i => { const a = norm(NM(i)); return a.startsWith(w[0]) ? 0 : a.includes(w[0]) ? 1 : 2; };
   list = all.filter(i => w.every(x => i.q.includes(x))).sort((a,b) => rank(a)-rank(b)); shown = STEP + list.length%2;
   $('secs').hidden = true; $('st').textContent = list.length ? 'نتائج البحث' : 'ما لقينا هالصنف'; $('sd').textContent = list.length ? '' : 'جرّب كلمة أقصر، مثل: لاتيه أو فستق.'; paint();
@@ -165,7 +177,7 @@ dlg.addEventListener('click', e => {
   if (e.target === dlg) return dlg.close();
   if (e.target.closest('[data-send]')) return send(e.target.closest('[data-send]'));
   const b = e.target.closest('[data-b]'); if (!b) return;
-  try { history.replaceState(null, ''); } catch {} dlg.close(); $('map').scrollIntoView({ behavior:'instant', block:'center' }); window.pickBranch(+b.dataset.b);
+  try { history.replaceState(null, ''); } catch {} dlg.close(); window.openBranches(); window.pickBranch(+b.dataset.b);
 });
 dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(SG); if (e.key === 'ArrowRight') step(-SG); });
 // زر الرجوع بالتلفون بيسكّر صفحة الصنف، مش الموقع
@@ -188,7 +200,7 @@ const MOOD = [
   ['إشي حلو', [['كيك وحلويات', () => of('cake','sweet')], ['شوكولاتة', () => of('bars')], ['كرواسون', () => of('crois')]]],
   ['لقمة خفيفة', [['ساندويش', () => of('sand')], ['سلطة', () => of('salad')], ['من الفرن', () => of('pizza','manq','mini')]]],
 ];
-const hour = new Date().getHours(); let m1 = hour >= 5 && hour < 12 ? 0 : hour >= 12 && hour < 18 ? 1 : 2, m2 = 0, pool = [], given = [];
+const hour = new Date().getHours(); let m1 = -1, m2 = 0, pool = [], given = [];
 $('moodt').textContent = hour >= 5 && hour < 12 ? 'صباح الخير، شو نفسك؟' : hour >= 18 || hour < 5 ? 'مسا الخير، شو نفسك؟' : 'شو نفسك هلأ؟';
 const chipset = (box, names, on) => { box.innerHTML = names.map((n,i) => `<button data-i="${i}" aria-pressed="${i === on}">${n}</button>`).join(''); };
 const suggest = fresh => {
@@ -211,9 +223,9 @@ const change = items => {
       li.querySelectorAll('.nm,.ds,.price,.br').forEach((e,n) => e.animate([{ opacity:0, transform:'translateY(10px)' },{ opacity:1, transform:'none' }], { duration:420, delay:i*90+200+n*50, easing:'ease-out', fill:'backwards' }));
     });
   };
-  old.length ? ready(items, 350).then(put) : put();
+  ready(items, old.length ? 350 : 700).then(put);
 };
-const mood = () => { chipset($('mood1'), MOOD.map(x => x[0]), m1); chipset($('mood2'), MOOD[m1][1].map(x => x[0]), m2); suggest(true); };
+const mood = () => { $('mood').classList.toggle('asleep', m1 < 0); chipset($('mood1'), MOOD.map(x => x[0]), m1); if (m1 < 0) return; chipset($('mood2'), MOOD[m1][1].map(x => x[0]), m2); suggest(true); };
 $('mood1').onclick = e => { const b = e.target.closest('button'); if (b) { m1 = +b.dataset.i; m2 = 0; mood(); $('mood1').children[m1].focus({ preventScroll:true }); } };
 $('mood2').onclick = e => { const b = e.target.closest('button'); if (b) { m2 = +b.dataset.i; mood(); $('mood2').children[m2].focus({ preventScroll:true }); } };
 $('again').onclick = e => { suggest(); if (!calmly) $('again').querySelector('svg').animate([{ transform:'rotate(0)' },{ transform:`rotate(${SG*-360}deg)` }], { duration:800, easing:'cubic-bezier(.3,1.25,.4,1)' }); };
@@ -241,13 +253,13 @@ const clips = () => strip.querySelectorAll('.clip').forEach(c => {
   v.onplay = () => hush(v); v.onended = rest; away.observe(v);
 });
 const LIQID = { 1:'coffee', 4:'cafe', 5:'bakery', 3:'spec', 2:'choco', 6:'academy' };
-let unit = UNITS[0], us = unit[4][0], ul = [];
+let unit = null, us = null, ul = [];
 const strip = $('unitl'), NOTE = { b:'فروع البن', c:'فروع الكافيه', k:'فروع المخبز', s:'فرع الشوكولاتة' };
 const ends = () => { const x = Math.abs(strip.scrollLeft), m = strip.scrollWidth-strip.clientWidth; $('unitp').disabled = x < 8; $('unitx').disabled = x > m-8; $('unitp').parentNode.hidden = m < 8; };
 const shelf = () => {
   hush(); strip.querySelectorAll('.clip video').forEach(v => away.unobserve(v));
   strip.querySelectorAll('li').forEach(li => { live.unobserve(li); breathe(li.querySelector('.vap'), false); });
-  ul = all.filter(i => i.s === us); if (open4) want(ul); strip.innerHTML = unit[5] === 'ac' ? REELS.map(reel).join('') : ul.map((it,i) => card(it,i)).join(''); strip.scrollLeft = 0; clips(); [...strip.children].forEach(e => { live.observe(e); soon.observe(e); }); ends();
+  ul = all.filter(i => i.s === us); strip.innerHTML = unit[5] === 'ac' ? REELS.map(reel).join('') : ul.map((it,i) => card(it,i)).join(''); strip.scrollLeft = 0; clips(); [...strip.children].forEach(e => { live.observe(e); soon.observe(e); }); ends();
 };
 const mark = u => { $('logos').querySelectorAll('button').forEach((b,i) => b.setAttribute('aria-pressed', UNITS[i] === u)); glide($('logos')); };
 const enter = u => {
@@ -257,17 +269,20 @@ const enter = u => {
   $('unit').classList.remove('swap'); void $('unit').offsetWidth; $('unit').classList.add('swap'); shelf();
 };
 $('logos').innerHTML = UNITS.map(([n,a],i) => `<button data-u="${i}" aria-controls="unit"><img src="img/sub${n}.webp" width="500" height="500" alt="${a}" loading="lazy"></button>`).join('');
-$('logos').onclick = e => { const b = e.target.closest('[data-u]'); if (!b) return; const u = UNITS[b.dataset.u], dir = UNITS.indexOf(u) > UNITS.indexOf(unit) ? -1 : 1; mark(u); hush(); if (u !== unit) pour($('unit'), LIQID[u[0]], u[5] === 'ac' ? [] : all.filter(i => i.s === u[4][0]), wait => { enter(u); deal(strip, dir, wait); });
+$('logos').addEventListener('pointerdown', e => { const b = e.target.closest('[data-u]'); if (b && UNITS[b.dataset.u][5] !== 'ac') ready(inSec(UNITS[b.dataset.u][4][0]), 0); }, { passive:true });
+$('logos').onclick = e => { const b = e.target.closest('[data-u]'); if (!b) return; const u = UNITS[b.dataset.u], dir = unit && UNITS.indexOf(u) < UNITS.indexOf(unit) ? 1 : -1, need = u[5] === 'ac' ? [] : inSec(u[4][0]); mark(u); hush();
+  if (!unit) { enter(u); $('unit').hidden = false; $('unit').classList.add('veil'); ends(); glide($('units')); pour($('unit'), LIQID[u[0]], need, wait => { $('unit').classList.remove('veil'); deal(strip, dir, wait); }); }
+  else if (u !== unit) pour($('unit'), LIQID[u[0]], need, wait => { enter(u); deal(strip, dir, wait); });
   // العلامات كلها بتضل باينة فوق الخانة، والصفحة بتتحرك مرة وحدة بس
   if ($('unit').getBoundingClientRect().top > innerHeight*.42) scrollBy({ top:$('logos').getBoundingClientRect().top-(innerWidth > 820 ? 100 : 84), behavior: calmly ? 'auto' : 'smooth' }); };
-$('units').onclick = e => { const b = e.target.closest('button'); if (!b) return; const dir = +b.dataset.i > unit[4].indexOf(us) ? -1 : 1; us = unit[4][b.dataset.i]; $('units').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); glide($('units')); shelf(); deal(strip, dir);
+$('units').onclick = e => { const b = e.target.closest('button'); if (!b) return; const dir = +b.dataset.i > unit[4].indexOf(us) ? -1 : 1; us = unit[4][b.dataset.i]; $('units').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); glide($('units')); const me = us; ready(inSec(us), 700).then(() => { if (me === us) { shelf(); deal(strip, dir); } });
   const r = b.getBoundingClientRect(), q = $('units').getBoundingClientRect(); $('units').scrollBy({ left:r.left+r.width/2-q.left-q.width/2, behavior:'smooth' }); };
-$('unitb').onclick = () => { $('map').scrollIntoView({ behavior:'instant', block:'center' }); window.showKind(unit[5]); };
+$('unitb').onclick = () => { window.openBranches(); window.showKind(unit[5]); };
 strip.onclick = e => { const b = e.target.closest('[data-key]'); if (b) open(b.dataset.key, ul); };
 strip.addEventListener('scroll', ends, { passive:true }); new ResizeObserver(ends).observe(strip);
 $('unitp').onclick = () => strip.scrollBy({ left:SG*strip.clientWidth*.8, behavior:'smooth' }); $('unitx').onclick = () => strip.scrollBy({ left:-SG*strip.clientWidth*.8, behavior:'smooth' });
-enter(unit);
-new ResizeObserver(() => ['logos','units','houses','secs'].forEach(id => { const k = $(id).querySelector(':scope > .ink'); if (k) k.remove(); if (!$(id).hidden) glide($(id)); })).observe($('logos'));
+$('unit').hidden = true; // بتنفتح لما الزبون يكبس على علامة
+new ResizeObserver(() => ['logos','units','houses','secs'].forEach(id => { const k = $(id).querySelector(':scope > .ink'); if (k) k.remove(); if ($(id).offsetWidth) glide($(id)); })).observe($('logos'));
 document.fonts && document.fonts.ready.then(() => ['units','secs'].forEach(id => { const k = $(id).querySelector(':scope > .ink'); if (k) { k.remove(); glide($(id)); } }));
 let sx = 0, sy = 0;
 dlg.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive:true });
