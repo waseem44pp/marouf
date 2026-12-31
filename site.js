@@ -114,13 +114,15 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 all('[data-in]').forEach(e => io.observe(e));
 const bar = document.querySelector('header'), film = $('film'), lights = all('[data-light]'), drift = all('[data-drift]'), slide = $('slide'), screen = document.querySelector('.screen'), phone = document.querySelector('.phone img');
 let last = scrollY;
-const root = document.documentElement, poster = $('poster'), dock = $('dock'), marks = [...dock.children].map(a => [a, document.querySelector(a.hash)]);
+const root = document.documentElement, roll = $('roll'), rollv = $('rollv'), dock = $('dock'), marks = [...dock.children].map(a => [a, document.querySelector(a.hash)]);
 // no 3D on this device: the film becomes a short, still opening
 try { if (!document.createElement('canvas').getContext('webgl2')) root.classList.add('nogl'); } catch { root.classList.add('nogl'); }
-setTimeout(() => { if (!root.classList.contains('gl')) root.classList.add('wait'); }, 700);
 setTimeout(() => { if (!root.classList.contains('gl') && scrollY < innerHeight) root.classList.add('nogl'); }, 15000);
+// فيديو أول الصفحة: بيوقف لما يطلع من الشاشة. إذا التلفون منع التشغيل (وضع توفير الطاقة) بيشتغل مع أول لمسة.
+if (calm || navigator.connection?.saveData) { rollv.removeAttribute('autoplay'); rollv.pause(); }
+else { const run = () => rollv.play().catch(() => {}); new IntersectionObserver(e => e[0].isIntersecting ? run() : rollv.pause()).observe(roll); addEventListener('touchstart', () => { if (rollv.paused && scrollY < innerHeight) run(); }, { passive:true }); }
 const paint = () => {
-  poster.style.opacity = clamp(1 - scrollY/(innerHeight*.45));
+  { const k = clamp(scrollY/(innerHeight*.8)); roll.style.opacity = 1-k; if (!calm) roll.style.transform = `translate3d(0,${(scrollY < innerHeight*1.3 ? scrollY*.28 : 0).toFixed(1)}px,0)`; }
   root.classList.toggle('docked', scrollY > innerHeight*.6);
   let near = null; marks.forEach(([a,s]) => { const b = s.getBoundingClientRect(); if (b.top < innerHeight*.5 && b.bottom > innerHeight*.5) near = a; });
   marks.forEach(([a]) => a === near ? a.setAttribute('aria-current','true') : a.removeAttribute('aria-current'));

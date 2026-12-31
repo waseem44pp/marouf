@@ -1,7 +1,7 @@
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 
 // One scene for the whole film. `s` is the scroll position measured in panels:
-// 0 emblem, 1 bean, 2 crack, 3 pour, 4 cup ready.
+// 0 real footage (img/hero.mp4, behind the canvas), 1 bean, 2 crack, 3 pour, 4 cup ready.
 const canvas = document.getElementById('scene');
 const film = document.getElementById('film');
 const panels = [...film.querySelectorAll('.panel')];
@@ -97,45 +97,7 @@ const bits = Array.from({length:N}, (_,i) => {
   return { d, r:.5+rnd()**1.6*2.7, k:.011+rnd()**4*.058, t:rnd(), a:rnd()*6.283, w:rnd()*4-2 };
 });
 
-// ---------- the calligraphic emblem ----------
-const emblem = new T.Group(), melt = { value:1 }, ASP = 1408/1472; scene.add(emblem); emblem.visible=false;
-const dustN = innerWidth<820 ? 2600 : 8000;
-const dustU = { uIn:{value:0}, uOut:{value:0}, uT:{value:0}, uM:{value:new T.Matrix4()}, uTo:{value:new T.Vector3()}, uPx:{value:1}, uA:{value:1} };
-let dust = null;
-const dissolve = m => { m.onBeforeCompile = q => { q.uniforms.melt=melt; q.fragmentShader='uniform float melt;\nfloat h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}\n'+q.fragmentShader
-  .replace('#include <alphatest_fragment>', '#include <alphatest_fragment>\n float nz=n2(vMapUv*22.)*.65+n2(vMapUv*70.)*.35; if(nz<melt*1.08-.04) discard;')
-  .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance+=vec3(1.,.72,.3)*smoothstep(.09,0.,nz-(melt*1.08-.04))*step(.001,melt)*1.1;'); }; return m; };
-const pic = new Image(); pic.onload = () => {
-  const w=innerWidth<820?560:900, h=Math.round(w/ASP), c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(pic,0,0,w,h);
-  const src=g.getImageData(0,0,w,h), a=new Float32Array(w*h); for (let i=0;i<a.length;i++) a[i]=src.data[i*4+3]/255;
-  // rounded bevel: blurred mask as height, its slope as normals
-  let b=a.slice(), o=new Float32Array(a.length); const R=innerWidth<820?4:6;
-  for (let pass=0;pass<3;pass++) {
-    for (let y=0;y<h;y++) { let t=0; for (let x=-R;x<=R;x++) t+=b[y*w+clamp(x,0,w-1)]; for (let x=0;x<w;x++) { o[y*w+x]=t/(2*R+1); t+=b[y*w+Math.min(w-1,x+R+1)]-b[y*w+Math.max(0,x-R)]; } }
-    for (let x=0;x<w;x++) { let t=0; for (let y=-R;y<=R;y++) t+=o[clamp(y,0,h-1)*w+x]; for (let y=0;y<h;y++) { b[y*w+x]=t/(2*R+1); t+=o[Math.min(h-1,y+R+1)*w+x]-o[Math.max(0,y-R)*w+x]; } }
-  }
-  const nc=document.createElement('canvas'); nc.width=w; nc.height=h; const ng=nc.getContext('2d'), im=ng.createImageData(w,h);
-  for (let y=0;y<h;y++) for (let x=0;x<w;x++) { const i=y*w+x, dx=(b[y*w+Math.min(w-1,x+1)]-b[y*w+Math.max(0,x-1)])*9, dy=(b[Math.min(h-1,y+1)*w+x]-b[Math.max(0,y-1)*w+x])*9, l=Math.hypot(dx,dy,1); im.data[i*4]=(-dx/l*.5+.5)*255; im.data[i*4+1]=(dy/l*.5+.5)*255; im.data[i*4+2]=(1/l*.5+.5)*255; im.data[i*4+3]=255; }
-  ng.putImageData(im,0,0); for (let i=0;i<a.length;i++) { src.data[i*4]=src.data[i*4+1]=src.data[i*4+2]=255; } g.putImageData(src,0,0);
-  const map=new T.CanvasTexture(c), nm=new T.CanvasTexture(nc); map.anisotropy=nm.anisotropy=8;
-  const plane=new T.PlaneGeometry(ASP,1), side=dissolve(new T.MeshStandardMaterial({ map, alphaTest:.5, color:0x8a642a, metalness:.9, roughness:.42, side:T.DoubleSide }));
-  for (let i=1;i<=9;i++) { const m=new T.Mesh(plane,side); m.position.z=-i*.0036; emblem.add(m); }
-  emblem.add(new T.Mesh(plane,dissolve(new T.MeshPhysicalMaterial({ map, alphaTest:.5, normalMap:nm, normalScale:new T.Vector2(1.5,1.5), color:0xe3b765, metalness:1, roughness:.2, clearcoat:.6, clearcoatRoughness:.12 }))));
-  const home=new Float32Array(dustN*3), sd=new Float32Array(dustN*4); let n=0; while (n<dustN) { const x=Math.floor(rnd()*w), y=Math.floor(rnd()*h); if (a[y*w+x]<.5) continue; home.set([(x/w-.5)*ASP,.5-y/h,.015],n*3); sd.set([rnd(),rnd(),rnd(),rnd()],n*4); n++; }
-  const dg=new T.BufferGeometry(); dg.setAttribute('position',new T.BufferAttribute(home,3)); dg.setAttribute('sd',new T.BufferAttribute(sd,4));
-  dust=new T.Points(dg,new T.ShaderMaterial({ uniforms:dustU, transparent:true, depthWrite:false, blending:T.AdditiveBlending,
-    vertexShader:`attribute vec4 sd; uniform float uIn,uOut,uT,uPx; uniform mat4 uM; uniform vec3 uTo; varying float vA; varying float vH;
-      void main(){ vec3 home=(uM*vec4(position,1.)).xyz, mid=(uM*vec4(0.,0.,0.,1.)).xyz;
-      float a=smoothstep(sd.x*.45,sd.x*.45+.55,uIn), b=smoothstep(sd.y*.45,sd.y*.45+.55,uOut);
-      float an=sd.z*6.283+(1.-a)*3.4, r=2.+sd.w*4.5; vec3 far=mid+vec3(cos(an)*r*1.25,sin(an)*r*.75,(sd.x-.5)*5.);
-      vec3 p=mix(far,home,a); p+=vec3(sin(uT*.9+sd.x*40.),cos(uT*.8+sd.y*40.),0.)*.012;
-      float sw=sin(b*3.1416), th=sd.z*6.283+b*7.; p=mix(p,uTo+(sd.xyz-.5)*.5,b)+vec3(cos(th),sin(th)*.8,sin(th*1.7)*.6)*sw*(.7+sd.w*2.1);
-      vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv; gl_PointSize=uPx*(1.6+sd.w*sd.w*5.5)*(1.+sw*.6)*(13./-mv.z);
-      vA=smoothstep(0.,.25,uIn)*(1.-smoothstep(.9,1.,b))*mix(1.,.75*pow(.5+.5*sin(uT*1.4+sd.x*60.),24.),a*(1.-step(.01,b))); vH=sd.w; }`,
-    fragmentShader:`uniform float uA; varying float vA; varying float vH; void main(){ float d=length(gl_PointCoord-.5); float g=smoothstep(.5,0.,d); gl_FragColor=vec4(mix(vec3(.78,.52,.2),vec3(1.,.86,.58),vH),g*g*vA*uA); }` }));
-  dust.frustumCulled=false; scene.add(dust); born=performance.now();
-}; pic.src='img/emblem.webp';
-let born=0;
+let born=performance.now()||1;
 
 // ---------- Marouf's black cup ----------
 const lathe = (pts,mat) => new T.Mesh(new T.LatheGeometry(pts.map(q=>new T.Vector2(q[0],q[1])),96),mat);
@@ -198,13 +160,6 @@ function frame(ms) {
   const keyNow=[s,W,H,px.toFixed(3)].join(); if (calm && keyNow===lastKey && ms>6000) return; lastKey=keyNow;
 
   const ax = tall ? 0 : -vw*.235, ay = tall ? vh*.2 : 0, k = tall ? Math.min(.8, vw/4.6) : Math.min(1.22, vw/8.2);
-
-  // emblem and its dust
-  const eh = tall ? Math.min(vw*.8/ASP, vh*.36) : Math.min(vh*.74, vw*.42/ASP), ey = tall ? vh*.225 : 0;
-  const intro = calm ? 1 : born ? clamp((ms-born)/2600) : 0, away=ease(.06,.42,s);
-  emblem.position.set(ax,ey+Math.sin(t*.8)*.04,0); emblem.scale.setScalar(eh*(1+away*.12)); emblem.rotation.set(py*.35, px*.8+Math.sin(t*.45)*.3+away*.9, 0); emblem.updateMatrixWorld();
-  melt.value=Math.max(1-ease(.62,1,intro),away); emblem.visible=melt.value<1;
-  dustU.uIn.value=intro; dustU.uOut.value=ease(.05,.86,s); dustU.uT.value=t; dustU.uM.value.copy(emblem.matrixWorld); dustU.uTo.value.set(ax,ay,.4); dustU.uPx.value=renderer.getPixelRatio()*(tall?.75:1); if (dust) dust.visible=s<.9&&!(calm&&s<.02);
 
   // bean
   const roast=3*ease(.86,1.46,s);
