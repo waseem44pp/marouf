@@ -64,6 +64,7 @@ const D = {}; `
 سموذي بارد بطعم الدراق.|A cold peach smoothie.
 سموذي بارد بحموضة الباشن فروت.|A cold smoothie with the tang of passion fruit.
 سموذي بارد بطعم التوت الأحمر.|A cold red berry smoothie.
+شاي مثلّج بنكهة الباشن فروت.|Iced tea with passion fruit.
 شاي مثلّج بنكهة الدراق.|Iced tea with peach.
 شاي مثلّج بنكهة الفراولة.|Iced tea with strawberry.
 شاي مثلّج بنكهة الليمون.|Iced tea with lime.
@@ -220,6 +221,13 @@ const D = {}; `
 تابعنا|Follow us
 يوتيوب|YouTube
 لينكدإن|LinkedIn
+من|From
+الأحجام|Sizes
+صغير|Small
+كبير|Large
+12 أونصة|12 oz
+14 أونصة|14 oz
+16 أونصة|16 oz
 كرواسون ورقي وطري.|Flaky outside, soft inside.
 كيك|Cakes
 قطعة كيك مع قهوتك.|A slice to go with your coffee.
@@ -621,7 +629,7 @@ const D = {}; `
 نتائج البحث|Search results
 ما لقينا هالصنف|We couldn't find that item
 جرّب كلمة أقصر، مثل: لاتيه أو فستق.|Try a shorter word, such as latte or pistachio.
-الأسعار بالدينار من تطبيق معروف بتاريخ 29 كانون الأول 2026، وبعض المشروبات بتزيد مع الحجم الأكبر. الفروع حسب نوع الفرع، والمتوفر ممكن يختلف من يوم ليوم.|Prices are in Jordanian dinars, from the Marouf app on 29 December 2026; some drinks cost more in larger sizes. Branches are listed by type, and availability may vary from day to day.
+الأسعار بالدينار من تطبيق معروف بتاريخ 29 كانون الأول 2026، والحجم الكبير من منيو معروف الرسمي. الفروع حسب نوع الفرع، والمتوفر ممكن يختلف من يوم ليوم.|Prices are in Jordanian dinars, from the Marouf app on 29 December 2026; large sizes are from the official Marouf menu. Branches are listed by type, and availability may vary from day to day.
 فيلم كبسولات بن معروف|Marouf capsules film
 إيقاف الفيديو|Pause video
 تشغيل الفيديو|Play video

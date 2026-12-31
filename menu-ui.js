@@ -12,7 +12,7 @@ const all = [];
 // الاسم الإنجليزي كما هو بتطبيق معروف، مع ترتيب الاختصارات
 const tidy = e => e.replace(/Star Mix\s*-\s*/,'Star Mix ').replace(/ [—-]+ ?(?=\d)/,', ').replace(/ (\d+) TB$/,', $1 tea bags').replace('Caps.','capsules').replace('-Espresso Capsules',' Espresso Capsules').replace(/^American$/,'American Coffee');
 const NM = it => EN ? it.en : it.ar;
-MENU.forEach(h => h.secs.forEach(s => s.items.forEach(([img,ar,en,p,old,d,c,tag]) => all.push({ key:`${s.id}-${img}`, n:all.length, h, s, img, ar, en:tidy(en), p, old, d:d||s.d, c, tag }))));
+MENU.forEach(h => h.secs.forEach(s => s.items.forEach(([img,ar,en,p,old,d,c,tag,sz]) => all.push({ key:`${s.id}-${img}`, n:all.length, h, s, img, ar, en:tidy(en), p, old, d:d||s.d, c, tag, sz }))));
 const spots = MAP.branches.map((b,i) => ({ i, n:b[0], k:b[1] }));
 const at = k => !k ? [] : window.NEAR(k) || spots.filter(s => s.k.includes(k));
 const where = h => { const l = at(h.br); return !l.length ? 'اسأل عن أقرب فرع' : l[0].d < 150 ? `الأقرب: ${l[0].n}، ${distText(l[0].d)}` : l.length === 1 ? `فرع ${l[0].n}` : `${BR[h.br]} (${l.length})`; };
@@ -49,7 +49,9 @@ const drawAir = now => {
   });
 };
 const breathe = (c,on) => { if (!c || calmly) return; if (on) { if (!puff.src) puff.src = 'img/steam.webp'; c.born = null; air.add(c); if (!ticking) ticking = requestAnimationFrame(drawAir); } else air.delete(c); };
-const price = it => `<span class="price"><b>${jd(it.p)}</b> د.أ${it.old ? ` <s>${jd(it.old)}</s>` : ''}</span>`;
+// صنف بحجمين: «من» السعر الصغير على البطاقة، والحجمين بصفحة الصنف (tools/sizes.py)
+const sizes = it => `<ul class="szs" aria-label="الأحجام">${it.sz.map(([o,p],i) => `<li><span>${i ? 'كبير' : 'صغير'}</span><small>${o} أونصة</small><b>${jd(p)} <i>د.أ</i></b></li>`).join('')}</ul>`;
+const price = it => `<span class="price">${it.sz ? '<small>من</small> ' : ''}<b>${jd(it.p)}</b> د.أ${it.old ? ` <s>${jd(it.old)}</s>` : ''}</span>`;
 const have = new Set(); // الصور اللي نزلت: بطاقتها بتطلع واضحة من أول لحظة
 const card = (it,i,wide) => `<li class="${wide ? 'wide' : ''}${have.has(it.img) ? ' load' : ''}" data-i="${it.img}" style="--i:${i%4}"><button class="it" data-key="${it.key}" aria-haspopup="dialog"><span class="pane">${stage(it)}${it.tag ? `<em>عرض ${it.tag}</em>` : it.old ? '<em>خصم 40%</em>' : ''}</span><span class="nm">${esc(NM(it))}</span><span class="ds">${esc(it.d)}</span>${price(it)}<span class="br">${where(it.h)}</span></button></li>`;
 
@@ -163,7 +165,7 @@ const open = (key,from,dir=0) => {
   const l = at(it.h.br);
   const places = l.length ? `<p class="note">${l.length === 1 ? 'متوفر بفرع الشوكولاتة.' : `متوفر بـ${BR[it.h.br]}.`} اضغط اسم الفرع وشوفه على الخريطة.</p><ul class="brs">${l.map((b,j) => `<li><button data-b="${b.i}"${b.d < 150 && !j ? ' class="closest"' : ''}>${b.n}${b.d < 150 ? ` <small>${distText(b.d)}</small>` : ''}</button></li>`).join('')}</ul>` : '<p class="note">اتصل واسأل عن أقرب فرع بيقدّم أصناف هيلثي: <a href="tel:+962790791111"><bdi>079 079 1111</bdi></a></p>';
   const old = dir && !calmly && $('sheetin').querySelector('.actor');
-  $('sheetin').innerHTML = `<div class="big">${stage(it)}</div><div class="info"><p class="crumb">${it.h.ar}، ${it.s.ar}</p><h3 id="sheett">${esc(NM(it))}</h3>${EN ? `<p class="en" lang="ar" dir="rtl" data-ar>${esc(it.ar)}</p>` : `<p class="en" lang="en" dir="ltr">${esc(it.en)}</p>`}${price(it)}<p>${esc(it.d)}</p>${it.tag ? '<p class="deal">عليه عرض 1+1 بتطبيق معروف.</p>' : ''}${buy(it.h)}<button class="send" data-send>ابعث هالصنف لصاحبك</button><h4>الفروع</h4>${places}</div>`;
+  $('sheetin').innerHTML = `<div class="big">${stage(it)}</div><div class="info"><p class="crumb">${it.h.ar}، ${it.s.ar}</p><h3 id="sheett">${esc(NM(it))}</h3>${EN ? `<p class="en" lang="ar" dir="rtl" data-ar>${esc(it.ar)}</p>` : `<p class="en" lang="en" dir="ltr">${esc(it.en)}</p>`}${it.sz ? sizes(it) : price(it)}<p>${esc(it.d)}</p>${it.tag ? '<p class="deal">عليه عرض 1+1 بتطبيق معروف.</p>' : ''}${buy(it.h)}<button class="send" data-send>ابعث هالصنف لصاحبك</button><h4>الفروع</h4>${places}</div>`;
   dlg.classList.remove('in'); if (!dlg.open) { dlg.showModal(); try { history.pushState({ sheet:1 }, ''); } catch {} } $('sheetin').scrollTop = 0; void dlg.offsetWidth; dlg.classList.add('in');
   const big = $('sheetin').querySelector('.big'); big.style.setProperty('--from', dir ? `${-dir*SG*70}%` : '0%'); big.classList.toggle('swap', !!dir); breathe(big.querySelector('.vap'), true);
   if (old) { old.classList.add('gone'); old.style.setProperty('--to', `${dir*SG*70}%`); big.append(old); old.addEventListener('animationend', e => { if (e.target === old) old.remove(); }); }
