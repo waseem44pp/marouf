@@ -100,7 +100,7 @@ let arrived = calm;
 // صفحة الفروع: ما بتبين بالصفحة الرئيسية. بتفتح من أي رابط «الفروع»، وزر الرجوع بالتلفون بيسكّرها.
 const page = $('branches'), ask = $('nearby'), home = ask.parentNode;
 window.openBranches = () => { if (page.open) return; page.append(ask); page.showModal(); page.scrollTop = 0; try { history.pushState({ branches:1 }, ''); } catch {} };
-document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; if (a.hash === '#branches') { e.preventDefault(); openBranches(); } else if (page.open) { try { history.replaceState(null, ''); } catch {} page.close(); } });
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; if (a.hash === '#branches') { e.preventDefault(); openBranches(); if (a.matches('[data-near]')) $('near').click(); } else if (page.open) { try { history.replaceState(null, ''); } catch {} page.close(); } });
 $('brx').onclick = () => page.close();
 page.addEventListener('close', () => { home.append(ask); if (history.state && history.state.branches) history.back(); });
 addEventListener('popstate', () => { if (page.open) page.close(); });

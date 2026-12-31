@@ -618,6 +618,8 @@ const D = {}; `
 الإذن مسكّر من المتصفح أو التلفون. افتحه من إعدادات الموقع وجرّب كمان مرة.|Location is blocked by your browser or phone. Turn it on in the site settings and try again.
 تأكد إن خدمة الموقع شغّالة بتلفونك وجرّب كمان مرة.|Make sure location is on, then try again.
 جرّب كمان مرة|Try again
+افتح الخريطة، واختار فرعك، وخذ الاتجاهات.|Open the map, pick your branch and get directions.
+شوف الفروع|See the branches
 شوف كل الفروع|See all branches
 شكلك بعيد عن فروعنا بالأردن|You seem far from our branches in Jordan
 شوف كل الفروع على الخريطة، ومعها فروعنا برا الأردن.|See every branch on the map, including those outside Jordan.
