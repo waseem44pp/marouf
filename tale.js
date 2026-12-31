@@ -42,16 +42,28 @@ const CH = [
 ];
 $('tlist').innerHTML = CH.map((c,i) => `<div class="tch" data-c="${i}"><h2>${c.t}</h2><p>${c.p}</p>${c.map ? '<div class="row"><a class="btn gold" href="#branches">أقرب فرع إلك</a><a class="btn line" href="#menu">شوف المنيو</a></div>' : ''}</div>`).join('');
 const read = document.createElement('i'); read.className = 'read'; read.setAttribute('aria-hidden','true'); document.body.append(read);
-let rq = 0; const reading = () => { rq = 0; read.style.transform = `scaleX(${clamp(scrollY/(document.documentElement.scrollHeight-innerHeight))})`; };
+let rq = 0, tall = 1; const reading = () => { rq = 0; read.style.transform = `scaleX(${clamp(scrollY/tall)})`; };
+new ResizeObserver(() => { tall = Math.max(1, document.documentElement.scrollHeight-innerHeight); }).observe(document.body); // الطول بينقاس بس لما يتغير
 addEventListener('scroll', () => { if (!rq) rq = requestAnimationFrame(reading); }, { passive:true });
 if (calm) { box.classList.add('plain'); document.querySelectorAll('.tch').forEach((e,i) => { const h = e.querySelector('h2'); h.insertAdjacentHTML('beforebegin', `<b class="gy" style="font:700 44px/1 var(--la);color:var(--gold)">${CH[i].w || CH[i].y}</b>`); }); }
 else {
-$('tbg').innerHTML = CH.map(c => c.img ? `<img data-src="img/${c.img}.webp" alt="">` : '').join('');
+$('tbg').innerHTML = CH.map(c => c.img ? `<img data-src="img/${c.img}.webp" alt="" decoding="async">` : '').join('');
 $('tdots').innerHTML = CH.map((c,i) => `<button data-c="${i}">${c.map ? 'اليوم' : c.w || c.y}</button>`).join('');
 const S = 420, DIR = document.dir === 'rtl' ? -1 : 1, flip = c => DIR < 0 && !c.keep;
 // بناء الخط: نقاط جاهزة مرة وحدة
-const ruler = document.createElementNS('http://www.w3.org/2000/svg','path'), P = [], ends = [], pins = [];
-const walk = (d,step,fn) => { ruler.setAttribute('d',d); const L = ruler.getTotalLength(), n = Math.max(2, Math.ceil(L/step)); for (let k=0;k<=n;k++) { const q = ruler.getPointAtLength(L*k/n); fn(q.x,q.y); } };
+const P = [], ends = [], pins = [];
+// بنقيس الخط بالحساب، مش بـ getPointAtLength: هاي كانت تجمّد التلفون الضعيف 7 ثواني أول ما يفتح الموقع
+const walk = (d,step,fn) => {
+  const Q = [], t = d.match(/[MLlCz]|-?[\d.]+/g); let x = 0, y = 0, c = 'M', i = 0, sx = 0, sy = 0; const num = () => +t[i++], add = (a,b) => { x = a; y = b; Q.push([a,b]); };
+  while (i < t.length) {
+    if (/[A-Za-z]/.test(t[i])) { c = t[i++]; if (c === 'z') { add(sx,sy); continue; } }
+    if (c === 'M') { add(num(),num()); sx = x; sy = y; c = 'L'; } else if (c === 'L') add(num(),num()); else if (c === 'l') add(x+num(), y+num());
+    else { const x0 = x, y0 = y, a = num(), b = num(), e = num(), f = num(), g = num(), h = num(); for (let k=1;k<=32;k++) { const u = k/32, v = 1-u; add(v*v*v*x0+3*v*v*u*a+3*v*u*u*e+u*u*u*g, v*v*v*y0+3*v*v*u*b+3*v*u*u*f+u*u*u*h); } }
+  }
+  const S = [0]; for (let k=1;k<Q.length;k++) S.push(S[k-1]+Math.hypot(Q[k][0]-Q[k-1][0], Q[k][1]-Q[k-1][1]));
+  const L = S[S.length-1], n = Math.max(2, Math.ceil(L/step)); let j = 1;
+  for (let k=0;k<=n;k++) { const at = L*k/n; while (j < S.length-1 && S[j] < at) j++; const u = S[j] > S[j-1] ? (at-S[j-1])/(S[j]-S[j-1]) : 0; fn(Q[j-1][0]+(Q[j][0]-Q[j-1][0])*u, Q[j-1][1]+(Q[j][1]-Q[j-1][1])*u); }
+};
 for (let j=0;j<=40;j++) P.push([(j*20-800)*DIR,250]); ends.push(P.length-1); // الأرض قبل أول محل
 CH.forEach((c,i) => {
   const o = i*S*DIR, X = x => DIR > 0 ? o+x : flip(c) ? o-x : o-S+x;

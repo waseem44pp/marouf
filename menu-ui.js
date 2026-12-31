@@ -136,9 +136,10 @@ $('moreitems').onclick = () => { const f = shown; shown += STEP; paint(f); $('it
 
 // بحث بالعربي والإنجليزي
 const norm = t => t.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْ’']/g,'').replace(/(^|\s)ال/g,'$1').trim();
-all.forEach(i => i.q = norm(`${i.ar} ${i.en} ${i.s.ar} ${i.d}${EN ? ` ${T(i.s.ar)} ${T(i.d)}` : ''}`));
+const index = () => { if (!all[0].q) all.forEach(i => i.q = norm(`${i.ar} ${i.en} ${i.s.ar} ${i.d}${EN ? ` ${T(i.s.ar)} ${T(i.d)}` : ''}`)); };
 let was = false; // كان في قسم مفتوح قبل البحث
 $('find').oninput = () => {
+  index();
   const w = norm($('find').value).split(/\s+/).filter(Boolean); tap++; if (!w.length) return $('secs').hidden && was ? show(house, sec) : shut(); if (!opened) was = false; else if (!$('secs').hidden) was = true; state(true);
   const rank = i => { const a = norm(NM(i)); return a.startsWith(w[0]) ? 0 : a.includes(w[0]) ? 1 : 2; };
   list = all.filter(i => w.every(x => i.q.includes(x))).sort((a,b) => rank(a)-rank(b)); shown = STEP + list.length%2;
@@ -268,7 +269,7 @@ const enter = u => {
   $('units').hidden = u[4].length < 2; chipset($('units'), u[4].map(s => s.ar), 0); glide($('units')); $('units').scrollLeft = 0;
   $('unit').classList.remove('swap'); void $('unit').offsetWidth; $('unit').classList.add('swap'); shelf();
 };
-$('logos').innerHTML = UNITS.map(([n,a],i) => `<button data-u="${i}" data-n="${a}" aria-controls="unit"><img src="img/sub${n}.webp" width="500" height="500" alt="${a}" loading="lazy"></button>`).join('');
+$('logos').innerHTML = UNITS.map(([n,a],i) => `<button data-u="${i}" data-n="${a}" aria-controls="unit"><img src="img/sub${n}.webp" width="500" height="500" alt="${a}" loading="lazy" decoding="async"></button>`).join('');
 $('logos').addEventListener('pointerdown', e => { const b = e.target.closest('[data-u]'); if (b && UNITS[b.dataset.u][5] !== 'ac') ready(inSec(UNITS[b.dataset.u][4][0]), 0); }, { passive:true });
 $('logos').onclick = e => { const b = e.target.closest('[data-u]'); if (!b) return; const u = UNITS[b.dataset.u], dir = unit && UNITS.indexOf(u) < UNITS.indexOf(unit) ? 1 : -1, need = u[5] === 'ac' ? [] : inSec(u[4][0]); mark(u); hush();
   if (!unit) { enter(u); $('unit').hidden = false; $('unit').classList.add('veil'); ends(); glide($('units')); pour($('unit'), LIQID[u[0]], need, wait => { $('unit').classList.remove('veil'); deal(strip, dir, wait); }); }

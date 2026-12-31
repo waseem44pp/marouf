@@ -15,11 +15,11 @@ const show = [
   ['m-croissant','كرواسون','كرواسون','ورقي من برا، وطري من جوا، من مخبز معروف.','#6d4714','wide'],
   ['c-dubai','شوكولاتة دبي','دبي','لوح شوكولاتة بتغليف أخضر وذهبي، من معروف شوكولاتة.','#114a31'],
 ];
-$('track').innerHTML = show.map(([img,t,big,p,glow,c='']) => `<article class="item ${c}" style="--glow:${glow}"><span class="word" aria-hidden="true">${big}</span><div class="txt"><h2>${t}</h2><p>${p}</p><button class="btn gold" data-item="${KEY[img]}">السعر والفروع</button></div><div class="pic"><img src="img/${img}.webp" alt="${t} من معروف"></div></article>`).join('');
+$('track').innerHTML = show.map(([img,t,big,p,glow,c='']) => `<article class="item ${c}" style="--glow:${glow}"><span class="word" aria-hidden="true">${big}</span><div class="txt"><h2>${t}</h2><p>${p}</p><button class="btn gold" data-item="${KEY[img]}">السعر والفروع</button></div><div class="pic"><img src="img/${img}.webp" alt="${t} من معروف" decoding="async"></div></article>`).join('');
 $('chips').innerHTML = show.map(([,t],i) => `<button aria-pressed="${!i}">${t}</button>`).join('');
 const sec = $('drinks'), track = $('track'), items = [...track.children].map(el => ({ el, img:el.querySelector('img'), big:el.querySelector('.word') })), chips = [...$('chips').children];
 let run = 0, x = 0;
-const measure = () => { if (calm) return; run = track.scrollWidth - innerWidth; sec.style.height = `${run*.85 + innerHeight}px`; };
+const measure = () => { if (calm) return; run = track.scrollWidth - innerWidth; items.forEach(it => { const r = it.el.getBoundingClientRect(); it.c = r.left-x+r.width/2; }); sec.style.height = `${run*.85 + innerHeight}px`; };
 measure(); addEventListener('resize', measure);
 chips.forEach((b,i) => b.onclick = () => { const el = items[i].el, off = run * clamp(i/(items.length-1)); scrollTo({ top: sec.getBoundingClientRect().top + scrollY + off*.85 + 2, behavior:'smooth' }); });
 
@@ -117,41 +117,49 @@ let last = scrollY;
 const root = document.documentElement, roll = $('roll'), rollv = $('rollv'), dock = $('dock'), marks = [...dock.children].map(a => [a, document.querySelector(a.hash)]);
 // no 3D on this device: the film becomes a short, still opening
 try { if (!document.createElement('canvas').getContext('webgl2')) root.classList.add('nogl'); } catch { root.classList.add('nogl'); }
-setTimeout(() => { if (!root.classList.contains('gl') && scrollY < innerHeight) root.classList.add('nogl'); }, 15000);
+addEventListener('load', () => setTimeout(() => { if (!root.classList.contains('gl') && scrollY < innerHeight) root.classList.add('nogl'); }, 15000));
 // فيديو أول الصفحة: بيوقف لما يطلع من الشاشة. إذا التلفون منع التشغيل (وضع توفير الطاقة) بيشتغل مع أول لمسة.
 if (calm || navigator.connection?.saveData) { rollv.removeAttribute('autoplay'); rollv.pause(); }
 else { const run = () => rollv.play().catch(() => {}); new IntersectionObserver(e => e[0].isIntersecting ? run() : rollv.pause()).observe(roll); addEventListener('touchstart', () => { if (rollv.paused && scrollY < innerHeight) run(); }, { passive:true }); }
-const paint = () => {
-  { const k = clamp(scrollY/(innerHeight*.8)); roll.style.opacity = 1-k; if (!calm) roll.style.transform = `translate3d(0,${(scrollY < innerHeight*1.3 ? scrollY*.28 : 0).toFixed(1)}px,0)`; }
-  root.classList.toggle('docked', scrollY > innerHeight*.6);
-  let near = null; marks.forEach(([a,s]) => { const b = s.getBoundingClientRect(); if (b.top < innerHeight*.5 && b.bottom > innerHeight*.5) near = a; });
-  marks.forEach(([a]) => a === near ? a.setAttribute('aria-current','true') : a.removeAttribute('aria-current'));
-  const y = scrollY; if (Math.abs(y-last) > 6) { bar.classList.toggle('away', y>last && y>innerHeight); last = y; }
-  bar.classList.toggle('solid', film.getBoundingClientRect().bottom < 60);
-  bar.classList.toggle('on-light', lights.some(s => { const b = s.getBoundingClientRect(); return b.top <= 36 && b.bottom > 36; }));
-};
-let queued = 0; addEventListener('scroll', () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; paint(); }); }, { passive:true }); paint();
-const seen = el => { const b = el.getBoundingClientRect(); return b.bottom > -200 && b.top < innerHeight+200 ? (b.top+b.height/2-innerHeight/2)/innerHeight : null; };
-// بنحسب المواقع بس لما الصفحة تتحرك، أو لما سلايد المشروبات يكون على الشاشة
-let inShow = false, lastY = -1, lastW = 0, warm = 0; new IntersectionObserver(e => { inShow = e[0].isIntersecting; }).observe(sec);
-const tick = () => {
-  requestAnimationFrame(tick);
-  const y = scrollY; if (y !== lastY || innerWidth !== lastW) { lastY = y; lastW = innerWidth; warm = 3; } if (!inShow && !warm) return; const moved = warm > 0; if (warm) warm--;
-  const b = sec.getBoundingClientRect();
-  if (b.top < innerHeight && b.bottom > 0) {
-    const p = clamp(-b.top/(b.height-innerHeight)); x += (p*run-x)*.14; if (Math.abs(p*run-x)<.3) x = p*run;
-    track.style.transform = `translate3d(${x}px,0,0)`; $('bar').style.transform = `scaleX(${p})`;
-    let best = 9, at = 0;
-    items.forEach((it,i) => { const r = it.el.getBoundingClientRect(), d = (r.left+r.width/2-innerWidth/2)/innerWidth; if (Math.abs(d)<best) { best = Math.abs(d); at = i; }
-      if (Math.abs(d)<1.3) { it.img.style.transform = `translate3d(${d*34}vw,${Math.sin(performance.now()/1100+i)*8}px,0) rotateY(${d*-50}deg) rotate(${d*-14}deg) scale(${1-Math.abs(d)*.25})`; it.big.style.transform = `translate3d(${d*-46}vw,0,0)`; } });
-    if (chips[at].getAttribute('aria-pressed') !== 'true') { press(chips, chips[at]); const c = chips[at], box = $('chips'); if (box.scrollWidth > box.clientWidth) { const cb = c.getBoundingClientRect(), bb = box.getBoundingClientRect(); box.scrollBy({ left:cb.left+cb.width/2-bb.left-bb.width/2, behavior:'smooth' }); } }
+// كل لقطة: أول إشي بنقيس كل المواقع مرة وحدة، وبعدها بنغيّر. لو انخلطوا المتصفح بيعيد حساب الصفحة مرات وبيتقطّع التمرير.
+// وما في إشي بيشتغل إلا لما الصفحة تتحرك، أو لما سلايد المشروبات يكون على الشاشة.
+const put = (e,v) => { if (e.tf !== v) e.style.transform = e.tf = v; };
+const mid = e => { const b = e.getBoundingClientRect(); return b.bottom > -200 && b.top < innerHeight+200 ? (b.top+b.height/2-innerHeight/2)/innerHeight : null; };
+let inShow = false, warm = 0, loop = 0, best = 0; const kick = () => { warm = 3; if (!loop) loop = requestAnimationFrame(tick); };
+const tick = now => {
+  loop = 0; const y = scrollY, vh = innerHeight, vw = innerWidth, moved = warm > 0; if (warm) warm--;
+  // ---- قياس ----
+  const b = sec.getBoundingClientRect(), on = !calm && b.top < vh && b.bottom > 0;
+  let m = null;
+  if (moved) {
+    m = { near:null, film:film.getBoundingClientRect().bottom, light:lights.some(s => { const r = s.getBoundingClientRect(); return r.top <= 36 && r.bottom > 36; }) };
+    for (const [a,s] of marks) { const r = s.getBoundingClientRect(); if (r.top < vh*.5 && r.bottom > vh*.5) m.near = a; }
+    if (!calm) { m.drift = vw > 820 ? drift.map(mid) : []; m.slide = mid(slide); m.screen = mid(screen); m.phone = mid(phone); }
   }
-  if (!moved) return;
-  const big = innerWidth > 820;
-  drift.forEach(e => { const d = seen(e); if (d!==null) e.style.transform = big ? `translate3d(0,${d*-e.dataset.drift*1.6}px,0)` : ''; });
-  let d = seen(slide); if (d!==null) slide.style.transform = `translate3d(${EN ? (.5-d)*Math.min(innerWidth*.2,240) : (.5-d)*Math.min(innerWidth*.5,600)-innerWidth*.1}px,0,0)`;
-  d = seen(screen); if (d!==null) screen.style.setProperty('--z', 1-clamp(Math.abs(d)-.1,0,1)*.3);
-  d = seen(phone); if (d!==null) phone.style.transform = `translate3d(0,${d*(innerWidth < 821 ? 8 : 60)}px,0) rotate(${d*(innerWidth < 821 ? -5 : -9)}deg)`;
+  // ---- تغيير ----
+  if (m) {
+    if (y < vh*1.4) { roll.style.opacity = 1-clamp(y/(vh*.8)); if (!calm) put(roll, `translate3d(0,${(y*.28).toFixed(1)}px,0)`); }
+    root.classList.toggle('docked', y > vh*.6);
+    marks.forEach(([a]) => { if (a === m.near) { if (!a.hasAttribute('aria-current')) a.setAttribute('aria-current','true'); } else if (a.hasAttribute('aria-current')) a.removeAttribute('aria-current'); });
+    if (Math.abs(y-last) > 6) { bar.classList.toggle('away', y>last && y>vh); last = y; }
+    bar.classList.toggle('solid', m.film < 60); bar.classList.toggle('on-light', m.light);
+    if (!calm) {
+      m.drift.forEach((d,i) => { if (d!==null) put(drift[i], `translate3d(0,${d*-drift[i].dataset.drift*1.6}px,0)`); });
+      let d = m.slide; if (d!==null) put(slide, `translate3d(${EN ? (.5-d)*Math.min(vw*.2,240) : (.5-d)*Math.min(vw*.5,600)-vw*.1}px,0,0)`);
+      d = m.screen; if (d!==null) put(screen, `scale(${(1-clamp(Math.abs(d)-.1,0,1)*.3).toFixed(4)})`);
+      d = m.phone; if (d!==null) put(phone, `translate3d(0,${d*(vw < 821 ? 8 : 60)}px,0) rotate(${d*(vw < 821 ? -5 : -9)}deg)`);
+    }
+  }
+  if (on) {
+    const p = clamp(-b.top/(b.height-vh)); x += (p*run-x)*.14; if (Math.abs(p*run-x)<.3) x = p*run;
+    put(track, `translate3d(${x}px,0,0)`); put($('bar'), `scaleX(${p})`);
+    let d0 = 9, at = 0;
+    items.forEach((it,i) => { const d = (it.c+x-vw/2)/vw; if (Math.abs(d) < d0) { d0 = Math.abs(d); at = i; }
+      if (Math.abs(d)<1.3) { put(it.img, `translate3d(${(d*34).toFixed(2)}vw,${(Math.sin(now/1100+i)*8).toFixed(1)}px,0) rotateY(${(d*-50).toFixed(2)}deg) rotate(${(d*-14).toFixed(2)}deg) scale(${(1-Math.abs(d)*.25).toFixed(4)})`); put(it.big, `translate3d(${(d*-46).toFixed(2)}vw,0,0)`); } });
+    if (at !== best) { best = at; press(chips, chips[at]); const c = chips[at], box = $('chips'); if (box.scrollWidth > box.clientWidth) { const cb = c.getBoundingClientRect(), bb = box.getBoundingClientRect(); box.scrollBy({ left:cb.left+cb.width/2-bb.left-bb.width/2, behavior:'smooth' }); } }
+  }
+  if (warm || (inShow && on)) loop = loop || requestAnimationFrame(tick);
 };
-if (!calm) requestAnimationFrame(tick);
+new IntersectionObserver(e => { inShow = e[e.length-1].isIntersecting; if (inShow) kick(); }).observe(sec);
+addEventListener('scroll', kick, { passive:true }); addEventListener('resize', kick); kick();
 }

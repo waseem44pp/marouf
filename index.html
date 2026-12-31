@@ -17,7 +17,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
 <script>
 // صورة ما نزلت (نت ضعيف أو انقطع): بتختفي علامة الخطأ، وبنعيد المحاولة لحالنا، وكمان لما يرجع النت
 { const again = i => { const u = i.dataset.o ||= i.getAttribute('src'); i.src = u + (u.includes('?') ? '&' : '?') + 'r=' + (i.n = (i.n||0)+1); };
@@ -25,10 +24,10 @@ document.addEventListener('error', e => { const i = e.target; if (i.tagName !== 
 document.addEventListener('load', e => { if (e.target.tagName === 'IMG') e.target.classList.remove('oops'); }, true);
 addEventListener('online', () => document.querySelectorAll('img.oops').forEach(again)); }
 </script>
-<link rel="stylesheet" href="site.css?v=38">
+<link rel="stylesheet" href="site.css?v=39">
 <script>
 // إذا نزل تعديل جديد على الموقع والمتصفح لسا ماسك النسخة القديمة، بنجيب الجديدة لحالنا
-{ const V = '38', look = async () => { try { const v = (await (await fetch('v.txt?' + Date.now(), { cache:'no-store' })).text()).trim(); if (!/^\d+$/.test(v) || V === '0' || +v <= +V || sessionStorage.getItem('v') === v) return; sessionStorage.setItem('v', v); await fetch(location.href.split('#')[0], { cache:'reload' }); if (scrollY < innerHeight || document.hidden) location.reload(); } catch {} };
+{ const V = '39', look = async () => { try { const v = (await (await fetch('v.txt?' + Date.now(), { cache:'no-store' })).text()).trim(); if (!/^\d+$/.test(v) || V === '0' || +v <= +V || sessionStorage.getItem('v') === v) return; sessionStorage.setItem('v', v); await fetch(location.href.split('#')[0], { cache:'reload' }); if (scrollY < innerHeight || document.hidden) location.reload(); } catch {} };
 addEventListener('load', look); document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); }); }
 </script>
 </head>
@@ -66,7 +65,7 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
     <div class="copy"><h2>إسبريسو،<br>وبعده الحليب</h2><p>شوت مركّز بأسفل الكاسة، وحليب مبخّر فوقه على مهل.</p></div>
   </section>
   <section class="panel ready">
-    <img width="430" height="543" class="still" src="img/m-spanish.webp" alt="" loading="lazy">
+    <img width="430" height="543" class="still" src="img/m-spanish.webp" alt="" loading="lazy" decoding="async">
     <div class="copy"><h2>تفضّل،<br>كاستك جاهزة</h2><p>وورا هالكاسة حكاية بلّشت سنة 1978.</p><div class="row"><a class="btn gold" href="#drinks">يلا نختار</a><a class="btn line" href="#story">احكيلي الحكاية</a></div></div>
   </section>
 </div>
@@ -110,9 +109,9 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
 <section class="cafe" id="cafe">
   <h2 class="slide" id="slide" aria-hidden="true">قعدة معروف</h2>
   <div class="shots">
-    <figure data-drift="-60"><img width="1000" height="1019" src="img/hx-kitchen.webp" alt="باريستا خلف كاونتر معروف وأمامه كيك ومعجنات" loading="lazy"><figcaption><h3>كاونتر بيفتح النفس</h3><p>كيك ومعجنات وسلطات وسندويشات، من مطبخنا الخاص.</p></figcaption></figure>
-    <figure class="tall" data-drift="40"><img width="1000" height="991" src="img/hx-cafe.webp" alt="معروف كافيه ليلًا، طابقين مع تراس وخدمة سيارات" loading="lazy"><figcaption><h3>تراس ودرايف ثرو</h3><p>انزل اقعد، أو خذ قهوتك من شباك السيارة بالفروع اللي فيها الخدمة.</p></figcaption></figure>
-    <figure data-drift="-20"><img width="1000" height="1030" src="img/hx-branch.webp" alt="واجهة فرع بن معروف وعليها الشعار الخطي" loading="lazy"><figcaption><h3>الكرة الذهبية</h3><p>وين ما شفتها، بتعرف إنك وصلت.</p></figcaption></figure>
+    <figure data-drift="-60"><img width="1000" height="1019" src="img/hx-kitchen.webp" alt="باريستا خلف كاونتر معروف وأمامه كيك ومعجنات" loading="lazy" decoding="async"><figcaption><h3>كاونتر بيفتح النفس</h3><p>كيك ومعجنات وسلطات وسندويشات، من مطبخنا الخاص.</p></figcaption></figure>
+    <figure class="tall" data-drift="40"><img width="1000" height="991" src="img/hx-cafe.webp" alt="معروف كافيه ليلًا، طابقين مع تراس وخدمة سيارات" loading="lazy" decoding="async"><figcaption><h3>تراس ودرايف ثرو</h3><p>انزل اقعد، أو خذ قهوتك من شباك السيارة بالفروع اللي فيها الخدمة.</p></figcaption></figure>
+    <figure data-drift="-20"><img width="1000" height="1030" src="img/hx-branch.webp" alt="واجهة فرع بن معروف وعليها الشعار الخطي" loading="lazy" decoding="async"><figcaption><h3>الكرة الذهبية</h3><p>وين ما شفتها، بتعرف إنك وصلت.</p></figcaption></figure>
   </div>
 </section>
 
@@ -139,7 +138,7 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
 
 <section class="award" id="award" data-light>
   <div><h2 data-in>جائزة الملك عبدالله الثاني للتميّز</h2><p data-in>أرفع تكريم للتميّز بالأردن، وبن معروف من الشركات اللي أخذته.</p></div>
-  <img width="1000" height="1069" src="img/hx-award.webp" alt="صورة جماعية من حفل توزيع جوائز الملك عبدالله الثاني للتميّز" loading="lazy">
+  <img width="1000" height="1069" src="img/hx-award.webp" alt="صورة جماعية من حفل توزيع جوائز الملك عبدالله الثاني للتميّز" loading="lazy" decoding="async">
 </section>
 
 <section class="visit" id="visit">
@@ -149,7 +148,7 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
 </section>
 
 <section class="order" id="order" data-light>
-  <div class="phone"><img width="552" height="1158" src="img/phone.webp" alt="تطبيق بن معروف على الموبايل" loading="lazy"></div>
+  <div class="phone"><img width="552" height="1158" src="img/phone.webp" alt="تطبيق بن معروف على الموبايل" loading="lazy" decoding="async"></div>
   <div class="copy2"><h2 data-in>وين بتطلب؟</h2><p data-in>اختار الطريقة الأسهل إلك.</p>
     <div class="ways">
       <section class="tal"><h3>طلبات</h3><p>اختار شو بدك تطلب:</p><div><a href="https://www.talabat.com/ar/jordan/marouf-cafe" target="_blank" rel="noopener">كافيه</a><a href="https://www.talabat.com/ar/jordan/bon-marouf" target="_blank" rel="noopener">بن وشاي</a><a href="https://www.talabat.com/ar/jordan/marouf-bakery" target="_blank" rel="noopener">مخبز</a><a href="https://www.talabat.com/ar/jordan/marouf-chocolate" target="_blank" rel="noopener">شوكولاتة</a></div></section>
@@ -185,7 +184,11 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
   <button class="btn line langf" data-lang data-long="1" data-ar>English</button>
   <small>نموذج تصميم أولي للعرض، وليس الموقع الرسمي.</small>
 </footer>
-<script src="en.js?v=38"></script>
+<script>
+// ملف الترجمة بينزل بس للي بيختار English
+if (document.documentElement.lang === 'en') document.write('<script src="en.js?v=39"><\/script>');
+else { window.EN = false; window.SG = 1; window.T = s => s; document.querySelectorAll('[data-lang]').forEach(b => { b.lang = 'en'; b.setAttribute('aria-label','English'); b.onclick = () => { try { localStorage.setItem('lang','en'); } catch {} const u = new URL(location.href); u.searchParams.set('lang','en'); u.hash = ''; location.replace(u); }; }); }
+</script>
 <!-- الفروع والخريطة: صفحة لحالها، بتفتح بس لما الزبون يكبس على «الفروع» -->
 <dialog class="branches" id="branches" aria-labelledby="brt">
   <div class="brh"><h2 id="brt">75 فرع، استكشف الأقرب إلك</h2><button class="btn gold" id="brx">رجوع</button></div>
@@ -213,13 +216,13 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
     <li><b>شيكاغو</b><bdi>15022 LaGrange Rd, Orland Park, IL</bdi></li>
     <li><b>بغداد</b><span>فندق بابل روتانا</span><span>بالمز أوف بغداد</span></li></ul></div>
 </dialog>
-<script src="data.js?v=38"></script>
-<script src="site.js?v=38"></script>
-<script src="tale.js?v=38"></script>
-<script src="menu.js?v=38"></script>
-<script src="menu-pics.js?v=38"></script>
-<script src="menu-ui.js?v=38"></script>
-<script src="near.js?v=38"></script>
-<script type="module" src="scene.js?v=38" onerror="document.documentElement.classList.add('nogl')"></script>
+<script src="data.js?v=39"></script>
+<script src="site.js?v=39"></script>
+<script src="tale.js?v=39"></script>
+<script src="menu.js?v=39"></script>
+<script src="menu-pics.js?v=39"></script>
+<script src="menu-ui.js?v=39"></script>
+<script src="near.js?v=39"></script>
+<script type="module" src="scene.js?v=39" onerror="document.documentElement.classList.add('nogl')"></script>
 </body>
 </html>

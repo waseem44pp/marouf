@@ -313,3 +313,4 @@ img.oops{visibility:hidden}
 /* «وين بتطلب؟» بالتلفون: صورة التطبيق صغيرة جنب العنوان، مش فوقه (طلب صاحب الموقع، 31 كانون الأول 2026) */
 @media(max-width:820px){.order{position:relative}.order .phone{position:absolute;inset:32px var(--gut) auto auto;width:104px;height:auto;padding:0;background:none;z-index:1}[dir=rtl] .order .phone{inset:32px auto auto var(--gut)}.order .phone img{width:104px;height:auto}.order .copy2{padding-top:44px}.order .copy2>h2,.order .copy2>h2+p{padding-inline-end:124px}.order .copy2>h2{padding-top:38px}.order .copy2>h2+p{min-height:86px}}
 .hero .lands{color:var(--gold2);text-wrap:pretty}
+@media(max-width:820px){.shots figure{will-change:auto}}
