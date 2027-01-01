@@ -24,10 +24,10 @@ document.addEventListener('error', e => { const i = e.target; if (i.tagName !== 
 document.addEventListener('load', e => { if (e.target.tagName === 'IMG') e.target.classList.remove('oops'); }, true);
 addEventListener('online', () => document.querySelectorAll('img.oops').forEach(again)); }
 </script>
-<link rel="stylesheet" href="site.css?v=45">
+<link rel="stylesheet" href="site.css?v=46">
 <script>
 // إذا نزل تعديل جديد على الموقع والمتصفح لسا ماسك النسخة القديمة، بنجيب الجديدة لحالنا
-{ const V = '45', look = async () => { try { const v = (await (await fetch('v.txt?' + Date.now(), { cache:'no-store' })).text()).trim(); if (!/^\d+$/.test(v) || V === '0' || +v <= +V || sessionStorage.getItem('v') === v) return; sessionStorage.setItem('v', v); await fetch(location.href.split('#')[0], { cache:'reload' }); if (scrollY < innerHeight || document.hidden) location.reload(); } catch {} };
+{ const V = '46', look = async () => { try { const v = (await (await fetch('v.txt?' + Date.now(), { cache:'no-store' })).text()).trim(); if (!/^\d+$/.test(v) || V === '0' || +v <= +V || sessionStorage.getItem('v') === v) return; sessionStorage.setItem('v', v); await fetch(location.href.split('#')[0], { cache:'reload' }); if (scrollY < innerHeight || document.hidden) location.reload(); } catch {} };
 addEventListener('load', look); document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); }); }
 </script>
 </head>
@@ -183,7 +183,7 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
 <dialog class="branches biz" id="biz" aria-labelledby="bizt">
   <div class="brh"><h2 id="bizt">اكبر مع معروف</h2><button class="btn gold" id="bizx">رجوع</button></div>
   <div class="chips" id="bizc" role="group" aria-label="اختار الموضوع"><button>الامتياز</button><button>التوزيع</button><button>طلبات المحلات</button><button>هدايا الشركات</button><button>التوظيف</button><button>رسالة</button></div>
-  <section><div class="bh"><h3>كن شريك بعيلة معروف</h3><p>معروف بيدوّر على شركاء عندهم شغف بالقهوة، يفتحوا ويديروا كافيهات معروف.</p><div class="row"><a class="btn line" href="https://maroufcoffee.com/wp-content/uploads/2025/02/Marouf-Franchise-Booklet.pdf" target="_blank" rel="noopener">كتيّب الامتياز</a></div></div><form data-form="franchise" novalidate></form><div class=bx><ul class="why"><li><b>اسم بيعرفه الأردن</b>أكبر علامة قهوة بالأردن، ولسا بتكبر.</li><li><b>دليل شغل كامل</b>انكتب بالتعاون مع خبراء عالميين.</li><li><b>تدريب بالأكاديمية</b>تحضير القهوة ومهارات الباريستا.</li><li><b>تصميم بيجذب</b>فروع معمولة على راحة الزبون.</li></ul><div class="faq"><h4>أسئلة بتنسأل كثير</h4><details name="faq"><summary>كيف بقدّم؟</summary><p>بتعبّي طلب الامتياز بهالصفحة. كل ما كتبت تفاصيل أكثر، كان أوضح إنك الشريك المناسب.</p></details><details name="faq"><summary>شو بيصير بعد ما أقدّم؟</summary><p>الفريق بيراجع كل طلب. إذا كان مناسب، بيتواصلوا معك على بياناتك وبيرتبوا مكالمة تعارف.</p></details><details name="faq"><summary>لازم يكون عندي خبرة بالمطاعم؟</summary><p>الخبرة مفضّلة، بس مش شرط. في شركاء إجوا من التجزئة والعقارات وريادة الأعمال.</p></details><details name="faq"><summary>قديش لازم يكون معي رأس مال؟</summary><p>بيختلف من سوق لسوق. المهم يكون عندك سيولة تكفي تفتح وتشغّل المشروع بالسوق اللي بدك ياه.</p></details><details name="faq"><summary>بقدر أشتري من موردين محليين؟</summary><p>آه، من موردين معتمدين من معروف. وإذا صعب، الفريق بيساعدك تستورد من مورد معتمد.</p></details></div></div></section>
+  <section><div class="bh"><h3>كن شريك بعيلة معروف</h3><p>معروف بيدوّر على شركاء عندهم شغف بالقهوة، يفتحوا ويديروا كافيهات معروف.</p><h4 class="bkh">كتيّب الامتياز</h4><div class="book" id="book" tabindex="0" role="group" aria-label="صفحات الكتيّب"></div><div class="row"><a class="btn gold" id="bookpdf" target="_blank" rel="noopener">افتح الكتيّب (PDF)</a><a class="btn line" href="tel:+962791155111"><bdi>079 1155 111</bdi></a></div></div><form data-form="franchise" novalidate></form><div class=bx><ul class="why"><li><b>اسم بيعرفه الأردن</b>أكبر علامة قهوة بالأردن، ولسا بتكبر.</li><li><b>دليل شغل كامل</b>انكتب بالتعاون مع خبراء عالميين.</li><li><b>تدريب بالأكاديمية</b>تحضير القهوة ومهارات الباريستا.</li><li><b>تصميم بيجذب</b>فروع معمولة على راحة الزبون.</li></ul><div class="faq"><h4>أسئلة بتنسأل كثير</h4><details name="faq"><summary>كيف بقدّم؟</summary><p>بتعبّي طلب الامتياز بهالصفحة. كل ما كتبت تفاصيل أكثر، كان أوضح إنك الشريك المناسب.</p></details><details name="faq"><summary>شو بيصير بعد ما أقدّم؟</summary><p>الفريق بيراجع كل طلب. إذا كان مناسب، بيتواصلوا معك على بياناتك وبيرتبوا مكالمة تعارف.</p></details><details name="faq"><summary>لازم يكون عندي خبرة بالمطاعم؟</summary><p>الخبرة مفضّلة، بس مش شرط. في شركاء إجوا من التجزئة والعقارات وريادة الأعمال.</p></details><details name="faq"><summary>قديش لازم يكون معي رأس مال؟</summary><p>بيختلف من سوق لسوق. المهم يكون عندك سيولة تكفي تفتح وتشغّل المشروع بالسوق اللي بدك ياه.</p></details><details name="faq"><summary>بقدر أشتري من موردين محليين؟</summary><p>آه، من موردين معتمدين من معروف. وإذا صعب، الفريق بيساعدك تستورد من مورد معتمد.</p></details></div></div></section>
   <section hidden><div class="bh"><h3>وزّع معروف ببلدك</h3><p>معروف بيوسّع وجوده برا الأردن، وبيرحّب بالشركات المهتمة بالاستيراد والتوزيع.</p></div><form data-form="distribution" novalidate></form><div class=bx><h4>شو لازم يكون عندك؟</h4><ul class="need"><li>شركة توزيع قائمة.</li><li>خبرة بالمواد الاستهلاكية وخدمات الطعام.</li><li>تغطية لكل البلد.</li><li>حضور على منصات البيع أونلاين.</li><li>توصيل للبيوت خلال يوم لـ3 أيام.</li></ul></div></section>
   <section hidden><div class="bh"><h3>قهوة معروف بمحلك</h3><p>إذا عندك كافيه أو مطعم أو سوبرماركت أو متجر أونلاين، ابعث طلبك وفريق معروف بيجهّزه.</p></div><form data-form="orders" novalidate></form></section>
   <section hidden><div class="bh"><h3>هدية بتترك أثر</h3><p>شوكولاتة معروف لموظفينك وشركائك وزباينك. احكيلنا شو بدك، وبنجهّز لك عرض سعر.</p></div><form data-form="gifts" novalidate></form></section>
@@ -213,7 +213,7 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
 </footer>
 <script>
 // ملف الترجمة بينزل بس للي بيختار English
-if (document.documentElement.lang === 'en') document.write('<script src="en.js?v=45"><\/script>');
+if (document.documentElement.lang === 'en') document.write('<script src="en.js?v=46"><\/script>');
 else { window.EN = false; window.SG = 1; window.T = s => s; document.querySelectorAll('[data-lang]').forEach(b => { b.lang = 'en'; b.setAttribute('aria-label','English'); b.onclick = () => { try { localStorage.setItem('lang','en'); } catch {} const u = new URL(location.href); u.searchParams.set('lang','en'); u.hash = ''; location.replace(u); }; }); }
 </script>
 <!-- الفروع والخريطة: صفحة لحالها، بتفتح بس لما الزبون يكبس على «الفروع» -->
@@ -244,13 +244,13 @@ else { window.EN = false; window.SG = 1; window.T = s => s; document.querySelect
     <li><b>شيكاغو</b><bdi>15022 LaGrange Rd, Orland Park, IL</bdi></li>
     <li><b>بغداد</b><span>فندق بابل روتانا</span><span>بالمز أوف بغداد</span></li></ul></div>
 </dialog>
-<script src="data.js?v=45"></script>
-<script src="site.js?v=45"></script>
-<script src="tale.js?v=45"></script>
-<script src="menu.js?v=45"></script>
-<script src="menu-pics.js?v=45"></script>
-<script src="menu-ui.js?v=45"></script>
-<script src="near.js?v=45"></script><script src="work.js?v=45"></script>
-<script type="module" src="scene.js?v=45" onerror="document.documentElement.classList.add('nogl')"></script>
+<script src="data.js?v=46"></script>
+<script src="site.js?v=46"></script>
+<script src="tale.js?v=46"></script>
+<script src="menu.js?v=46"></script>
+<script src="menu-pics.js?v=46"></script>
+<script src="menu-ui.js?v=46"></script>
+<script src="near.js?v=46"></script><script src="work.js?v=46"></script>
+<script type="module" src="scene.js?v=46" onerror="document.documentElement.classList.add('nogl')"></script>
 </body>
 </html>

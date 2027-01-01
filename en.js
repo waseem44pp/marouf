@@ -364,6 +364,9 @@ const D = {}; `
 وصلنا طلبك|We received your request
 شكرًا إلك. فريق معروف بيراجعه وبيتواصل معك.|Thank you. The Marouf team will review it and contact you.
 ما انبعث الطلب. تأكد من النت وجرّب كمان مرة، أو احكي معنا على 079 079 1111.|Your request was not sent. Check your connection and try again, or call us on 079 079 1111.
+صفحات الكتيّب|Booklet pages
+صفحة من الكتيّب|Booklet page
+افتح الكتيّب (PDF)|Open the booklet (PDF)
 كرواسون ورقي وطري.|Flaky outside, soft inside.
 كيك|Cakes
 قطعة كيك مع قهوتك.|A slice to go with your coffee.

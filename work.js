@@ -2,7 +2,7 @@
 {
 // SEND: رابط خدمة بتستقبل الطلبات (POST فيه ملفات، مثل Formspree أو Web3Forms). فاضي = الطلب بيفتح مكتوب ببرنامج الإيميل والزبون بيبعثه.
 // KEY: مفتاح الخدمة إذا بدها. TO: الإيميل اللي بيوصله كل نوع.
-const SEND = '', KEY = '', TO = { distribution:'export@maroufcoffee.com', all:'info@maroufcoffee.com' };
+const SEND = '', KEY = '', TO = { franchise:'export@maroufcoffee.com', distribution:'export@maroufcoffee.com', all:'info@maroufcoffee.com' };
 const page = document.getElementById('biz'), tabs = [...document.querySelectorAll('#bizc button')], parts = [...page.querySelectorAll(':scope > section')];
 // [المفتاح، السؤال، النوع، اختياري؟، الخيارات أو المثال]
 const name = ['name','الاسم الكامل','text',0,'','name'], phone = ['phone','رقم التلفون','tel',0,'','tel'], mail = ['email','الإيميل','email',0,'','email'], firm = ['company','اسم الشركة','text',1,'','organization'];
@@ -38,6 +38,9 @@ page.querySelectorAll('form').forEach(form => {
     b.disabled = false; b.textContent = 'ابعث الطلب';
   });
 });
+// كتيّب الامتياز: صفحاته صور بتنسحب، والكبسة بتفتح الـPDF على نفس الصفحة. بيعملهم tools/booklet/make.py.
+{ const l = EN ? 'en' : 'ar', pdf = `booklet/Marouf-Franchise-${l.toUpperCase()}.pdf`; document.getElementById('bookpdf').href = pdf;
+  document.getElementById('book').innerHTML = Array.from({ length:16 }, (_,i) => `<a href="${pdf}#page=${i+1}" target="_blank" rel="noopener"><img src="booklet/${l}-${i+1}.webp" width="864" height="1080" loading="lazy" decoding="async" alt="${T('صفحة من الكتيّب')} ${i+1}"></a>`).join(''); }
 const show = n => { tabs.forEach((b,i) => b.setAttribute('aria-pressed', i === n)); parts.forEach((p,i) => { p.hidden = i !== n; }); page.scrollTop = 0;
   const box = tabs[n].parentNode, r = tabs[n].getBoundingClientRect(), q = box.getBoundingClientRect(); box.scrollBy({ left:r.left+r.width/2-q.left-q.width/2, behavior:'smooth' }); };
 tabs.forEach((b,i) => { b.onclick = () => show(i); });
