@@ -225,6 +225,81 @@ const D = {}; `
 الأحجام|Sizes
 صغير|Small
 كبير|Large
+وكبسولات وشوكولاتة|Then capsules and chocolate
+خط الكبسولات، ومعه معروف شوكولاتة.|The capsule line, and Marouf Chocolate with it.
+جودة بشهاداتها|Certified quality
+كل تحميصة بتمرّ على فحص جودة وخبراء تذوّق قبل ما توصلك.|Every roast goes through quality control and expert tasting before it reaches you.
+سلامة الغذاء|Food safety
+شهادة من|Certified by
+لنظام إدارة سلامة الغذاء.|for food safety management.
+إدارة الجودة|Quality management
+لنظام إدارة الجودة.|for quality management.
+الغذاء والدواء|Jordan FDA
+شعار المؤسسة العامة للغذاء والدواء، فئة المصانع.|The Jordan Food & Drug Administration mark, factories category.
+رسالتنا ننشر الشغف مع كل كاسة قهوة.|Our mission: to spread passion with every cup of coffee.
+قيم معروف|Marouf values
+الشغف|Passion
+الجودة|Quality
+الاحترام|Respect
+الاهتمام بالزبون|Customer care
+اكبر مع معروف|Grow with Marouf
+للمستثمرين، والمحلات، والشركات، وأي حدا بده يشتغل معنا.|For investors, shops, companies, and anyone who wants to work with us.
+افتح فرع امتياز|Open a franchise
+شروط الامتياز وطريقة التقديم|Requirements and how to apply
+وزّع منتجات معروف|Distribute Marouf
+للشركات برا الأردن|For companies outside Jordan
+اطلب لمحلك|Order for your shop
+كافيه، مطعم، أو سوبرماركت|Café, restaurant or supermarket
+هدايا لشركتك|Gifts for your company
+لموظفينك وشركائك وزباينك|For your team, partners and clients
+اشتغل معنا|Work with us
+قدّم على وظيفة|Apply for a job
+اختار الموضوع|Choose a topic
+الامتياز|Franchise
+التوزيع|Distribution
+طلبات المحلات|Shop orders
+هدايا الشركات|Corporate gifts
+الامتياز والتوزيع|Franchise & distribution
+ابعث لنا رسالة|Send us a message
+كن شريك بعيلة معروف|Join the Marouf family
+معروف بيدوّر على شركاء عندهم شغف بالقهوة، يفتحوا ويديروا كافيهات معروف.|Marouf is looking for partners with a passion for coffee to open and run Marouf cafés.
+قدّم طلبك|Apply now
+كتيّب الامتياز|Franchise booklet
+اسم بيعرفه الأردن|A name Jordan knows
+أكبر علامة قهوة بالأردن، ولسا بتكبر.|Jordan’s largest coffee brand, and still growing.
+دليل شغل كامل|A full operations manual
+انكتب بالتعاون مع خبراء عالميين.|Written together with international experts.
+تدريب بالأكاديمية|Academy training
+تحضير القهوة ومهارات الباريستا.|Coffee preparation and barista skills.
+تصميم بيجذب|Design that draws people in
+فروع معمولة على راحة الزبون.|Branches designed around the customer.
+أسئلة بتنسأل كثير|Common questions
+كيف بقدّم؟|How do I apply?
+بتعبّي طلب الامتياز من زر «قدّم طلبك». كل ما كتبت تفاصيل أكثر، كان أوضح إنك الشريك المناسب.|Fill in the franchise form from the “Apply now” button. The more detail you give, the easier it is to see that you are the right partner.
+شو بيصير بعد ما أقدّم؟|What happens after I apply?
+الفريق بيراجع كل طلب. إذا كان مناسب، بيتواصلوا معك على بياناتك وبيرتبوا مكالمة تعارف.|The team reviews every application. If it looks like a good fit, they contact you to arrange an introductory call.
+لازم يكون عندي خبرة بالمطاعم؟|Do I need restaurant experience?
+الخبرة مفضّلة، بس مش شرط. في شركاء إجوا من التجزئة والعقارات وريادة الأعمال.|It is preferred but not required. Some partners came from retail, real estate and their own businesses.
+قديش لازم يكون معي رأس مال؟|How much capital do I need?
+بيختلف من سوق لسوق. المهم يكون عندك سيولة تكفي تفتح وتشغّل المشروع بالسوق اللي بدك ياه.|It varies by market. You need enough liquid funds to launch and run the business in the market you choose.
+بقدر أشتري من موردين محليين؟|Can I buy from local suppliers?
+آه، من موردين معتمدين من معروف. وإذا صعب، الفريق بيساعدك تستورد من مورد معتمد.|Yes, from suppliers approved by Marouf. If that is difficult, the team helps you import from an approved one.
+وزّع معروف ببلدك|Bring Marouf to your country
+معروف بيوسّع وجوده برا الأردن، وبيرحّب بالشركات المهتمة بالاستيراد والتوزيع.|Marouf is growing beyond Jordan and welcomes companies interested in importing and distributing.
+عبّي طلب التوزيع|Fill in the distribution form
+شو لازم يكون عندك؟|What you need
+شركة توزيع قائمة.|An established distribution company.
+خبرة بالمواد الاستهلاكية وخدمات الطعام.|Experience in consumer goods and food service.
+تغطية لكل البلد.|Nationwide coverage.
+حضور على منصات البيع أونلاين.|A presence on e-commerce platforms.
+توصيل للبيوت خلال يوم لـ3 أيام.|Home delivery within 1 to 3 days.
+قهوة معروف بمحلك|Marouf coffee in your shop
+إذا عندك كافيه أو مطعم أو سوبرماركت أو متجر أونلاين، ابعث طلبك وفريق معروف بيجهّزه.|If you have a café, restaurant, supermarket or online store, send your order and the Marouf team will prepare it.
+ابعث طلبك|Send your order
+هدية بتترك أثر|A gift that leaves an impression
+شوكولاتة معروف لموظفينك وشركائك وزباينك. احكي معنا، وبنجهّز لك عرض سعر.|Marouf chocolate for your team, partners and clients. Talk to us and we will prepare a quote.
+شغلك بيبلّش من هون|Your career starts here
+عبّي طلب التوظيف على موقع معروف، وحمّل سيرتك الذاتية معه.|Fill in the job application on Marouf’s website and attach your CV.
 كرواسون ورقي وطري.|Flaky outside, soft inside.
 كيك|Cakes
 قطعة كيك مع قهوتك.|A slice to go with your coffee.

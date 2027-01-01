@@ -24,10 +24,10 @@ document.addEventListener('error', e => { const i = e.target; if (i.tagName !== 
 document.addEventListener('load', e => { if (e.target.tagName === 'IMG') e.target.classList.remove('oops'); }, true);
 addEventListener('online', () => document.querySelectorAll('img.oops').forEach(again)); }
 </script>
-<link rel="stylesheet" href="site.css?v=42">
+<link rel="stylesheet" href="site.css?v=43">
 <script>
 // إذا نزل تعديل جديد على الموقع والمتصفح لسا ماسك النسخة القديمة، بنجيب الجديدة لحالنا
-{ const V = '42', look = async () => { try { const v = (await (await fetch('v.txt?' + Date.now(), { cache:'no-store' })).text()).trim(); if (!/^\d+$/.test(v) || V === '0' || +v <= +V || sessionStorage.getItem('v') === v) return; sessionStorage.setItem('v', v); await fetch(location.href.split('#')[0], { cache:'reload' }); if (scrollY < innerHeight || document.hidden) location.reload(); } catch {} };
+{ const V = '43', look = async () => { try { const v = (await (await fetch('v.txt?' + Date.now(), { cache:'no-store' })).text()).trim(); if (!/^\d+$/.test(v) || V === '0' || +v <= +V || sessionStorage.getItem('v') === v) return; sessionStorage.setItem('v', v); await fetch(location.href.split('#')[0], { cache:'reload' }); if (scrollY < innerHeight || document.hidden) location.reload(); } catch {} };
 addEventListener('load', look); document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); }); }
 </script>
 </head>
@@ -141,6 +141,16 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
   <img width="1000" height="1069" src="img/hx-award.webp" alt="صورة جماعية من حفل توزيع جوائز الملك عبدالله الثاني للتميّز" loading="lazy" decoding="async">
 </section>
 
+<section class="promise" id="promise">
+  <h2 data-in>جودة بشهاداتها</h2><p class="lead" data-in>كل تحميصة بتمرّ على فحص جودة وخبراء تذوّق قبل ما توصلك.</p>
+  <ul class="seals">
+    <li data-in><div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55"/><path d="M60 5a55 55 0 1 1 0 110a55 55 0 1 1 0-110"/></svg><b><small>ISO</small>22000</b></div><h3>سلامة الغذاء</h3><p>شهادة من <bdi>SGS</bdi> لنظام إدارة سلامة الغذاء.</p></li>
+    <li data-in><div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55"/><path d="M60 5a55 55 0 1 1 0 110a55 55 0 1 1 0-110"/></svg><b><small>ISO</small>9001</b></div><h3>إدارة الجودة</h3><p>شهادة من <bdi>SGS</bdi> لنظام إدارة الجودة.</p></li>
+    <li data-in><div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55"/><path d="M60 5a55 55 0 1 1 0 110a55 55 0 1 1 0-110"/></svg><b class="one">1</b></div><h3>الغذاء والدواء</h3><p>شعار المؤسسة العامة للغذاء والدواء، فئة المصانع.</p></li>
+  </ul>
+  <p class="vow" data-in>رسالتنا ننشر الشغف مع كل كاسة قهوة.</p>
+  <ul class="values" data-in aria-label="قيم معروف"><li>الشغف</li><li>الجودة</li><li>الاحترام</li><li>الاهتمام بالزبون</li></ul>
+</section>
 <section class="visit" id="visit">
   <i class="emblem mark" aria-hidden="true"></i>
   <h2 data-in>75 فرع، استكشف الأقرب إلك</h2><p data-in>افتح الخريطة، واختار فرعك، وخذ الاتجاهات.</p>
@@ -158,12 +168,34 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
 </section>
 </main>
 
+<section class="work" id="work" data-light>
+  <div><h2 data-in>اكبر مع معروف</h2><p data-in>للمستثمرين، والمحلات، والشركات، وأي حدا بده يشتغل معنا.</p></div>
+  <ul data-in><li><button data-work="0" aria-haspopup="dialog"><b>افتح فرع امتياز</b><span>شروط الامتياز وطريقة التقديم</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></li><li><button data-work="1" aria-haspopup="dialog"><b>وزّع منتجات معروف</b><span>للشركات برا الأردن</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></li><li><button data-work="2" aria-haspopup="dialog"><b>اطلب لمحلك</b><span>كافيه، مطعم، أو سوبرماركت</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></li><li><button data-work="3" aria-haspopup="dialog"><b>هدايا لشركتك</b><span>لموظفينك وشركائك وزباينك</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></li><li><button data-work="4" aria-haspopup="dialog"><b>اشتغل معنا</b><span>قدّم على وظيفة</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></li></ul>
+</section>
 <section class="nearby" id="nearby" aria-live="polite" hidden><h2></h2><p></p><div class="row"></div><button class="x" aria-label="إغلاق">×</button></section>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sheett">
   <div class="sheetin" id="sheetin"></div>
   <button class="shut" id="shut" aria-label="إغلاق">×</button>
   <div class="turn"><button id="prev">السابق</button><button id="next">التالي</button></div>
+</dialog>
+
+<dialog class="branches biz" id="biz" aria-labelledby="bizt">
+  <div class="brh"><h2 id="bizt">اكبر مع معروف</h2><button class="btn gold" id="bizx">رجوع</button></div>
+  <div class="chips" id="bizc" role="group" aria-label="اختار الموضوع"><button>الامتياز</button><button>التوزيع</button><button>طلبات المحلات</button><button>هدايا الشركات</button><button>التوظيف</button></div>
+  <section><div><h3>كن شريك بعيلة معروف</h3><p>معروف بيدوّر على شركاء عندهم شغف بالقهوة، يفتحوا ويديروا كافيهات معروف.</p>
+    <div class="row"><a class="btn gold" href="https://forms.office.com/pages/responsepage.aspx?id=7ejU7150sUGtkRxIgItJrlc3nA2GbRRDg8JqUjzucKVUNkxZREFYTFk5OVdCMjdIRElCVEFaVlhFVC4u" target="_blank" rel="noopener">قدّم طلبك</a><a class="btn line" href="https://maroufcoffee.com/wp-content/uploads/2025/02/Marouf-Franchise-Booklet.pdf" target="_blank" rel="noopener">كتيّب الامتياز</a></div>
+    <ul class="why"><li><b>اسم بيعرفه الأردن</b>أكبر علامة قهوة بالأردن، ولسا بتكبر.</li><li><b>دليل شغل كامل</b>انكتب بالتعاون مع خبراء عالميين.</li><li><b>تدريب بالأكاديمية</b>تحضير القهوة ومهارات الباريستا.</li><li><b>تصميم بيجذب</b>فروع معمولة على راحة الزبون.</li></ul></div>
+    <div class="faq"><h4>أسئلة بتنسأل كثير</h4><details name="faq"><summary>كيف بقدّم؟</summary><p>بتعبّي طلب الامتياز من زر «قدّم طلبك». كل ما كتبت تفاصيل أكثر، كان أوضح إنك الشريك المناسب.</p></details><details name="faq"><summary>شو بيصير بعد ما أقدّم؟</summary><p>الفريق بيراجع كل طلب. إذا كان مناسب، بيتواصلوا معك على بياناتك وبيرتبوا مكالمة تعارف.</p></details><details name="faq"><summary>لازم يكون عندي خبرة بالمطاعم؟</summary><p>الخبرة مفضّلة، بس مش شرط. في شركاء إجوا من التجزئة والعقارات وريادة الأعمال.</p></details><details name="faq"><summary>قديش لازم يكون معي رأس مال؟</summary><p>بيختلف من سوق لسوق. المهم يكون عندك سيولة تكفي تفتح وتشغّل المشروع بالسوق اللي بدك ياه.</p></details><details name="faq"><summary>بقدر أشتري من موردين محليين؟</summary><p>آه، من موردين معتمدين من معروف. وإذا صعب، الفريق بيساعدك تستورد من مورد معتمد.</p></details></div></section>
+  <section hidden><div><h3>وزّع معروف ببلدك</h3><p>معروف بيوسّع وجوده برا الأردن، وبيرحّب بالشركات المهتمة بالاستيراد والتوزيع.</p>
+    <div class="row"><a class="btn gold" href="https://maroufcoffee.com/for-distribution/" target="_blank" rel="noopener">عبّي طلب التوزيع</a><a class="btn line" href="mailto:export@maroufcoffee.com"><bdi>export@maroufcoffee.com</bdi></a></div></div>
+    <div><h4>شو لازم يكون عندك؟</h4><ul class="need"><li>شركة توزيع قائمة.</li><li>خبرة بالمواد الاستهلاكية وخدمات الطعام.</li><li>تغطية لكل البلد.</li><li>حضور على منصات البيع أونلاين.</li><li>توصيل للبيوت خلال يوم لـ3 أيام.</li></ul></div></section>
+  <section hidden><div><h3>قهوة معروف بمحلك</h3><p>إذا عندك كافيه أو مطعم أو سوبرماركت أو متجر أونلاين، ابعث طلبك وفريق معروف بيجهّزه.</p>
+    <div class="row"><a class="btn gold" href="https://maroufcoffee.com/business-orders/" target="_blank" rel="noopener">ابعث طلبك</a><a class="btn line" href="tel:+962790791111"><bdi>079 079 1111</bdi></a></div></div></section>
+  <section hidden><div><h3>هدية بتترك أثر</h3><p>شوكولاتة معروف لموظفينك وشركائك وزباينك. احكي معنا، وبنجهّز لك عرض سعر.</p>
+    <div class="row"><a class="btn gold" href="tel:+962790791111"><bdi>079 079 1111</bdi></a><a class="btn line" href="mailto:info@maroufcoffee.com"><bdi>info@maroufcoffee.com</bdi></a></div></div></section>
+  <section hidden><div><h3>شغلك بيبلّش من هون</h3><p>عبّي طلب التوظيف على موقع معروف، وحمّل سيرتك الذاتية معه.</p>
+    <div class="row"><a class="btn gold" href="https://maroufcoffee.com/careers/" target="_blank" rel="noopener">قدّم على وظيفة</a></div></div></section>
 </dialog>
 
 <nav class="dock" id="dock" aria-label="تنقل سريع">
@@ -179,16 +211,16 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
     <div class="id"><img src="img/logo-light.png" width="356" height="289" alt="Marouf Coffee"><p>من محل صغير بوسط عمّان سنة 1978.</p></div>
     <nav aria-label="أقسام الموقع"><h3>الموقع</h3><a href="#drinks">مشروباتنا</a><a href="#mood">شو نفسك؟</a><a href="#menu">المنيو</a><a href="#story">حكايتنا</a></nav>
     <nav aria-label="الزيارة والطلب"><h3>زورنا أو اطلب</h3><a href="#branches">فروعنا</a><a href="#order">طلبات</a><a href="#order">تطبيق معروف</a></nav>
-    <nav aria-label="معروف"><h3>معروف</h3><a href="https://maroufcoffee.com/for-business/" target="_blank" rel="noopener">للشركات والامتياز</a><a href="https://maroufcoffee.com/careers/" target="_blank" rel="noopener">التوظيف</a><a href="privacy.html">سياسة الخصوصية</a></nav>
+    <nav aria-label="معروف"><h3>معروف</h3><a href="#work" data-work="0">الامتياز والتوزيع</a><a href="#work" data-work="3">هدايا الشركات</a><a href="#work" data-work="4">التوظيف</a><a href="privacy.html">سياسة الخصوصية</a></nav>
     <nav aria-label="تابعنا"><h3>تابعنا</h3><a href="https://www.instagram.com/maroufcoffeeofficial/" target="_blank" rel="noopener">إنستغرام</a><a href="https://www.facebook.com/MaroufCoffee" target="_blank" rel="noopener">فيسبوك</a><a href="https://www.youtube.com/@MaroufOfficial" target="_blank" rel="noopener">يوتيوب</a><a href="https://twitter.com/maroufcoffee" target="_blank" rel="noopener"><bdi>X</bdi></a><a href="https://www.linkedin.com/company/marouf-for-food-industry-/" target="_blank" rel="noopener">لينكدإن</a></nav>
-    <nav aria-label="التواصل"><h3>احكي معنا</h3><a href="tel:+962790791111"><bdi>079 079 1111</bdi></a><a class="mail" href="mailto:customerservice@maroufcoffee.com"><bdi>customerservice@<wbr>maroufcoffee.com</bdi></a><p>شارع المطار، مجمع جاموس بلازا، عمّان</p></nav>
+    <nav aria-label="التواصل"><h3>احكي معنا</h3><a href="tel:+962790791111"><bdi>079 079 1111</bdi></a><a class="mail" href="mailto:customerservice@maroufcoffee.com"><bdi>customerservice@<wbr>maroufcoffee.com</bdi></a><a href="https://maroufcoffee.com/contact-us/" target="_blank" rel="noopener">ابعث لنا رسالة</a><p>شارع المطار، مجمع جاموس بلازا، عمّان</p></nav>
   </div>
   <button class="btn line langf" data-lang data-long="1" data-ar>English</button>
   <small>نموذج تصميم أولي للعرض، وليس الموقع الرسمي.</small>
 </footer>
 <script>
 // ملف الترجمة بينزل بس للي بيختار English
-if (document.documentElement.lang === 'en') document.write('<script src="en.js?v=42"><\/script>');
+if (document.documentElement.lang === 'en') document.write('<script src="en.js?v=43"><\/script>');
 else { window.EN = false; window.SG = 1; window.T = s => s; document.querySelectorAll('[data-lang]').forEach(b => { b.lang = 'en'; b.setAttribute('aria-label','English'); b.onclick = () => { try { localStorage.setItem('lang','en'); } catch {} const u = new URL(location.href); u.searchParams.set('lang','en'); u.hash = ''; location.replace(u); }; }); }
 </script>
 <!-- الفروع والخريطة: صفحة لحالها، بتفتح بس لما الزبون يكبس على «الفروع» -->
@@ -219,13 +251,13 @@ else { window.EN = false; window.SG = 1; window.T = s => s; document.querySelect
     <li><b>شيكاغو</b><bdi>15022 LaGrange Rd, Orland Park, IL</bdi></li>
     <li><b>بغداد</b><span>فندق بابل روتانا</span><span>بالمز أوف بغداد</span></li></ul></div>
 </dialog>
-<script src="data.js?v=42"></script>
-<script src="site.js?v=42"></script>
-<script src="tale.js?v=42"></script>
-<script src="menu.js?v=42"></script>
-<script src="menu-pics.js?v=42"></script>
-<script src="menu-ui.js?v=42"></script>
-<script src="near.js?v=42"></script>
-<script type="module" src="scene.js?v=42" onerror="document.documentElement.classList.add('nogl')"></script>
+<script src="data.js?v=43"></script>
+<script src="site.js?v=43"></script>
+<script src="tale.js?v=43"></script>
+<script src="menu.js?v=43"></script>
+<script src="menu-pics.js?v=43"></script>
+<script src="menu-ui.js?v=43"></script>
+<script src="near.js?v=43"></script><script src="work.js?v=43"></script>
+<script type="module" src="scene.js?v=43" onerror="document.documentElement.classList.add('nogl')"></script>
 </body>
 </html>
