@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://formsubmit.co; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<title>لوحة التحكم | بن معروف</title><link rel="icon" href="img/icon-64.png" type="image/png"><link rel="apple-touch-icon" href="img/icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css?v=48">
+</head>
+<body>
+<header><i class="emblem"></i><h1>لوحة التحكم</h1><a href="./" target="_blank">الموقع</a></header>
+<nav id="tabs" aria-label="أقسام اللوحة"><button data-tab="items">الأصناف</button><button data-tab="branches">الفروع</button><button data-tab="news">الإعلان</button><button data-tab="mail">الطلبات</button><button data-tab="log">السجل</button></nav>
+<main id="main" tabindex="-1"><p class="muted">لحظة...</p></main>
+<footer id="bar" hidden><p id="count"></p><button class="btn line" id="see">عاين</button><button class="btn gold" id="pub">انشر</button></footer>
+<dialog id="key" aria-labelledby="keyt"><form id="keyf"><h2 id="keyt">مفتاح النشر</h2>
+  <p>المفتاح بيسمح للوحة تنشر على الموقع. بيضل مفتوح بهالصفحة بس، وبيروح لما تسكّرها. خلّي تلفونك يحفظه متل أي كلمة سر.</p>
+  <input class="ghost" name="username" autocomplete="username" value="marouf" readonly tabindex="-1" aria-hidden="true">
+  <label>المفتاح<input id="tok" type="password" autocomplete="current-password" dir="ltr" required></label><p class="bad" id="keye" role="alert"></p>
+  <details><summary>كيف بعمل مفتاح؟ (مرة وحدة)</summary><ol>
+    <li>افتح <a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">صفحة المفاتيح بـ GitHub</a> من حساب صاحب الموقع.</li>
+    <li>بـ <b dir="ltr">Token name</b> اكتب <b dir="ltr">marouf</b>، وبـ <b dir="ltr">Expiration</b> اختار المدة.</li>
+    <li>بـ <b dir="ltr">Repository access</b> اختار <b dir="ltr">Only select repositories</b>، وبعدها <b dir="ltr" id="rn"></b> بس.</li>
+    <li>بـ <b dir="ltr">Permissions</b> ضيف <b dir="ltr">Contents</b>، وخليها <b dir="ltr">Read and write</b>.</li>
+    <li>اكبس <b dir="ltr">Generate token</b>، انسخه، والصقه هون. لا تبعثه لحدا.</li></ol></details>
+  <div class="row"><button class="btn gold">افتح النشر</button><button class="btn line" type="button" data-close>إلغاء</button></div></form></dialog>
+<dialog id="show" aria-label="معاينة الموقع"><div class="row"><b>هيك رح يطلع الموقع</b><button class="btn gold" data-close>رجوع</button></div><iframe id="frame" title="معاينة"></iframe></dialog>
+<dialog id="ask" aria-labelledby="askt"><h2 id="askt"></h2><p id="askp"></p><div class="row"><button class="btn gold" id="asky"></button><button class="btn line" data-close>إلغاء</button></div></dialog>
+<p id="toast" role="status"></p>
+<script src="data.js?v=48"></script><script src="menu.js?v=48"></script><script src="admin.js?v=48"></script>
+</body></html>

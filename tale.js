@@ -41,7 +41,7 @@ const CH = [
     glow:[[86,212,88,34],[241,113,44,40],[291,159,44,41],[241,206,44,41]] },
   { y:2025, img:'hx-special', t:'وقهوة مختصة', p:'أول كافيه لمعروف للقهوة المختصة.',
     d:'L146 250 L128 196 C124 170 296 170 292 196 L274 250 L146 250 L136 220 L284 220 L292 196 C294 176 250 172 234 172 L234 150 L290 62 L130 62 L186 150 L186 172 L234 172 L234 150 L186 150 L160 62 L200 150 L210 62 L220 150 L260 62 L290 62 C330 62 330 116 262 108 L234 150 L234 172 C280 174 296 184 292 196 L274 250 L420 250', drip:[210,176], glow:[[138,222,144,26]] },
-  { y:2026, w:'واليوم', z:1, keep:1, t:'بلّشها الأب، وكمّلها الابن', p:`${count} فرع بالأردن، و437 صنف.`, map:1 },
+  { y:2026, w:'واليوم', z:1, keep:1, t:'بلّشها الأب، وكمّلها الابن', p:`${count} فرع بالأردن، و${MENU.reduce((n,h) => n+h.secs.reduce((a,s) => a+s.items.length,0),0)} صنف.`, map:1 },
 ];
 $('tlist').innerHTML = CH.map((c,i) => `<div class="tch" data-c="${i}"><h2>${c.t}</h2><p>${c.p}</p>${c.map ? '<div class="row"><a class="btn gold" href="#branches">أقرب فرع إلك</a><a class="btn line" href="#menu">شوف المنيو</a></div>' : ''}</div>`).join('');
 const read = document.createElement('i'); read.className = 'read'; read.setAttribute('aria-hidden','true'); document.body.append(read);

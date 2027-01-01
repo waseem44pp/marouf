@@ -389,6 +389,12 @@ const D = {}; `
 لموظفينك وزباينك|For your team and clients
 ابعث رسالة|Send a message
 سؤال أو ملاحظة|A question or a note
+المفضلة|Favourites
+لسا ما حفظت إشي. افتح أي صنف واكبس القلب اللي جنب اسمه، وبتلاقيه هون كل ما تفتح الموقع من نفس الجهاز.|Nothing saved yet. Open any item and tap the heart next to its name, and it will be here each time you open the site on this device.
+ابعث القائمة|Share the list
+انتسخت القائمة|List copied
+ما قدرنا ننسخ القائمة|Could not copy the list
+ورّيها للكاشير، أو ابعثها لصاحبك اللي رايح على معروف.|Show it at the counter, or send it to a friend who is on the way to Marouf.
 كرواسون ورقي وطري.|Flaky outside, soft inside.
 كيك|Cakes
 قطعة كيك مع قهوتك.|A slice to go with your coffee.
@@ -966,6 +972,9 @@ const D = {}; `
 const AR = /[\u0600-\u06ff]/, unit = s => s.replace(' متر',' m').replace(' كم',' km');
 const HR = t => t.replace('بنص الليل','AM').replace('بالليل','AM').replace('الصبح','AM').replace('العصر','PM').replace('المسا','PM');
 const R = [
+  [/^© (\d+) بن معروف$/, m => `© ${m[1]} Marouf Coffee`],
+  [/^(\d+) فرع، استكشف الأقرب إلك$/, m => `${m[1]} branches. Explore the one nearest you`],
+  [/^خصم (\d+)%$/, m => `${m[1]}% off`],
   [/^(كل يوم|السبت للخميس|الجمعة) من (.+) لـ(\d.+)$/, m => `${{ 'كل يوم':'Every day', 'السبت للخميس':'Sat to Thu', 'الجمعة':'Friday' }[m[1]]}, ${HR(m[2])} to ${HR(m[3])}`],
   [/^(\d+) فرع بالأردن، و(\d+) صنف\.$/, m => `${m[1]} branches in Jordan and ${m[2]} items on the menu.`],
   [/^([\d.,]+) (?:غرام)\.$/, m => `${m[1]} g.`], [/^([\d.]+) كيلو\.$/, m => `${m[1]} kg.`], [/^(\d+) مل\.$/, m => `${m[1]} ml.`], [/^(\d+) كبسولات\.$/, m => `${m[1]} capsules.`],
@@ -974,6 +983,7 @@ const R = [
   [/^شوف (فروع .+) \((\d+)\)$/, m => `See the ${tr(m[1]).toLowerCase()} (${m[2]})`], [/^(.+) \((\d+)\)$/, m => `${tr(m[1])} (${m[2]})`],
   [/^شغّل فيديو (.+)$/, m => `Play video: ${tr(m[1])}`], [/^فرع (.+)$/, m => `${tr(m[1])} branch`], [/^(.+) من معروف$/, m => `${tr(m[1])} by Marouf`],
 ];
+if (window.LIVETR) Object.assign(D, LIVETR); // كلام انضاف من لوحة التحكم
 const look = s => { if (D[s]) return D[s]; for (const [r,f] of R) { const m = r.exec(s); if (m) return f(m); }
   const bits = s.split(/(?<=\.) /); if (bits.length > 1 && bits.every(b => D[b] || R.some(([r]) => r.test(b)))) return bits.map(look).join(' ');
   const c = s.split('، '); if (c.length > 1) { for (let i = c.length-1; i > 0; i--) { const a = c.slice(0,i).join('، '), b = c.slice(i).join('، '); if (D[a] && D[b]) return `${D[a]}, ${D[b]}`; } } return null; };

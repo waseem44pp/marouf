@@ -6,9 +6,10 @@ const BR = { c:'فروع الكافيه', b:'فروع البن', k:'فروع ا�
 const ICON = { cafe:'M11 17h23l-3 24H14zM9 17h27M12 17l2-6h17l2 6M12.600 27h20', coffee:'M34 10c8 8 4 21-6 26S9 40 8 32 14 15 22 10s9-3 12 0zM35 11c-4 9-12 7-14 14S15 35 10 37', bakery:'M5 33c1-14 9-21 19-21s18 7 19 21c-5 2-9 0-10-4-3 3-15 3-18 0-1 4-5 6-10 4zM15 29c-1-6 1-12 4-16M33 29c1-6-1-12-4-16', choco:'M11 7h26v34H11zM11 18.300h26M11 29.600h26M24 7v34', healthy:'M6 25h36c0 9-7 16-18 16S6 34 6 25zM13 25c-2-7 3-12 9-10M22 25c0-10 6-15 14-15 1 7-2 12-6 15' };
 const icon = id => `<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="${ICON[id]}"/></svg>`;
 const esc = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const url = f => `img/menu/${f}.webp?v=8`;
+const mine = f => ((LIVE.t || {})[f] || {}).ph || (f.startsWith('n-') ? f : ''), own = f => /^n-[a-z0-9]+$/.test(mine(f)); // صنف انضاف من لوحة التحكم
+const url = f => own(f) ? (LIVE.pics || {})[mine(f)] || `img/live/${mine(f)}.jpg` : `img/menu/${f}.webp?v=8`;
 const jd = p => (p % 1 ? p.toFixed(2) : String(p));
-const all = [];
+const all = []; (LIVE.add || []).forEach(a => { PICS[a.id] = [0,50,50,25,50,50]; });
 // الاسم الإنجليزي كما هو بتطبيق معروف، مع ترتيب الاختصارات
 const tidy = e => e.replace(/Star Mix\s*-\s*/,'Star Mix ').replace(/ [—-]+ ?(?=\d)/,', ').replace(/ (\d+) TB$/,', $1 tea bags').replace('Caps.','capsules').replace('-Espresso Capsules',' Espresso Capsules').replace(/^American$/,'American Coffee');
 const NM = it => EN ? it.en : it.ar;
@@ -20,7 +21,7 @@ const where = h => { const l = at(h.br); return !l.length ? 'اسأل عن أق�
 // مسرح واحد لكل الأصناف: نفس الخلفية والإضاءة والظل والانعكاس. البخار للساخن، والضباب البارد للمثلّج.
 const HOT = { hot:1, sig:1, choc:1, trad:1, tea:1, pizza:.6, manq:.6, calz:.6, mini:.5, past:.5, crois:.5, sour:.5, plates:.6 };
 // طبقتين: الصورة الواضحة، وتحتها نسختها المصغّرة (ملف كل قسم 2 لـ8 كيلوبايت)، فما في بطاقة فاضية أبدًا
-const at0 = id => { const n = PICS[id][0], s = PICS[id][6], r = ROWS[s]; return `--u:url(${new URL(url(id), location.href)});--m:url(${new URL(url(`t-${s}`), location.href)});--th:${r*100}%;--t:${n%6*20}% ${r > 1 ? (Math.floor(n/6)/(r-1)*100).toFixed(3) : 0}%`; };
+const at0 = id => { if (own(id)) return `--u:url(${new URL(url(id), location.href)});--m:none;--th:100%;--t:0 0`; const n = PICS[id][0], s = PICS[id][6], r = ROWS[s]; return `--u:url(${new URL(url(id), location.href)});--m:url(${new URL(url(`t-${s}`), location.href)});--th:${r*100}%;--t:${n%6*20}% ${r > 1 ? (Math.floor(n/6)/(r-1)*100).toFixed(3) : 0}%`; };
 const pic = id => `<span class="ph" style="${at0(id)}"></span>`;
 // الصورة الأصلية على أبيض، بدون قص. بتندمج مع البطاقة بـ multiply، فما إلها أطراف.
 const actor = it => `<span class="actor"><span class="spin"><span class="ph" style="${at0(it.img)}"></span><span class="glint"></span></span></span>`;
@@ -53,7 +54,7 @@ const breathe = (c,on) => { if (!c || calmly) return; if (on) { if (!puff.src) p
 const sizes = it => `<ul class="szs" aria-label="الأحجام">${it.sz.map(([,p],i) => `<li><span>${i ? 'كبير' : 'صغير'}</span><b>${jd(p)} <i>د.أ</i></b></li>`).join('')}</ul>`;
 const price = it => `<span class="price">${it.sz ? '<small>من</small> ' : ''}<b>${jd(it.p)}</b> د.أ${it.old ? ` <s>${jd(it.old)}</s>` : ''}</span>`;
 const have = new Set(); // الصور اللي نزلت: بطاقتها بتطلع واضحة من أول لحظة
-const card = (it,i,wide) => `<li class="${wide ? 'wide' : ''}${have.has(it.img) ? ' load' : ''}" data-i="${it.img}" style="--i:${i%4}"><button class="it" data-key="${it.key}" aria-haspopup="dialog"><span class="pane">${stage(it)}${it.tag ? `<em>عرض ${it.tag}</em>` : it.old ? '<em>خصم 40%</em>' : ''}</span><span class="nm">${esc(NM(it))}</span><span class="ds">${esc(it.d)}</span>${price(it)}<span class="br">${where(it.h)}</span></button></li>`;
+const card = (it,i,wide) => `<li class="${wide ? 'wide' : ''}${have.has(it.img) ? ' load' : ''}" data-i="${it.img}" style="--i:${i%4}"><button class="it" data-key="${it.key}" aria-haspopup="dialog"><span class="pane">${stage(it)}${it.tag ? `<em>عرض ${it.tag}</em>` : it.old ? `<em>خصم ${Math.round((1-it.p/it.old)*100)}%</em>` : ''}</span><span class="nm">${esc(NM(it))}</span><span class="ds">${esc(it.d)}</span>${price(it)}<span class="br">${where(it.h)}</span></button></li>`;
 
 const live = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('live', e.isIntersecting); if (e.isIntersecting) e.target.classList.add('seen'); breathe(e.target.querySelector('.vap'), e.isIntersecting); }), { rootMargin:'0px 0px -4% 0px' });
 // ولا صورة بتنزل قبل كبسة الزبون. fetchPic بيبلّش من لحظة ما إصبعه يلمس الزر، وready بيستنى أول 6 قبل ما يبينوا.
@@ -158,6 +159,19 @@ const droid = /Android/.test(navigator.userAgent);
 const APP = droid ? 'https://play.google.com/store/apps/details?id=tech.evokey.marouf' : 'https://apps.apple.com/jo/app/marouf/id6446931832';
 const buy = h => `<h4>اطلبه من</h4><div class="buy">${[TAL[h.id] && ['tal',TAL[h.id],'طلبات'],['mar',APP,'تطبيق معروف']].filter(Boolean).map(([c,u,t]) => `<a class="${c}" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`;
 
+// المفضلة: أصناف بيحفظها الزبون على جهازه. مش سلة وما فيها طلب (الموقع للتصفح بس).
+let favs = []; try { favs = JSON.parse(localStorage.getItem('fav') || '[]').filter(k => all.some(i => i.key === k)); } catch {}
+const favPage = $('fav'), favSave = () => { try { localStorage.setItem('fav', JSON.stringify(favs)); } catch {} paintFav(); };
+const paintFav = () => { const l = favs.map(k => all.find(i => i.key === k)); $('favc').textContent = l.length ? (EN ? `${l.length} saved` : `عندك ${l.length}`) : EN ? 'Save what you like' : 'احفظ اللي بيعجبك';
+  $('favn').hidden = !!l.length; $('favrow').hidden = !l.length; if (!favPage.open) return; $('favl').innerHTML = l.map((it,i) => card(it,i)).join(''); [...$('favl').children].forEach(e => { live.observe(e); soon.observe(e); }); want(l); };
+const openFav = () => { favPage.showModal(); favPage.scrollTop = 0; paintFav(); try { history.pushState({ fav:1 }, ''); } catch {} };
+document.addEventListener('click', e => { const b = e.target.closest('[data-fav]'); if (!b) return; const k = b.dataset.fav, on = !favs.includes(k); favs = on ? [k,...favs] : favs.filter(x => x !== k); favSave(); b.setAttribute('aria-pressed', on); b.classList.remove('beat'); void b.offsetWidth; if (on) b.classList.add('beat'); });
+$('favo').onclick = () => setTimeout(openFav, 0); $('favx').onclick = () => favPage.close();
+$('favl').onclick = e => { const b = e.target.closest('[data-key]'); if (b) open(b.dataset.key, favs.map(k => all.find(i => i.key === k))); };
+$('favs').onclick = async e => { const b = e.currentTarget, text = favs.map(k => all.find(i => i.key === k)).map(i => `${NM(i)}: ${jd(i.p)}${EN ? ' JD' : ' د.أ'}`).join('\n'), title = EN ? 'My Marouf favourites' : 'مفضلتي من معروف';
+  try { if (navigator.share) return await navigator.share({ title, text:`${title}\n${text}` }); await navigator.clipboard.writeText(`${title}\n${text}`); b.textContent = 'انتسخت القائمة'; } catch (x) { if (x && x.name === 'AbortError') return; b.textContent = 'ما قدرنا ننسخ القائمة'; } setTimeout(() => { b.textContent = 'ابعث القائمة'; }, 2200); };
+favPage.addEventListener('close', () => { if (history.state && history.state.fav) history.back(); });
+
 // صفحة الصنف
 const dlg = $('sheet'); let cur = null, run = [];
 const open = (key,from,dir=0) => {
@@ -165,7 +179,7 @@ const open = (key,from,dir=0) => {
   const l = at(it.h.br);
   const places = l.length ? `<p class="note">${l.length === 1 ? 'متوفر بفرع الشوكولاتة.' : `متوفر بـ${BR[it.h.br]}.`} اضغط اسم الفرع وشوفه على الخريطة.</p><ul class="brs">${l.map((b,j) => `<li><button data-b="${b.i}"${b.d < 150 && !j ? ' class="closest"' : ''}>${b.n}${b.d < 150 ? ` <small>${distText(b.d)}</small>` : ''}</button></li>`).join('')}</ul>` : '<p class="note">اتصل واسأل عن أقرب فرع بيقدّم أصناف هيلثي: <a href="tel:+962790791111"><bdi>079 079 1111</bdi></a></p>';
   const old = dir && !calmly && $('sheetin').querySelector('.actor');
-  $('sheetin').innerHTML = `<div class="big">${stage(it)}</div><div class="info"><p class="crumb">${it.h.ar}، ${it.s.ar}</p><h3 id="sheett">${esc(NM(it))}</h3>${EN ? `<p class="en" lang="ar" dir="rtl" data-ar>${esc(it.ar)}</p>` : `<p class="en" lang="en" dir="ltr">${esc(it.en)}</p>`}${it.sz ? sizes(it) : price(it)}<p>${esc(it.d)}</p>${it.tag ? '<p class="deal">عليه عرض 1+1 بتطبيق معروف.</p>' : ''}${buy(it.h)}<button class="send" data-send>ابعث هالصنف لصاحبك</button><h4>الفروع</h4>${places}</div>`;
+  $('sheetin').innerHTML = `<div class="big">${stage(it)}</div><div class="info"><p class="crumb">${it.h.ar}، ${it.s.ar}</p><div class="ttl"><h3 id="sheett">${esc(NM(it))}</h3><button class="fav" data-fav="${it.key}" aria-pressed="${favs.includes(it.key)}" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15 12 20 12 20z"/></svg></button></div>${EN ? `<p class="en" lang="ar" dir="rtl" data-ar>${esc(it.ar)}</p>` : `<p class="en" lang="en" dir="ltr">${esc(it.en)}</p>`}${it.sz ? sizes(it) : price(it)}<p>${esc(it.d)}</p>${it.tag ? '<p class="deal">عليه عرض 1+1 بتطبيق معروف.</p>' : ''}${buy(it.h)}<button class="send" data-send>ابعث هالصنف لصاحبك</button><h4>الفروع</h4>${places}</div>`;
   dlg.classList.remove('in'); if (!dlg.open) { dlg.showModal(); try { history.pushState({ sheet:1 }, ''); } catch {} } $('sheetin').scrollTop = 0; void dlg.offsetWidth; dlg.classList.add('in');
   const big = $('sheetin').querySelector('.big'); big.style.setProperty('--from', dir ? `${-dir*SG*70}%` : '0%'); big.classList.toggle('swap', !!dir); breathe(big.querySelector('.vap'), true);
   if (old) { old.classList.add('gone'); old.style.setProperty('--to', `${dir*SG*70}%`); big.append(old); old.addEventListener('animationend', e => { if (e.target === old) old.remove(); }); }
@@ -185,7 +199,8 @@ dlg.addEventListener('click', e => {
 dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(SG); if (e.key === 'ArrowRight') step(-SG); });
 // زر الرجوع بالتلفون بيسكّر صفحة الصنف، مش الموقع
 dlg.addEventListener('close', () => { breathe($('sheetin').querySelector('.vap'), false); if (history.state && history.state.sheet) history.back(); });
-addEventListener('popstate', () => { if (dlg.open) dlg.close(); });
+addEventListener('popstate', () => { if (dlg.open) dlg.close(); else if (favPage.open && !(history.state && history.state.fav)) favPage.close(); });
+paintFav();
 // رابط لكل صنف: ‎#i=hot-3-0
 const send = async b => {
   const url = `${location.href.split('#')[0]}#i=${cur.key}`, text = EN ? `${cur.en} at Marouf, ${jd(cur.p)} JD` : `${cur.ar} من معروف، ${jd(cur.p)} د.أ`;

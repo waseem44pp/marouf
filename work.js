@@ -1,8 +1,9 @@
 // «اكبر مع معروف»: الامتياز والتوزيع وطلبات المحلات والهدايا والتوظيف والرسائل. بتفتح من أي زر عليه data-work، والنماذج مرسومة من FORMS.
 {
-// SEND: رابط خدمة بتستقبل الطلبات (POST فيه ملفات، مثل Formspree أو Web3Forms). فاضي = الطلب بيفتح مكتوب ببرنامج الإيميل والزبون بيبعثه.
-// KEY: مفتاح الخدمة إذا بدها. TO: الإيميل اللي بيوصله كل نوع.
-const SEND = '', KEY = '', TO = { franchise:'export@maroufcoffee.com', distribution:'export@maroufcoffee.com', all:'info@maroufcoffee.com' };
+// الإيميلات بتنحط من لوحة التحكم (LIVE.mail). إذا موجودة: الطلب بينبعت مباشرة عن طريق FormSubmit. إذا لأ: بيفتح مكتوب ببرنامج الإيميل.
+// FormSubmit: أول طلب لأي إيميل جديد بيوصله رسالة تفعيل، ولازم صاحب الإيميل يكبسها مرة وحدة. طلب فيه ملف بينبعت كنموذج عادي وبيرجع لـ ?sent=1.
+const TO = { franchise:'export@maroufcoffee.com', distribution:'export@maroufcoffee.com', all:'info@maroufcoffee.com' }, okMail = x => /^[^\s@/?#]+@[^\s@/?#]+\.[a-z]{2,}$/i.test(x || '');
+const mailFor = f => { const m = LIVE.mail || {}, x = f === 'jobs' ? m.jobs : f === 'franchise' || f === 'distribution' ? m.biz : ''; return okMail(x) ? x : okMail(m.all) ? m.all : ''; };
 const page = document.getElementById('biz'), tabs = [...document.querySelectorAll('#bizc button')], parts = [...page.querySelectorAll(':scope > section')];
 // [المفتاح، السؤال، النوع، اختياري؟، الخيارات أو المثال]
 const name = ['name','الاسم الكامل','text',0,'','name'], phone = ['phone','رقم التلفون','tel',0,'','tel'], mail = ['email','الإيميل','email',0,'','email'], firm = ['company','اسم الشركة','text',1,'','organization'];
@@ -20,7 +21,7 @@ const field = (f,[k,t,type,opt,list,auto]) => { const id = `f-${f}-${k}`, a = `i
 const wrong = e => { const v = (e.value||'').trim(); if (!v) return e.required ? 'هاي الخانة لازمة.' : ''; if (e.type === 'email' && !/^\S+@\S+\.\S{2,}$/.test(v)) return 'اكتب الإيميل كامل، مثل name@mail.com'; if (e.type === 'tel' && v.replace(/\D/g,'').length < 8) return 'الرقم ناقص.'; if (e.type === 'number' && !(+v > 0)) return 'اكتب رقم أكبر من صفر.'; if (e.type === 'file' && e.files[0].size > 5e6) return 'الملف أكبر من 5 ميغابايت.'; return ''; };
 const check = e => { const m = wrong(e); e.setAttribute('aria-invalid', !!m); document.getElementById(`${e.id}-e`).textContent = m; return !m; };
 page.querySelectorAll('form').forEach(form => {
-  const f = form.dataset.form, [title, all] = FORMS[f], to = TO[f] || TO.all, list = all.filter(x => SEND || x[2] !== 'file'), cv = all.length > list.length;
+  const f = form.dataset.form, [title, all] = FORMS[f], SEND = mailFor(f), to = TO[f] || TO.all, list = all.filter(x => SEND || x[2] !== 'file'), cv = all.length > list.length;
   form.innerHTML = list.map(x => field(f,x)).join('') + `${cv ? '<p class="full fnote">لما يفتح الإيميل، أرفق سيرتك الذاتية قبل ما تبعثه.</p>' : ''}<button class="btn gold full">${SEND ? 'ابعث الطلب' : 'كمّل وابعث بالإيميل'}</button><p class="full fnote">معلوماتك بتروح لفريق معروف بس. <a href="privacy.html">سياسة الخصوصية</a></p>`;
   const done = document.createElement('div'); done.className = 'fdone'; done.hidden = true; done.tabIndex = -1; form.after(done);
   const boxes = () => [...form.querySelectorAll('input,select,textarea')];
@@ -32,8 +33,11 @@ page.querySelectorAll('form').forEach(form => {
     e.preventDefault(); const bad = boxes().filter(x => !check(x)); if (bad.length) { bad[0].focus(); return; }
     const who = form.elements.name.value.trim(), subject = `${title}: ${who}`, text = list.filter(x => x[2] !== 'file' && form.elements[x[0]].value.trim()).map(x => `${x[1]}: ${form.elements[x[0]].value.trim()}`).join('\n');
     if (!SEND) { location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`; finish('ضايل خطوة: ابعث الإيميل', 'فتحنا لك الإيميل والطلب مكتوب فيه. إذا ما فتح، انسخ الطلب وابعثه على:', `${subject}\n\n${text}`); return; }
-    const b = form.querySelector('.btn'), data = new FormData(form); data.append('subject', subject); data.append('form', title); if (KEY) data.append('access_key', KEY); b.disabled = true; b.textContent = 'عم نبعث...'; form.querySelector('.fbad')?.remove();
-    try { const r = await fetch(SEND, { method:'POST', body:data, headers:{ Accept:'application/json' } }); if (!r.ok) throw 0; form.reset(); finish('وصلنا طلبك', 'شكرًا إلك. فريق معروف بيراجعه وبيتواصل معك.'); }
+    const b = form.querySelector('.btn'), file = form.querySelector('[type=file]'); form.querySelector('.fbad')?.remove(); b.disabled = true; b.textContent = 'عم نبعث...';
+    if (file) { file.name = 'attachment'; const back = new URL(location.href); back.hash = ''; back.searchParams.set('sent','1'); form.action = `https://formsubmit.co/${SEND}`; form.method = 'POST'; form.enctype = 'multipart/form-data';
+      Object.entries({ _subject:subject, _next:back.href, _template:'table' }).forEach(([k,v]) => { let x = form.querySelector(`[name="${k}"]`); if (!x) { x = document.createElement('input'); x.type = 'hidden'; x.name = k; form.append(x); } x.value = v; }); form.submit(); return; }
+    try { const r = await fetch(`https://formsubmit.co/ajax/${SEND}`, { method:'POST', headers:{ 'Content-Type':'application/json', Accept:'application/json' }, body:JSON.stringify({ ...Object.fromEntries(list.filter(x => form.elements[x[0]].value.trim()).map(x => [x[1], form.elements[x[0]].value.trim()])), email:form.elements.email.value.trim(), _subject:subject, _template:'table' }) });
+      const d = await r.json(); if (!r.ok || String(d.success) !== 'true') throw 0; form.reset(); finish('وصلنا طلبك', 'شكرًا إلك. فريق معروف بيراجعه وبيتواصل معك.'); }
     catch { b.insertAdjacentHTML('afterend','<p class="full ferr fbad" role="alert">ما انبعث الطلب. تأكد من النت وجرّب كمان مرة، أو احكي معنا على 079 079 1111.</p>'); }
     b.disabled = false; b.textContent = 'ابعث الطلب';
   });
@@ -46,6 +50,8 @@ const show = n => { tabs.forEach((b,i) => b.setAttribute('aria-pressed', i === n
 tabs.forEach((b,i) => { b.onclick = () => show(i); });
 document.addEventListener('click', e => { const a = e.target.closest('[data-work]'); if (!a) return; e.preventDefault(); page.showModal(); show(+a.dataset.work); try { history.pushState({ biz:1 }, ''); } catch {} });
 document.getElementById('bizx').onclick = () => page.close();
+// رجع من إرسال طلب التوظيف
+if (new URLSearchParams(location.search).has('sent')) { const u = new URL(location.href); u.searchParams.delete('sent'); try { history.replaceState(null, '', u); } catch {} page.showModal(); show(4); const d = parts[4].querySelector('.fdone'); d.innerHTML = '<h4>وصلنا طلبك</h4><p>شكرًا إلك. فريق معروف بيراجعه وبيتواصل معك.</p>'; parts[4].querySelector('form').hidden = true; d.hidden = false; }
 page.addEventListener('close', () => { if (history.state && history.state.biz) history.back(); });
 addEventListener('popstate', () => { if (page.open) page.close(); });
 }
@@ -74,8 +80,8 @@ document.getElementById('navx').onclick = closeNav;
 nav.addEventListener('cancel', e => { e.preventDefault(); closeNav(); });
 nav.addEventListener('close', () => { nav.classList.remove('in','off','full'); nav.querySelectorAll('.go').forEach(a => a.classList.remove('go')); if (history.state && history.state.nav) history.back(); });
 addEventListener('popstate', closeNav);
-nav.addEventListener('click', e => { const a = e.target.closest('a[href^="#"],[data-work],[data-menu]'); if (!a || busy) return; a.classList.add('go'); try { history.replaceState(null, ''); } catch {}
-  if (a.dataset.work || a.hash === '#branches') { setTimeout(() => { run++; nav.close(); }, 650); return; } // هدول شاشات بتطلع فوق، فهاي بتتسكّر من تحتها
+nav.addEventListener('click', e => { const a = e.target.closest('a[href^="#"],[data-work],[data-menu],[data-favo]'); if (!a || busy) return; a.classList.add('go'); try { history.replaceState(null, ''); } catch {}
+  if (a.dataset.work || a.hash === '#branches' || 'favo' in a.dataset) { setTimeout(() => { run++; nav.close(); }, 650); return; } // هدول شاشات بتطلع فوق، فهاي بتتسكّر من تحتها
   e.preventDefault(); e.stopPropagation();
   setTimeout(() => { if (a.dataset.menu) { document.getElementById('menu').scrollIntoView({ behavior:'instant' }); $i('#index .ih')[MENU.findIndex(h => h.id === a.dataset.menu)].click(); } else document.querySelector(a.hash).scrollIntoView({ behavior:'instant' }); requestAnimationFrame(closeNav); }, still ? 0 : 160); });
 }
