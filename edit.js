@@ -4,7 +4,7 @@
 //   t    كلام وصور  {"3-0":{ar,en,d,den,ph}}   ph = رقم صورة جديدة بـ img/live/
 //   off  أصناف مخفية ["3-1"]    nt أصناف انشال عنها العرض ["3-2"]
 //   add  أصناف جديدة [{id:"n-...",s:القسم,ar,en,p,p2,d,den}]
-//   br   فروع       {off:["الاسم@خط العرض"], h:{"الاسم@خط العرض":"7-1"}, add:[{n,en,k,lat,lng,h}]}
+//   br   فروع       {off:["الاسم@العرض,الطول"], h:{"الاسم@العرض,الطول":"7-1"}, add:[{n,en,k,lat,lng,h}]}
 //   news إعلان      {ar,en,to:"2027-02-01"}    mail إيميلات الطلبات {all,biz,jobs}
 {
 let L = window.LIVE || {};
@@ -26,7 +26,7 @@ MENU.forEach(h => { h.secs.forEach(s => {
     if (nt.has(i[0])) i[7] = '';
   });
 }); h.secs = h.secs.filter(s => s.items.length); });
-const B = L.br || {}, was = MAP.branches.length, at = n => MAP.branches.findIndex(b => `${b[0]}@${b[2]}` === n), okH = v => /^(\d{1,2}-\d{1,2}(;5:\d{1,2}-\d{1,2})?)?$/.test(v);
+const B = L.br || {}, was = MAP.branches.length, at = n => MAP.branches.findIndex(b => `${b[0]}@${b[2]},${b[3]}` === n), okH = v => /^(\d{1,2}(\.5)?-\d{1,2}(\.5)?(;5:\d{1,2}(\.5)?-\d{1,2}(\.5)?)?(;x[0-6])?)?$/.test(v);
 Object.entries(B.h || {}).forEach(([n,v]) => { const i = at(n); if (i >= 0 && okH(v)) MAP.hours[i] = v; });
 (B.off || []).forEach(n => { const i = at(n); if (i >= 0) { MAP.branches.splice(i,1); MAP.hours.splice(i,1); } });
 (B.add || []).forEach(b => { if (!(Math.abs(b.lat-31.3) < 2.2 && Math.abs(b.lng-37) < 2.4) || !txt(b.n)) return; MAP.branches.push([txt(b.n), String(b.k).replace(/[^cbks]/g,'') || 'c', b.lat, b.lng]); MAP.hours.push(okH(b.h || '') ? b.h || '' : ''); tr(b.n, b.en); });

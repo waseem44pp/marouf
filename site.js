@@ -56,9 +56,11 @@ const go = to => {
 // on phones the branch sits above its card, not behind it
 const over = (s, W) => [s.p[0], s.p[1] + (map.clientWidth && map.clientWidth < 600 ? W*map.clientHeight/map.clientWidth*.3 : 0), W];
 // ساعات الدوام: من MAP.hours، بالكلام
-const clock = h => { h %= 24; return `${h%12 || 12} ${h === 0 ? 'بنص الليل' : h < 5 ? 'بالليل' : h < 12 ? 'الصبح' : h < 17 ? 'العصر' : 'المسا'}`; };
-const span = t => { const [a,b] = t.split('-').map(Number); return `من ${clock(a)} لـ${clock(b)}`; };
-const hours = i => { const h = M.hours[i]; if (!h) return '<p class="hr">الدوام: <a href="tel:+962790791111">اتصل وتأكد</a></p>'; const [d,f] = h.split(';'); return `<p class="hr">${f ? 'السبت للخميس' : 'كل يوم'} ${span(d)}</p>${f ? `<p class="hr">الجمعة ${span(f.slice(2))}</p>` : ''}`; };
+const clock = t => { t %= 24; const h = Math.floor(t); return `${h%12 || 12}${t%1 ? ':30' : ''} ${h === 0 ? 'بنص الليل' : h < 5 ? 'بالليل' : h < 12 ? 'الصبح' : h < 17 ? 'العصر' : 'المسا'}`; };
+// "7-1" كل يوم، "7.5-16.5" نص ساعة، "0-24" 24 ساعة، ";5:14-23" الجمعة غير، ";x2" مسكّر الثلاثاء (0 الأحد)
+const WEEK = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const span = t => { const [a,b] = t.split('-').map(Number); return a === b%24 ? '24 ساعة' : `من ${clock(a)} لـ${clock(b)}`; };
+const hours = i => { const h = M.hours[i]; if (!h) return '<p class="hr">الدوام: <a href="tel:+962790791111">اتصل وتأكد</a></p>'; const [d,...x] = h.split(';'), f = x.find(t => t.startsWith('5:')), c = x.find(t => t[0] === 'x'); return `<p class="hr">${f ? 'السبت للخميس' : c ? `كل يوم ما عدا ${WEEK[c[1]]}` : 'كل يوم'} ${span(d)}</p>${f ? `<p class="hr">الجمعة ${span(f.slice(2))}</p>` : ''}${c && f ? `<p class="hr">مسكّر يوم ${WEEK[c[1]]}</p>` : ''}`; };
 const pick = (i, move=true) => {
   const s = spots[i]; pins.forEach((p,j) => p.classList.toggle('on', j===i)); all('#list button').forEach(b => b.setAttribute('aria-current', +b.dataset.i===i));
 $('card').hidden = false; $('card').innerHTML = `<button class="shut" aria-label="إغلاق">×</button><h3>${s.n}</h3><p>${s.type}</p>${hours(i)}<a class="btn dark" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}">افتح الاتجاهات</a>`;

@@ -214,7 +214,7 @@ const D = {}; `
 صينية جلد بغطاء أكريليك لضيافة العيد.|A leather tray with an acrylic cover for Eid.
 الدوام:|Hours:
 اتصل وتأكد|Call to check
-ساعات الدوام من خرائط جوجل بتاريخ 31 كانون الأول 2026، وبتختلف برمضان والأعياد.|Opening hours are from Google Maps on 31 December 2026, and change in Ramadan and on holidays.
+ساعات الدوام من موقع معروف الرسمي، و11 فرع جديد من خرائط جوجل، بتاريخ 1 كانون الثاني 2027. بتختلف برمضان والأعياد.|Opening hours are from Marouf’s official website, and from Google Maps for 11 newer branches, on 1 January 2027. They change in Ramadan and on holidays.
 للشركات والامتياز|Business & Franchise
 التوظيف|Careers
 سياسة الخصوصية|Privacy Policy
@@ -971,7 +971,11 @@ const D = {}; `
 `.trim().split('\n').forEach(l => { const i = l.indexOf('|'); D[l.slice(0,i)] = l.slice(i+1); });
 const AR = /[\u0600-\u06ff]/, unit = s => s.replace(' متر',' m').replace(' كم',' km');
 const HR = t => t.replace('بنص الليل','AM').replace('بالليل','AM').replace('الصبح','AM').replace('العصر','PM').replace('المسا','PM');
+const DAY = { 'الأحد':'Sunday','الاثنين':'Monday','الثلاثاء':'Tuesday','الأربعاء':'Wednesday','الخميس':'Thursday','الجمعة':'Friday','السبت':'Saturday' };
 const R = [
+  [/^(كل يوم|السبت للخميس|الجمعة) 24 ساعة$/, m => `${{ 'كل يوم':'Every day', 'السبت للخميس':'Sat to Thu', 'الجمعة':'Friday' }[m[1]]}, open 24 hours`],
+  [/^كل يوم ما عدا (\S+) (?:من (.+) لـ(\d.+)|24 ساعة)$/, m => `Every day except ${DAY[m[1]]}, ${m[2] ? `${HR(m[2])} to ${HR(m[3])}` : 'open 24 hours'}`],
+  [/^مسكّر يوم (.+)$/, m => `Closed on ${DAY[m[1]]}`],
   [/^© (\d+) بن معروف$/, m => `© ${m[1]} Marouf Coffee`],
   [/^(\d+) فرع، استكشف الأقرب إلك$/, m => `${m[1]} branches. Explore the one nearest you`],
   [/^خصم (\d+)%$/, m => `${m[1]}% off`],
