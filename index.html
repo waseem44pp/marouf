@@ -24,10 +24,10 @@ document.addEventListener('error', e => { const i = e.target; if (i.tagName !== 
 document.addEventListener('load', e => { if (e.target.tagName === 'IMG') e.target.classList.remove('oops'); }, true);
 addEventListener('online', () => document.querySelectorAll('img.oops').forEach(again)); }
 </script>
-<link rel="stylesheet" href="site.css?v=48">
+<link rel="stylesheet" href="site.css?v=49">
 <script>
 // إذا نزل تعديل جديد على الموقع والمتصفح لسا ماسك النسخة القديمة، بنجيب الجديدة لحالنا
-{ const V = '48', look = async () => { try { const v = (await (await fetch('v.txt?' + Date.now(), { cache:'no-store' })).text()).trim(); if (!/^\d+$/.test(v) || V === '0' || +v <= +V || sessionStorage.getItem('v') === v) return; sessionStorage.setItem('v', v); await fetch(location.href.split('#')[0], { cache:'reload' }); if (scrollY < innerHeight || document.hidden) location.reload(); } catch {} };
+{ const V = '49', look = async () => { try { const v = (await (await fetch('v.txt?' + Date.now(), { cache:'no-store' })).text()).trim(); if (!/^\d+$/.test(v) || V === '0' || +v <= +V || sessionStorage.getItem('v') === v) return; sessionStorage.setItem('v', v); await fetch(location.href.split('#')[0], { cache:'reload' }); if (scrollY < innerHeight || document.hidden) location.reload(); } catch {} };
 addEventListener('load', look); document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); }); }
 </script>
 </head>
@@ -230,7 +230,7 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
 </footer>
 <script>
 // ملف الترجمة بينزل بس للي بيختار English
-if (document.documentElement.lang === 'en') document.write('<script src="en.js?v=48"><\/script>');
+if (document.documentElement.lang === 'en') document.write('<script src="en.js?v=49"><\/script>');
 else { window.EN = false; window.SG = 1; window.T = s => s; document.querySelectorAll('[data-lang]').forEach(b => { b.lang = 'en'; b.setAttribute('aria-label','English'); b.onclick = () => { try { localStorage.setItem('lang','en'); } catch {} const u = new URL(location.href); u.searchParams.set('lang','en'); u.hash = ''; location.replace(u); }; }); }
 </script>
 <!-- الفروع والخريطة: صفحة لحالها، بتفتح بس لما الزبون يكبس على «الفروع» -->
@@ -261,15 +261,15 @@ else { window.EN = false; window.SG = 1; window.T = s => s; document.querySelect
     <li><b>شيكاغو</b><bdi>15022 LaGrange Rd, Orland Park, IL</bdi></li>
     <li><b>بغداد</b><span>فندق بابل روتانا</span><span>بالمز أوف بغداد</span></li></ul></div>
 </dialog>
-<script src="data.js?v=48"></script>
-<script src="menu.js?v=48"></script>
+<script src="data.js?v=49"></script>
+<script src="menu.js?v=49"></script>
 <script>document.write('<script src="live.js?t='+(Date.now()/6e4|0)+'"><\/script>')</script>
-<script src="edit.js?v=48"></script>
-<script src="site.js?v=48"></script>
-<script src="tale.js?v=48"></script>
-<script src="menu-pics.js?v=48"></script>
-<script src="menu-ui.js?v=48"></script>
-<script src="near.js?v=48"></script><script src="work.js?v=48"></script>
-<script type="module" src="scene.js?v=48" onerror="document.documentElement.classList.add('nogl')"></script>
+<script src="edit.js?v=49"></script>
+<script src="site.js?v=49"></script>
+<script src="tale.js?v=49"></script>
+<script src="menu-pics.js?v=49"></script>
+<script src="menu-ui.js?v=49"></script>
+<script src="near.js?v=49"></script><script src="work.js?v=49"></script>
+<script type="module" src="scene.js?v=49" onerror="document.documentElement.classList.add('nogl')"></script>
 </body>
 </html>

@@ -983,8 +983,8 @@ const R = [
   [/^شوف (فروع .+) \((\d+)\)$/, m => `See the ${tr(m[1]).toLowerCase()} (${m[2]})`], [/^(.+) \((\d+)\)$/, m => `${tr(m[1])} (${m[2]})`],
   [/^شغّل فيديو (.+)$/, m => `Play video: ${tr(m[1])}`], [/^فرع (.+)$/, m => `${tr(m[1])} branch`], [/^(.+) من معروف$/, m => `${tr(m[1])} by Marouf`],
 ];
-if (window.LIVETR) Object.assign(D, LIVETR); // كلام انضاف من لوحة التحكم
-const look = s => { if (D[s]) return D[s]; for (const [r,f] of R) { const m = r.exec(s); if (m) return f(m); }
+let added; // كلام انضاف من لوحة التحكم (edit.js بينزل بعد هالملف)
+const look = s => { if (!added && window.LIVETR) { Object.assign(D, LIVETR); added = 1; } if (D[s]) return D[s]; for (const [r,f] of R) { const m = r.exec(s); if (m) return f(m); }
   const bits = s.split(/(?<=\.) /); if (bits.length > 1 && bits.every(b => D[b] || R.some(([r]) => r.test(b)))) return bits.map(look).join(' ');
   const c = s.split('، '); if (c.length > 1) { for (let i = c.length-1; i > 0; i--) { const a = c.slice(0,i).join('، '), b = c.slice(i).join('، '); if (D[a] && D[b]) return `${D[a]}, ${D[b]}`; } } return null; };
 const tr = s => { if (!s || !AR.test(s)) return s; const [,a,m,b] = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), r = look(m.replace(/\s+/g,' ')); if (r == null) { MISS.add(m); return s; } return a+r+b; };
