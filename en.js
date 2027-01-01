@@ -367,6 +367,28 @@ const D = {}; `
 صفحات الكتيّب|Booklet pages
 صفحة من الكتيّب|Booklet page
 افتح الكتيّب (PDF)|Open the booklet (PDF)
+كل خانات الموقع|Everything on this site
+وين بدك تروح؟|Where to?
+شو بدك تاكل وتشرب؟|What are you having?
+اعرف معروف|Get to know Marouf
+الخريطة وساعات الدوام|Map and opening hours
+من مكانك هلأ|From where you are now
+من طلبات أو التطبيق|On Talabat or the app
+اتصل فينا|Call us
+من محل صغير سنة 1978|From a small shop in 1978
+علاماتنا الستة|Our six brands
+كل علامة وأصنافها|Each brand and its items
+الكبسولات|Capsules
+12 نكهة لقهوة البيت|12 flavours for home
+قعدة الكافيه|The café
+شهاداتنا وقيمنا|Certificates and values
+الجائزة|The award
+جائزة الملك عبدالله الثاني|King Abdullah II Award
+افتح فرعك، وشوف الكتيّب|Open a branch, see the booklet
+بن معروف بمحلك|Marouf coffee in your shop
+لموظفينك وزباينك|For your team and clients
+ابعث رسالة|Send a message
+سؤال أو ملاحظة|A question or a note
 كرواسون ورقي وطري.|Flaky outside, soft inside.
 كيك|Cakes
 قطعة كيك مع قهوتك.|A slice to go with your coffee.

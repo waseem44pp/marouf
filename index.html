@@ -24,10 +24,10 @@ document.addEventListener('error', e => { const i = e.target; if (i.tagName !== 
 document.addEventListener('load', e => { if (e.target.tagName === 'IMG') e.target.classList.remove('oops'); }, true);
 addEventListener('online', () => document.querySelectorAll('img.oops').forEach(again)); }
 </script>
-<link rel="stylesheet" href="site.css?v=46">
+<link rel="stylesheet" href="site.css?v=47">
 <script>
 // إذا نزل تعديل جديد على الموقع والمتصفح لسا ماسك النسخة القديمة، بنجيب الجديدة لحالنا
-{ const V = '46', look = async () => { try { const v = (await (await fetch('v.txt?' + Date.now(), { cache:'no-store' })).text()).trim(); if (!/^\d+$/.test(v) || V === '0' || +v <= +V || sessionStorage.getItem('v') === v) return; sessionStorage.setItem('v', v); await fetch(location.href.split('#')[0], { cache:'reload' }); if (scrollY < innerHeight || document.hidden) location.reload(); } catch {} };
+{ const V = '47', look = async () => { try { const v = (await (await fetch('v.txt?' + Date.now(), { cache:'no-store' })).text()).trim(); if (!/^\d+$/.test(v) || V === '0' || +v <= +V || sessionStorage.getItem('v') === v) return; sessionStorage.setItem('v', v); await fetch(location.href.split('#')[0], { cache:'reload' }); if (scrollY < innerHeight || document.hidden) location.reload(); } catch {} };
 addEventListener('load', look); document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); }); }
 </script>
 </head>
@@ -37,7 +37,7 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
   <nav aria-label="القائمة الرئيسية">
     <a href="#drinks">مشروباتنا</a><a href="#menu">المنيو</a><a href="#cafe">الكافيه</a><a href="#story">حكايتنا</a><a href="#branches">فروعنا</a>
   </nav>
-  <div class="acts"><button class="btn line lang" data-lang data-ar>EN</button><a class="btn gold" href="#order">اطلب</a></div>
+  <div class="acts"><button class="btn line lang" data-lang data-ar>EN</button><button class="btn gold burger" id="navo" aria-haspopup="dialog" aria-label="كل خانات الموقع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </header>
 
 <main>
@@ -115,7 +115,7 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
   </div>
 </section>
 
-<section class="house" data-light><h2 data-in>ستة أسماء، بيت واحد</h2><p class="lead" data-in>اضغط على أي علامة وشوف شو عندها.</p>
+<section class="house" id="names" data-light><h2 data-in>ستة أسماء، بيت واحد</h2><p class="lead" data-in>اضغط على أي علامة وشوف شو عندها.</p>
   <div class="logos" id="logos" role="group" aria-label="علامات معروف"></div>
   <div class="unit" id="unit">
     <div class="unith"><div><h3 id="unitt" aria-live="polite"></h3><p id="unitd"></p></div><button class="btn gold" id="unitb"></button></div>
@@ -191,6 +191,16 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
   <section hidden><div class="bh"><h3>احكيلنا</h3><p>سؤال، ملاحظة، أو شكوى: اكتبها هون.</p></div><form data-form="message" novalidate></form></section>
 </dialog>
 
+<dialog class="branches nav" id="nav" aria-labelledby="navt">
+  <svg class="wave" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="wv1"/><path id="wv2"/></svg>
+  <div class="brh"><h2 id="navt">وين بدك تروح؟</h2><button class="btn gold burger" id="navx" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button></div>
+  <section><h3>شو بدك تاكل وتشرب؟</h3><ul class="tiles small" id="navm"></ul></section>
+  <section><h3>زورنا أو اطلب</h3><ul class="tiles"><li><a href="#branches"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg><b>الفروع</b><span>الخريطة وساعات الدوام</span></a></li><li><a href="#branches" data-near><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 19a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM12 2v5M12 17v5M2 12h5M17 12h5"/></svg><b>أقرب فرع إلي</b><span>من مكانك هلأ</span></a></li><li><a href="#order"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 8h12l1 12H5zM9 8V7a3 3 0 0 1 6 0v1"/></svg><b>اطلب</b><span>من طلبات أو التطبيق</span></a></li><li><a href="tel:+962790791111"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg><b>اتصل فينا</b><span><bdi>079 079 1111</bdi></span></a></li></ul></section>
+  <section><h3>اعرف معروف</h3><ul class="tiles"><li><a href="#story"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/></svg><b>حكايتنا</b><span>من محل صغير سنة 1978</span></a></li><li><a href="#names"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><b>علاماتنا الستة</b><span>كل علامة وأصنافها</span></a></li><li><a href="#capsules"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M7 8h10l-1.5 11h-7zM5 8h14M8 5h8l1 3H7z"/></svg><b>الكبسولات</b><span>12 نكهة لقهوة البيت</span></a></li><li><a href="#cafe"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 4v9h12V4M6 13v7M18 13v7M6 16h12"/></svg><b>قعدة الكافيه</b><span>تراس ودرايف ثرو</span></a></li><li><a href="#promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM9 14l-1.5 7 4.5-2.5 4.5 2.5L15 14"/></svg><b>الجودة</b><span>شهاداتنا وقيمنا</span></a></li><li><a href="#award"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4 3.5 4.500M17 6h3c0 3-1 4-3.500 4.500M12 14v4M8 20h8"/></svg><b>الجائزة</b><span>جائزة الملك عبدالله الثاني</span></a></li></ul></section>
+  <section><h3>اكبر مع معروف</h3><ul class="tiles"><li><button data-work="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 9l1.500-5h13L20 9M4 9c0 3 4 3 4 0 0 3 4 3 4 0 0 3 4 3 4 0 0 3 4 3 4 0M5.500 11.500V20h13v-8.500M10 20v-5h4v5"/></svg><b>الامتياز</b><span>افتح فرعك، وشوف الكتيّب</span></button></li><li><button data-work="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18z"/></svg><b>التوزيع</b><span>وزّع معروف ببلدك</span></button></li><li><button data-work="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><b>طلبات المحلات</b><span>بن معروف بمحلك</span></button></li><li><button data-work="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 9h16v4H4zM6 13v7h12v-7M12 9v11M12 9C9 9 7 8 7.500 6S11 5 12 9c1-4 4-5 4.500-3S15 9 12 9z"/></svg><b>هدايا الشركات</b><span>لموظفينك وزباينك</span></button></li><li><button data-work="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg><b>التوظيف</b><span>قدّم على وظيفة</span></button></li><li><button data-work="5"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 5h16v12h-9l-4 3.500V17H4z"/></svg><b>ابعث رسالة</b><span>سؤال أو ملاحظة</span></button></li></ul></section>
+  <div class="row"><button class="btn line" data-lang data-long="1" data-ar>English</button><a class="btn line" href="privacy.html">سياسة الخصوصية</a></div>
+</dialog>
+
 <nav class="dock" id="dock" aria-label="تنقل سريع">
   <a href="#menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 9.5h1.5a2.5 2.5 0 0 1 0 5H17M8.500 5V3M13.500 5V3"/></svg><span>المنيو</span></a>
   <a href="#mood"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.900 5.100L19 10l-5.100 1.900L12 17l-1.900-5.100L5 10l5.100-1.900zM18.500 16l.8 2.200 2.200.8-2.200.8-.8 2.200-.8-2.200-2.200-.8 2.200-.8z"/></svg><span>شو نفسك؟</span></a>
@@ -213,7 +223,7 @@ addEventListener('load', look); document.addEventListener('visibilitychange', ()
 </footer>
 <script>
 // ملف الترجمة بينزل بس للي بيختار English
-if (document.documentElement.lang === 'en') document.write('<script src="en.js?v=46"><\/script>');
+if (document.documentElement.lang === 'en') document.write('<script src="en.js?v=47"><\/script>');
 else { window.EN = false; window.SG = 1; window.T = s => s; document.querySelectorAll('[data-lang]').forEach(b => { b.lang = 'en'; b.setAttribute('aria-label','English'); b.onclick = () => { try { localStorage.setItem('lang','en'); } catch {} const u = new URL(location.href); u.searchParams.set('lang','en'); u.hash = ''; location.replace(u); }; }); }
 </script>
 <!-- الفروع والخريطة: صفحة لحالها، بتفتح بس لما الزبون يكبس على «الفروع» -->
@@ -244,13 +254,13 @@ else { window.EN = false; window.SG = 1; window.T = s => s; document.querySelect
     <li><b>شيكاغو</b><bdi>15022 LaGrange Rd, Orland Park, IL</bdi></li>
     <li><b>بغداد</b><span>فندق بابل روتانا</span><span>بالمز أوف بغداد</span></li></ul></div>
 </dialog>
-<script src="data.js?v=46"></script>
-<script src="site.js?v=46"></script>
-<script src="tale.js?v=46"></script>
-<script src="menu.js?v=46"></script>
-<script src="menu-pics.js?v=46"></script>
-<script src="menu-ui.js?v=46"></script>
-<script src="near.js?v=46"></script><script src="work.js?v=46"></script>
-<script type="module" src="scene.js?v=46" onerror="document.documentElement.classList.add('nogl')"></script>
+<script src="data.js?v=47"></script>
+<script src="site.js?v=47"></script>
+<script src="tale.js?v=47"></script>
+<script src="menu.js?v=47"></script>
+<script src="menu-pics.js?v=47"></script>
+<script src="menu-ui.js?v=47"></script>
+<script src="near.js?v=47"></script><script src="work.js?v=47"></script>
+<script type="module" src="scene.js?v=47" onerror="document.documentElement.classList.add('nogl')"></script>
 </body>
 </html>

@@ -49,3 +49,33 @@ document.getElementById('bizx').onclick = () => page.close();
 page.addEventListener('close', () => { if (history.state && history.state.biz) history.back(); });
 addEventListener('popstate', () => { if (page.open) page.close(); });
 }
+
+// شاشة «كل خانات الموقع» (الثلاث خطوط فوق): موجة قهوة بتنزل وقدامها حافة ذهبية، والخانات بتطلع وراها. ولما يختار خانة، الصفحة بتوصل لمكانها
+// وهي مغطّاية، وبعدها الموجة بترفع وبتكشفها. الأقسام الخمسة بتفتح قسمها بالمنيو مباشرة.
+{
+const nav = document.getElementById('nav'), $i = s => document.querySelectorAll(s), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const w1 = document.getElementById('wv1'), w2 = document.getElementById('wv2');
+document.getElementById('navm').innerHTML = MENU.map(h => `<li><button data-menu="${h.id}"></button></li>`).join('') + '<li><a href="#mood"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM18.5 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><b>شو نفسك؟</b></a></li>';
+$i('#navm [data-menu]').forEach((b,i) => { const q = $i('#index .ih')[i]; b.innerHTML = q.querySelector('svg').outerHTML.replace('<path ','<path pathLength="1" ') + `<b>${MENU[i].ar}</b>`; });
+// حافة الموجة: a وb طول الطرفين، وجهة الزر دايمًا سابقة عند النزول
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x < .5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2;
+const edge = (path,t,sway) => { const lead = ease(t*1.28)*126, lag = ease(t*1.28-.28)*126, l = SG > 0 ? lead : lag, r = SG > 0 ? lag : lead, s = Math.sin(t*Math.PI)*sway; // بالعربي الزر عاليسار
+  path.setAttribute('d', `M0 -2H100V${r.toFixed(2)}C78 ${(r+s).toFixed(2)} 64 ${((l+r)/2-s*.9).toFixed(2)} 48 ${((l+r)/2).toFixed(2)}S20 ${(l+s).toFixed(2)} 0 ${l.toFixed(2)}Z`); };
+let run = 0, busy = false;
+const wave = (from,to,ms) => new Promise(done => { const me = ++run, t0 = performance.now(); const step = now => { if (me !== run) return done(false); const k = Math.min(1,(now-t0)/ms), t = from+(to-from)*k; edge(w1, t*1.12, 15); edge(w2, t*1.12-.12, 15); k < 1 ? requestAnimationFrame(step) : done(true); }; requestAnimationFrame(step); });
+const openNav = async () => { if (nav.open) return; busy = false; nav.classList.remove('full','off'); nav.style.setProperty('--by', `${document.getElementById('navo').getBoundingClientRect().top}px`); nav.showModal(); nav.scrollTop = 0; try { history.pushState({ nav:1 }, ''); } catch {}
+  if (still) { nav.classList.add('full','in'); return; }
+  const H = innerHeight; const tops = [...nav.querySelectorAll('h3,.tiles li,.nav>.row,.brh h2')].map(e => [e, e.getBoundingClientRect()]); // القياس أول، والتغيير بعده
+  tops.forEach(([e,r]) => { const side = SG > 0 ? r.left/innerWidth : 1-r.right/innerWidth; e.style.setProperty('--d', `${Math.round(300 + Math.min(1.05, r.top/H)*400 + side*210)}ms`); });
+  nav.classList.add('in'); if (await wave(0,1,920)) nav.classList.add('full'); };
+const closeNav = async () => { if (!nav.open || busy) return; busy = true; if (!still) { nav.classList.add('off'); nav.classList.remove('full'); await wave(1,0,620); } nav.classList.remove('in','off','full'); nav.close(); busy = false; };
+document.getElementById('navo').onclick = openNav;
+document.getElementById('navx').onclick = closeNav;
+nav.addEventListener('cancel', e => { e.preventDefault(); closeNav(); });
+nav.addEventListener('close', () => { nav.classList.remove('in','off','full'); nav.querySelectorAll('.go').forEach(a => a.classList.remove('go')); if (history.state && history.state.nav) history.back(); });
+addEventListener('popstate', closeNav);
+nav.addEventListener('click', e => { const a = e.target.closest('a[href^="#"],[data-work],[data-menu]'); if (!a || busy) return; a.classList.add('go'); try { history.replaceState(null, ''); } catch {}
+  if (a.dataset.work || a.hash === '#branches') { setTimeout(() => { run++; nav.close(); }, 650); return; } // هدول شاشات بتطلع فوق، فهاي بتتسكّر من تحتها
+  e.preventDefault(); e.stopPropagation();
+  setTimeout(() => { if (a.dataset.menu) { document.getElementById('menu').scrollIntoView({ behavior:'instant' }); $i('#index .ih')[MENU.findIndex(h => h.id === a.dataset.menu)].click(); } else document.querySelector(a.hash).scrollIntoView({ behavior:'instant' }); requestAnimationFrame(closeNav); }, still ? 0 : 160); });
+}
