@@ -275,7 +275,7 @@ const D = {}; `
 فروع معمولة على راحة الزبون.|Branches designed around the customer.
 أسئلة بتنسأل كثير|Common questions
 كيف بقدّم؟|How do I apply?
-بتعبّي طلب الامتياز من زر «قدّم طلبك». كل ما كتبت تفاصيل أكثر، كان أوضح إنك الشريك المناسب.|Fill in the franchise form from the “Apply now” button. The more detail you give, the easier it is to see that you are the right partner.
+بتعبّي طلب الامتياز بهالصفحة. كل ما كتبت تفاصيل أكثر، كان أوضح إنك الشريك المناسب.|Fill in the franchise form on this page. The more detail you give, the easier it is to see that you are the right partner.
 شو بيصير بعد ما أقدّم؟|What happens after I apply?
 الفريق بيراجع كل طلب. إذا كان مناسب، بيتواصلوا معك على بياناتك وبيرتبوا مكالمة تعارف.|The team reviews every application. If it looks like a good fit, they contact you to arrange an introductory call.
 لازم يكون عندي خبرة بالمطاعم؟|Do I need restaurant experience?
@@ -300,6 +300,63 @@ const D = {}; `
 شوكولاتة معروف لموظفينك وشركائك وزباينك. احكي معنا، وبنجهّز لك عرض سعر.|Marouf chocolate for your team, partners and clients. Talk to us and we will prepare a quote.
 شغلك بيبلّش من هون|Your career starts here
 عبّي طلب التوظيف على موقع معروف، وحمّل سيرتك الذاتية معه.|Fill in the job application on Marouf’s website and attach your CV.
+رسالة|Message
+احكيلنا|Talk to us
+سؤال، ملاحظة، أو شكوى: اكتبها هون.|A question, a note or a complaint: write it here.
+عبّي الطلب، وفريق معروف بيتواصل معك إذا في شاغر مناسب.|Fill in the form, and the Marouf team will contact you if there is a suitable opening.
+شوكولاتة معروف لموظفينك وشركائك وزباينك. احكيلنا شو بدك، وبنجهّز لك عرض سعر.|Marouf chocolate for your team, partners and clients. Tell us what you need and we will prepare a quote.
+الاسم الكامل|Full name
+رقم التلفون|Phone number
+الإيميل|Email
+اسم الشركة|Company name
+اختياري|Optional
+البلد اللي بدك تفتح فيه|Country where you want to open
+المدينة أو المنطقة|City or area
+شو شغلك هلأ؟|What do you do now?
+احكيلنا عنك وعن خطتك|Tell us about you and your plan
+البلد اللي بدك توزّع فيه|Country where you want to distribute
+المبلغ المتوفر للاستثمار، بالدولار|Cash available to invest, in US dollars
+300 ألف|300K
+500 ألف|500K
+700 ألف|700K
+مليون وأكثر|1 million or more
+احكيلنا عن شركتك وخبرتها|Tell us about your company and its experience
+اسم المحل|Shop name
+نوع المحل|Type of shop
+مطعم|Restaurant
+سوبرماركت|Supermarket
+موزّع|Distributor
+متجر أونلاين|Online store
+غير هيك|Other
+اختار|Choose
+شو بدك تطلب، وقديش؟|What do you need, and how much?
+كم هدية تقريبًا؟|Roughly how many gifts?
+لأي تاريخ؟|Needed by
+أي تفاصيل ثانية|Any other details
+وين ساكن؟|Where do you live?
+شو الوظيفة اللي بدك ياها؟|Which job do you want?
+خبرتك باختصار|Your experience in brief
+السيرة الذاتية (PDF أو Word)|CV (PDF or Word)
+رسالتك|Your message
+لما يفتح الإيميل، أرفق سيرتك الذاتية قبل ما تبعثه.|When your email opens, attach your CV before you send it.
+ابعث الطلب|Send
+كمّل وابعث بالإيميل|Continue and send by email
+معلوماتك بتروح لفريق معروف بس.|Your details go only to the Marouf team.
+هاي الخانة لازمة.|This field is required.
+اكتب الإيميل كامل، مثل name@mail.com|Write the full email, like name@mail.com
+الرقم ناقص.|The number is too short.
+اكتب رقم أكبر من صفر.|Enter a number above zero.
+الملف أكبر من 5 ميغابايت.|The file is larger than 5 MB.
+ضايل خطوة: ابعث الإيميل|One step left: send the email
+فتحنا لك الإيميل والطلب مكتوب فيه. إذا ما فتح، انسخ الطلب وابعثه على:|We opened an email with your request written in it. If it did not open, copy the request and send it to:
+انسخ الطلب|Copy the request
+انتسخ الطلب|Copied
+ما قدرنا ننسخه|Could not copy it
+عدّل الطلب|Edit the request
+عم نبعث...|Sending...
+وصلنا طلبك|We received your request
+شكرًا إلك. فريق معروف بيراجعه وبيتواصل معك.|Thank you. The Marouf team will review it and contact you.
+ما انبعث الطلب. تأكد من النت وجرّب كمان مرة، أو احكي معنا على 079 079 1111.|Your request was not sent. Check your connection and try again, or call us on 079 079 1111.
 كرواسون ورقي وطري.|Flaky outside, soft inside.
 كيك|Cakes
 قطعة كيك مع قهوتك.|A slice to go with your coffee.
