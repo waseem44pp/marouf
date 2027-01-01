@@ -334,6 +334,13 @@ const D = {}; `
 لأي تاريخ؟|Needed by
 أي تفاصيل ثانية|Any other details
 وين ساكن؟|Where do you live?
+العمر|Age
+الجنس|Gender
+ذكر|Male
+أنثى|Female
+الحالة الاجتماعية|Marital status
+أعزب / عزباء|Single
+متزوج / متزوجة|Married
 شو الوظيفة اللي بدك ياها؟|Which job do you want?
 خبرتك باختصار|Your experience in brief
 السيرة الذاتية (PDF أو Word)|CV (PDF or Word)

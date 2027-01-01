@@ -11,7 +11,7 @@ const FORMS = {
   distribution: ['طلب توزيع', [name, phone, mail, ['country','البلد اللي بدك توزّع فيه','text'], ['company','اسم الشركة','text',0,'','organization'], ['cash','المبلغ المتوفر للاستثمار، بالدولار','pick',0,['300 ألف','500 ألف','700 ألف','مليون وأكثر']], ['about','احكيلنا عن شركتك وخبرتها','area']]],
   orders: ['طلب محل', [name, phone, mail, ['company','اسم المحل','text',0,'','organization'], ['type','نوع المحل','pick',0,['كافيه','مطعم','سوبرماركت','موزّع','متجر أونلاين','غير هيك']], ['city','المدينة أو المنطقة','text'], ['about','شو بدك تطلب، وقديش؟','area']]],
   gifts: ['هدايا شركات', [name, phone, mail, ['company','اسم الشركة','text',0,'','organization'], ['count','كم هدية تقريبًا؟','number'], ['date','لأي تاريخ؟','date',1], ['about','أي تفاصيل ثانية','area',1]]],
-  jobs: ['طلب توظيف', [name, phone, mail, ['city','وين ساكن؟','text'], ['job','شو الوظيفة اللي بدك ياها؟','text'], ['about','خبرتك باختصار','area'], ['cv','السيرة الذاتية (PDF أو Word)','file']]],
+  jobs: ['طلب توظيف', [name, phone, mail, ['city','وين ساكن؟','text'], ['age','العمر','number'], ['gender','الجنس','pick',0,['ذكر','أنثى']], ['status','الحالة الاجتماعية','pick',0,['أعزب / عزباء','متزوج / متزوجة','غير هيك']], ['job','شو الوظيفة اللي بدك ياها؟','text'], ['about','خبرتك باختصار','area'], ['cv','السيرة الذاتية (PDF أو Word)','file']]],
   message: ['رسالة من الموقع', [name, ['phone','رقم التلفون','tel',1,'','tel'], mail, ['about','رسالتك','area']]],
 };
 const field = (f,[k,t,type,opt,list,auto]) => { const id = `f-${f}-${k}`, a = `id="${id}" name="${k}" ${opt ? '' : 'required'} aria-describedby="${id}-e"${auto ? ` autocomplete="${auto}"` : ''}`;
